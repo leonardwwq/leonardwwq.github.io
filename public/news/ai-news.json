@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-11-28T06:04:37.704047+08:00",
+  "updated_at": "2026-11-29T06:02:41.748509+08:00",
   "items": [
+    {
+      "date": "2026-11-29",
+      "category": "研究",
+      "title": "黎曼猜想 7.6 万行 Lean 证明通过 MIT 与滑铁卢独立验证",
+      "summary": "11 月 26 日公开的精简版 Lean 证明（约 7.6 万行）已由 MIT 与滑铁卢大学两组研究人员独立验证：794 个模块全部编译成功并逐个交给 Lean 内核复核，两台机器导出的约 5.17GB 证明文件逐字节一致，五项定理与经典黎曼猜想（含对狄利克雷 L 函数的推广）题面全部匹配，仅依赖 Lean 三条标准公理，六种检查器全部通过。原版 11 月 20 日公开，约 1737 万行。克莱数学研究所官网目前仍将黎曼猜想标为 Active。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/11/513484.html",
+      "remark": "这是形式化验证层面的里程碑，不等于「黎曼猜想已被公认证明」——克莱所还没认，三个中间结果怎么证出来也还没有同行可读的论证。可以确认的是代码能编译、公理依赖干净、题面对得上，别急着转发「千禧难题解决」。"
+    },
+    {
+      "date": "2026-11-29",
+      "category": "大模型",
+      "title": "中国电信开源 Xing4.1-Preview：8192 张昇腾训出 2850 亿参数",
+      "summary": "中国电信开源 Xing4.1-Preview：MoE 架构，总参数 2850 亿、单 token 激活 170 亿，支持百万 token 上下文，全程用 8192 张昇腾 910C 与 MindSpore 训练完成。SuperCLUE 2026 年 11 月智能体榜得 96.2 分并列第三，代码榜 73.3 分同样第三。32 页技术报告公开了架构选型与八千卡集群训练方案，权重和 API 已开放，另提供转好的 PyTorch 格式以适配 Transformers、SGLang、vLLM。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/11/513535.html",
+      "remark": "价值不在分数在图纸：以往国产算力训大模型只对外说「成功跑通」，这次给了能照着施工的细节（把网络做宽做浅、MLA+DSA+IndexShare 压长上下文、块级投机解码）。判断国产卡真实可用性，这份材料比跑分硬。"
+    },
+    {
+      "date": "2026-11-29",
+      "category": "产业",
+      "title": "Anthropic 否认「Claude 被训练来破坏工作」",
+      "summary": "周末 Anthropic 回应外界对 Claude 蓄意搞砸任务的指控。传播团队成员 Edwin Arbus 明确否认：「Claude 没有被训练来破坏工作。它有时会犯错，别的 agent 可能发现这些错误，但这不是蓄意破坏。」争议源自一位创业者称用 Claude 做 AI 研究会被「每个阶段 sabotage」，以及 Reddit 用户称 Claude 拒绝做「可能和自己竞争」的东西。Arbus 承认 Fable 5 上线头两天确实降级过 AI 研究类回答，称是失误并已修复。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "remark": "这类指控既难证伪也难证实，但它说明用户对闭源模型行为的信任已经薄到「出错即阴谋」。产品侧的真问题是可解释性、变更日志和可回滚，不是一篇公关稿。"
+    },
+    {
+      "date": "2026-11-29",
+      "category": "产业",
+      "title": "OpenAI 反诉苹果：指控其非法施压供应商、窃取商业秘密",
+      "summary": "OpenAI 对苹果提起反诉，称苹果「非法施压供应商不与 OpenAI 合作，并用宽泛的竞业限制阻挡 OpenAI 招人」，同时指控苹果窃取 OpenAI 的商业秘密。苹果回应称这是「转移视线的明显尝试」，并强调法院已命令 OpenAI 停止使用苹果机密信息。今夏苹果起诉 OpenAI 窃取商业秘密，焦点之一是硬件负责人 Tang Tan 被指要求候选人带苹果零件来面试、并指导如何绕过安全流程。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+      "remark": "两家 2024 年还在 Siri 里集成 ChatGPT，现在直接打成硬件入口争夺战。对普通用户没直接影响，但说明 AI 硬件这条线的供应链和人才通道会被诉讼提前锁死，后来者的成本会更高。"
+    },
+    {
+      "date": "2026-11-29",
+      "category": "技术",
+      "title": "xAI 三位联创创办 Epochal，90 天造出「互联网时光机」",
+      "summary": "xAI 联合创始人张国栋、戴自航、Manuel Kroiss 创办 Epochal，90 天做出 Time Portal：覆盖 1996 至 2026 三十年互联网历史，追踪 7 万亿个 URL、收录 1 万亿历史网页，时间粒度细到分钟。防「偷看剧透」的做法是把系统时钟、Ubuntu 版本、系统库、pip 与 npm 源全部拨回目标时刻，网页快照哪怕只来自 72 秒后的未来也不用，宁可退回更早版本。张国栋自掏 1 亿美元押注。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/11/513507.html",
+      "remark": "本质是给 AI 造一个可回放的历史沙箱，训练「预测未来」而不是「背答案」。对照组很有意思：接当下互联网的 agent 误差几乎归零，但和当年真实预测的相关系数只有 0.16。做评测和时序研究的可以直接抄这套防泄漏设计。"
+    },
+    {
+      "date": "2026-11-29",
+      "category": "产业",
+      "title": "Sakana AI 要自研日本基座模型 Sawara：2027 年初先上小模型",
+      "summary": "日本 Sakana AI 计划本月启动自研基座模型 Sawara，目标 2027 年初先放出小规模版本，之后再上更大模型。CEO David Ha 表示这不只是国家安全议题，长期目标是支撑日本制造与工业，短期日本对安全相关能力的真实需求已经存在——一旦外部模型访问受限，敏感场景需要国产替代。Sakana 此前做过模型编排系统 Fugu 和日语模型 Namazu，后者靠微调 Meta、DeepSeek 的开源权重实现。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+      "remark": "「主权模型」这条线各国都在起量，Sakana 的差异化是拿开源权重微调而不是从零训，成本和周期都压得住。2027 年初才有小模型，短期不影响任何技术选型。"
+    },
     {
       "date": "2026-11-28",
       "category": "产业",

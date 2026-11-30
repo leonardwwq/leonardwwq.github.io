@@ -1,6 +1,69 @@
 {
-  "updated_at": "2026-11-30T06:03:22.074354+08:00",
+  "updated_at": "2026-12-01T06:03:30.131241+08:00",
   "items": [
+    {
+      "date": "2026-12-01",
+      "category": "技术",
+      "title": "物原科技发布物理世界模拟器 TensorOrbit：不靠传统仿真器，10 秒生成 AI 训练场",
+      "summary": "今年 7 月成立、首款产品未面世就融了超 1 亿美元的 TensorWorld 物原科技，发布物理世界模拟器 TensorOrbit。公司称它是第一个不经过任何传统仿真器或真机迭代、完整闭环迭代的模型，策略练好后可直接部署，目前已完成 100 万个可交互场景的转换。团队背景包括清华、MIT、Stanford。其判断是：很多模型物理预测不准，在穿模、运动失真的环境里做策略迭代，智能体会学到无法落地的动作。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/11/513865.html",
+      "remark": "「世界模拟器」这条赛道今年挤满了人，分歧点就在要不要外挂物理引擎。宣称的闭环能力还得等第三方复现。"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "产品",
+      "title": "Apple 与一批新闻机构签内容协议，给 Siri AI 补时效性",
+      "summary": "Apple 周一宣布与多家新闻出版方达成合作，把它们的报道接进 Siri AI 的「广义世界知识」，让助手回答问题时拿到更当下的信息。条款未披露，《The Information》称出版方从收入池分成。名单包括 AP、BBC、CNN、华盛顿邮报、USA TODAY、Condé Nast、Hearst、卫报、Axios、大西洋月刊等，也含一批地方媒体。在别的 AI 公司因使用新闻内容被起诉时，Apple 选的是授权路线；OpenAI、Google、Meta 各有类似协议。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
+      "remark": "内容授权正在变成助手的准入成本。对出版方来说这是「被白嫖」和「被买断」之外的第三条路，但分成池多大没人说。"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "产品",
+      "title": "Amazon 推出 Quick Docs/Sheets/Slides，产品本身由 AI coding agent 写出来",
+      "summary": "Amazon 在 AWS Quick 工作空间里加了文档、表格、幻灯片三件套，agent 优先架构，支持实时数据连接：agent 能在文件里更新项目、留评论和回评论，界面上有可见光标让用户追踪 agent 在做什么。Quick Docs 12 月起开放预览，Sheets 和 Slides 明年 1 月跟上。AWS 市场负责人 Julia White 对 Bloomberg 说，这些工具的开发大量借助 AI coding agent，显著缩短了周期；agentic AI 副总裁 Swami Sivasubramanian 说，做 Docs 的起因是发现 Word「不适合人机协作操作」。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides",
+      "remark": "真正的信号不是又一个 Office 竞品，而是「用 agent 造 agent 产品」从 demo 走进了产品线。"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "安全",
+      "title": "College Board 承认 SAT 考生数据泄露，攻击者是借 AI 工具打进去的",
+      "summary": "SAT 与 AP 考试主办方 College Board 承认数据泄露，暴露了考生和相关专业人士的姓名与邮箱。它称没有证据显示分数和试题库被不当访问，但攻击者可能在部分情况下提交了密码重置请求。据 NPR，事件「带有 Artex 的痕迹」——一个开源 AI 攻击平台，微软和亚马逊都发过警告，FBI 称它让入侵从初始定位到拿到特权访问快得多。路透报道，10 月多家安全公司因 AI 导致的事件量涨了 30% 到 100%，有公司已经开始拒接客户。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach",
+      "remark": "攻击门槛下降是这轮最实在的变化。防守方要防的不是更聪明的攻击，而是攻击频次。"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "产业",
+      "title": "英伟达新设首席合规官与安全官，强制海外 neocloud 装 Fleet Intelligence",
+      "summary": "黄仁勋复职后，英伟达周一宣布新设首席合规官、首席安全官等 C 级岗位，并要求所有非美国的 neocloud 客户使用开源的 Fleet Intelligence 软件追踪 GPU 部署后的活动。关键在于：这软件不直接向英伟达回传数据，也不能单方面识别走私货，作用是让数据对 BIS 这类监管机构更易核验。公司声明「期待与国会和政府合作，打击走私与转移」。几天后黄仁勋就要赴国会作证，周二闭门、周四参议院银行委员会公开听证。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
+      "remark": "这是把出口管制的执行成本往客户和监管侧分摊。企业自查能不能替代政府核查，正是听证会要问的。"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "政策",
+      "title": "Google 撤回「搜索历史默认喂 AI 训练」，改成单独开关",
+      "summary": "Google 今年早些时候改政策，用户搜索历史默认可用于训练 AI，除非把搜索历史整个关掉。周一它宣布把两件事解耦：用户可以继续保留并查看搜索历史，同时单独选择不让这些活动数据训练生成式模型。新设置将在未来几个月全球铺开。EFF 和消费者联合会此前批评，这等于把保护数据的负担全压给用户。Google 没解释为什么改，但这轮转向紧跟着消费者团体和一家律所对其 AI 训练实践的调查。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+      "remark": "「默认同意」和「单独开关」是两种产品伦理。这次是被舆论和法律压力推回去的，不是主动设计。"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "大模型",
+      "title": "Anthropic 把下一代模型预训练推迟六周，100 多名前沿团队员工转去做安全",
+      "summary": "Amodei 在最新长文里说，Anthropic 把下一代模型的预训练从 11 月推到明年 1 月，至少延后六周，用来加固模型权重的安全防护。他强调不是因为出了具体安全事故，而是要守「更高的安全标准」：100 多名做强化学习、预训练、推理的技术员工被转去对齐、安全、监控项目。同时公司在排查修复漏洞、为敏感模型搭高限制算力集群、清理 RL 环境与预训练数据、用自研软件替换第三方依赖。他也承认小规模内部研发没停，只能补回一部分延迟。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+      "remark": "在竞速语境里，六周不是小数。更值得盯的是这次延迟和 Amodei 的立法主张是否互为背书——媒体已经在质疑。"
+    },
     {
       "date": "2026-11-30",
       "category": "政策",

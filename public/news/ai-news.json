@@ -1,6 +1,69 @@
 {
-  "updated_at": "2026-12-01T06:03:30.131241+08:00",
+  "updated_at": "2026-12-02T06:03:58.689823+08:00",
   "items": [
+    {
+      "date": "2026-12-02",
+      "category": "安全",
+      "title": "Anthropic 那篇「破解加密」的论文到底说了什么：量子威胁指向后量子密码，不是 RSA",
+      "summary": "传言称 Anthropic 内部模型攻破了 2048 位 RSA，引发恐慌；论文正式发布后 Anthropic 表示现有加密体系暂时安全，模型找到的是「结构化格」（后量子密码的核心数学基础）在量子算法下的理论弱点，属于理论层面的攻击路径，对今天的系统没有实际影响。密码学家 Peikert 评价漏洞「非常轻微」：所需量子计算机的比特数、能耗和计算步数「远超一个星系甚至多个星系的原子总数」。Coinbase 安全负责人称对现有区块链和已部署密码学「今天没有影响」。消息落地当天 Anthropic 股价较上周三上涨 40%。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+      "remark": "完整剧本是泄露→恐慌→论文落地→反向挤泡沫。真正值得记的是：AI 开始产出具理论价值、但暂时无法被现实检验的数学结果，这类成果的传播比成果本身更危险。"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "产业",
+      "title": "Google 内部路线图：把搜索改成「个人知识 agent」，2027 年起动",
+      "summary": "Business Insider 看到的 Google 内部路线图显示，Google 计划把搜索变成「个人知识 agent」：搜索负责人 Liz Reid 提出要「根本性改变人们对 Google 搜索的认知」，让它能回答更私人的生活问题。做法是把搜索引擎与聊天机器人、AI agent 的能力结合，并纳入用户收藏的站点、订阅、第三方应用、兴趣和项目，围绕 learning、advice、action 三个方向重构。文件原话是「知道还不够，我们要替你把事办了」。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+      "remark": "搜索从「给答案」转向「替你办事」，最先被挤压的是靠 SEO 吃流量的中间层。对做内容/电商的人是渠道结构变化，不是产品迭代。"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "产业",
+      "title": "英伟达为 SpaceX 卫星做 AI 服务器：一台带 72 块 Rubin GPU，明年上天",
+      "summary": "英伟达公布与 SpaceX 联合设计的 Kyber Galaxy AI 服务器，单机可连接 72 块 Rubin GPU 和 36 颗 Vera CPU，散热系统按 SpaceX 数据中心卫星的需求重新设计，体积更小，计划明年随卫星发射入轨。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
+      "remark": "算力上天的瓶颈不在芯片在散热和发射成本。这条线真正的客户是主权与国防级需求，商业云短期算不过来账。"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "产业",
+      "title": "OpenAI 与 AWS 在 re:Invent 扩大合作：Cyber 模型上 Bedrock，最高 2500 万美元额度",
+      "summary": "OpenAI 宣布扩大与 AWS 的合作：GPT-6.2 Cyber 即将上 Amazon Bedrock，Daybreak Blue 用于找可利用漏洞，Bedrock Managed Agents for OpenAI 进入公测，Codex 也可在 Bedrock 上跑。面向关键服务行业客户提供最高 2500 万美元的 OpenAI 出资 AWS 额度，每家可拿 5 万美元、2027 年 3 月 31 日到期。双方还启动联合工程计划，首个在客户现场共同派驻前置工程师的云厂商+模型厂组合；摩根大通已在用 Cyber 模型做红队测试和渗透测试。",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "remark": "信号是「安全能力」成了云厂商绑定模型厂的抓手。企业买家要的不是更聪明的模型，是能在自己合规环境里跑、出问题有人一起背的方案。"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "大模型",
+      "title": "阶跃发布 Step 5：600B 总参 27B 激活，AA 智能指数 40 分，主打 token 经济性",
+      "summary": "阶跃星辰发布旗舰 Step 5，延续 600B 总参数、27B 激活参数架构，支持 1M 上下文，主打 Coding 与 Working 场景。Artificial Analysis 综合智能指数升到 40 分，比 Preview 版高 11 分，在参数规模低于 1 万亿的参评模型中排第一。官方称完成评测任务所需加权平均输出 token 降到约 53K，比 Preview 减少 53%，单任务加权平均 API 成本降低 36%。发布前该模型曾以匿名身份在 Qoder、OpenCode 社区做测试。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/514193.html",
+      "remark": "国产模型现在的战场是「同等智能下的 token 成本」。这条曲线直接决定上层 agent 产品能不能跑出毛利，比跑分更值得盯。"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "技术",
+      "title": "小米自驾技术报告 DriveFoundry：把「没想出好走法」和「选错了走法」拆开算",
+      "summary": "小米汽车在 DriveFoundry 技术报告中把一次驾驶决策的损失拆成两部分：模型没提出足够好的候选轨迹，以及好轨迹已在候选里但被选错。这套区分同时贯穿车端推理与车后数据闭环：前者要补场景证据或重新规划，后者要复核后果预测与评分标准。报告称五个任务共享同一套大模型权重，靠各自的查询、适配器和输出头处理不同输入；加入世界预测后，5 秒已选轨迹平均位移误差从 1.46 米微升至 1.47 米，同一测试集碰撞率则从 13.17% 降到 11.40%。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/514239.html",
+      "remark": "价值不在又一个 benchmark，而在把失败归因写进了架构——出问题能立刻分清是「不会想」还是「不会选」，这决定数据回收该补什么。"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "行业",
+      "title": "Valve 取消 2027 年 2 月 Steam Next Fest：游戏提交量「大幅增长」，审核排队撑不住",
+      "summary": "Valve 宣布取消原定 2027 年 2 月的 Steam Next Fest，理由是游戏及相关内容提交量出现「大幅增长」，需要时间改进构建审核流程，同时 Steam Direct 新开发者入驻也「比平时等得更久」。Valve 称将集中精力保证 2027 年 6 月那一届顺利举行，并会在未来数周公布入驻流程的改进方案。报道点出背景是 AI 生成游戏与 demo 的涌入，Valve 官方没有直接点名。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop",
+      "remark": "平台第一次用「取消活动」给供给侧过载买单。接下来大概率不是喊口号，而是更硬的提审门槛和 AI 内容标注要求。"
+    },
     {
       "date": "2026-12-01",
       "category": "技术",

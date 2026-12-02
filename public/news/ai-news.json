@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-02T06:03:58.689823+08:00",
+  "updated_at": "2026-12-03T06:09:44.355227+08:00",
   "items": [
+    {
+      "date": "2026-12-03",
+      "category": "大模型",
+      "title": "亚马逊发布 Ergo：开源权重模型，主打软件工程与 agent 工作流",
+      "summary": "Amazon Frontier Model Research 12 月 1 日发布 Ergo，全开放权重，定位「快且便宜」。DeepSWE 74.2 排第二（次于 Kimi K3.1 Pro 的 77.9，高于 Opus 5.5 的 71.3 和 GPT-6 Astra 的 71.2），AutomationBench-AA 70.0，但 Terminal-Bench Science 0.1 只有 21.3，明显短板。官方称其在美国开源权重模型中七个编程基准全部第一。",
+      "source": "Amazon",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "remark": "分数说明强项很窄：写代码、走 agent 流程能打，终端科研任务是明显短板。真正的信号是云厂商开始用「开源权重」抢开发者，闭源 API 的定价权在被一点点啃。选模型别看总榜，看你那条业务链路落在哪个基准上。"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "产品",
+      "title": "Gemini 4 Live 发布：首包延迟 0.39 秒，比上代快 3 倍以上",
+      "summary": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate。Live 的首个音频包延迟降到 0.39 秒（上代超过 1 秒），Tau Voice v2 从 65.1% 升到 79.6%，并支持可调思考档位做多步工具调用；Live Translate 起播时间从 3 秒多降到 2 秒内，覆盖 70+ 语言，开放 2000+ 预设音色与音色克隆。已进 Gemini App、搜索、翻译、Meet，12 月 10 日上智能眼镜。",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "remark": "语音 agent 的老矛盾是「快就笨、聪明就卡」，这次把两点压到同一条帕累托前沿上。延迟下来，复杂多步任务才敢交给语音入口——语音交互第一次具备「能办事」的资格，不再只是陪聊。"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "具身智能",
+      "title": "千诀 PoliAct 登顶 LADDER-Lite：75.7% 为最高公开成绩",
+      "summary": "清华系千诀科技的机器人操作智能体 PoliAct1-Preview 在 INSAIT 与 NVIDIA 联合推出的长程操作榜 LADDER-Lite 上拿到 75.7% 任务成功率，为该榜最高公开成绩。架构走 System 0/1/2：S2 做语义理解与任务规划，S1 提供 VLA/WAM 技能，S0 负责本体实时控制。CoRL 上 Agentic Robotics 已被单列为独立展示单元。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html",
+      "remark": "具身的比拼从「单点动作」变成「长流程稳定跑完」，跟 agent 在软件里的进化是同一条曲线。更值得记的是评测规则被倒逼改了：GPT-6 Astra 零训练冲榜后官方不得不单列 agent 榜，说明「通用推理调度专用技能」这条路绕不过去了。"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "研究",
+      "title": "DeepMind 用 agent 团队 + Lean 形式化验证，改进了量子算法电路",
+      "summary": "Google DeepMind 与 Google Quantum AI 用 Gemini 4 agent 团队优化量子算法电路，每个结果都用 Lean 定理证明器做形式化验证，并把 Lean 库、问题定义和已验证的解开源到 GitHub。应用指向聚变能源、化学与酶模拟等早期量子硬件跑不动的场景。",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "remark": "这条比「AI 攻破 RSA」那类传闻有价值得多：agent 产出的是可被数学证明检验的结果，不是靠人读着像对。范式在变——人定问题、机器搜索、证明器当裁判。这套骨架迟早会渗到心理学这类靠统计推断的领域，形态是预注册 + 自动复算。"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "学术",
+      "title": "AAAI 2027 录用率跌到 13.19%：均分 4.8 被录、6.8 被拒",
+      "summary": "AAAI 2027 主赛道收到 42,024 篇投稿，录用 5,545 篇，录用率 13.19%（不含 AI for Social Impact 与 AI Alignment 两个特别赛道）。第三方平台 OpenAccept 统计出现评分倒挂：有人均分 4.8 被录，有人 6.8 被拒。meta-review 是否反映审稿意见、rebuttal 是否被回应成为争议焦点，AI 辅助评审与审稿人互 bid 问题再度被讨论。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/private/UboslrC1S5X6Hrfq.html",
+      "remark": "投稿量已是录用量的 7.6 倍，评审系统本身在过载。倒挂多半不是黑箱，是分轨评审 + meta-review 裁决权过大。对要投会的人：别指望 rebuttal 翻盘，把贡献在正文里写清楚，比事后解释便宜得多。"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "政策",
+      "title": "黄仁勋闭门作证 12 小时：议员称其对国家安全「故意无视」",
+      "summary": "NVIDIA CEO 黄仁勋 12 月 1 日就与中国高管的关系及 AI 芯片流向问题，向众议院外交事务委员会与中共问题特别委员会闭门作证近 12 小时。共和党主席 Brian Mast 称其回答反复是「我不记得」「我不知道」，对国家安全与自家芯片的交集存在「故意无视」。民主党议员 Meeks 称黄承认部分美国 AI 芯片被违规转运至中国，而他此前否认过。",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
+      "remark": "出口管制的执行缝隙第一次被摆到国会台面上。别盯听证会口水，盯两件事：NVIDIA 中国营收口径会不会被迫调整，以及后续是否真的出台转运追责规则。"
+    },
     {
       "date": "2026-12-02",
       "category": "安全",

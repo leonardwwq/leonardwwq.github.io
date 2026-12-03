@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-03T06:09:44.355227+08:00",
+  "updated_at": "2026-12-04T06:04:30.328819+08:00",
   "items": [
+    {
+      "date": "2026-12-04",
+      "category": "安全",
+      "title": "八大科技公司联署后量子密码迁移声明，NSA 称\"近期发现\"威胁现有加密",
+      "summary": "亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文发布联署声明，支持美国政府要求组织尽快迁移到 NIST 后量子密码（PQC）标准。同日 NSA、CISA 与国家网络总监办公室另发声明，称前沿 AI 展现的数学解题能力对现有数字安全体系\"有实际影响\"，并提到\"近期发现\"构成对加密系统的重大威胁；CISA 同时表态当前 AI 进展尚不构成\"立即且广泛\"的威胁。Cloudflare CEO Matthew Prince 公开称\"不要忽视、不要低估\"。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
+      "remark": "要害不是\"AI 破解了 RSA\"——那是传言，Anthropic 后来说明只是标出了 PQC 迁移里的缺口。要害是 NSA 用\"不要忽视、不要低估\"催迁移，等于官方承认密码学的换挡时间表被 AI 提前了。凡是自建加密、签名、证书链的系统，PQC 迁移从合规议题变成路线图议题。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "产业",
+      "title": "AI 泡沫的先行指标还没变红：B200 时租价反从 6.4 涨到 8.9 美元",
+      "summary": "TechCrunch 12 月 3 日梳理 Ornn、SiliconData、SemiAnalysis 三家算力价格指数后发现：尽管英伟达芯片走私风波和对华新规搅动市场，GPU 现货租金并未下跌。Ornn 口径 B200 时租从三个月前的 6.38 美元涨到 8.92 美元，SemiAnalysis 为 5.52 涨到 6.62。业内称远程访问禁令只带来一次性小幅回落，约 1GW 算力回流但不足以造成过剩。S&P 上周也刚上线自己的美国 GPU 算力价格指数。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+      "remark": "判断 AI 是不是泡沫，别听叙事，看租价——这是全行业唯一高频、可交易、难美化的价格信号。现在还在涨，说明需求端没塌。但样本有偏差：指数多来自 neocloud 的短租，超大厂长期合同不在里面，真转冷时短租价会先松动。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "大模型",
+      "title": "上海创智学院学生团队从零训出 2660 亿参数开源基座 Nex N3",
+      "summary": "12 月 2 日上海创智学院发布 Nex N3-266B-Base：总参数 2660 亿、激活 130 亿、支持 100 万 token 上下文，预训练 15.4 万亿 token 加 4000 亿退火 token。架构以 DeepSeek-V4 设计为基础，改了两处——前三层换成稠密前馈、用恒等超连接替代流形约束超连接。团队以学生为主力，规模比上一代 30B 扩大近 9 倍，预训练只用 2 个月。4000 多个数据集全部由 agent 按标准自动检验，累计 264 次验证实验。轻量 SFT 后在 6 项 agentic benchmark 上有竞争力，Putnam 与研究生级代数题通过率均超九成，权重已开源。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/514531.html",
+      "remark": "真正值得记的不是\"又一个开源模型\"，而是造模型的能力开始从少数实验室扩散：两个月、学生团队、2660 亿参数，预训练门槛正从资本转向方法。他们那个实验也别放过——同一份数据改写，在三个起点模型上是 -6.6、0、+6.6 分。数据没有绝对好坏，只有匹配。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "电商",
+      "title": "黑五 AI 购物 agent 集体翻车：Stripe 渠道四天只花了 2000 万美元",
+      "summary": "The Verge 记者实测 Meta Muse、Gemini 等购物 agent：Muse 在沃尔玛结账卡了 16 分钟；买 AirPods 被拒，理由是沃尔玛不通过 agent 销售苹果设备；重试时 session 被定位到美国境外；随后人工下单也被风控判\"超数量限制\"取消。据纽约时报，通过 Stripe 钱包 Link 完成的 agent 订单在感恩节到网一期间仅 2000 万美元，而 Adobe 估算同期线上消费 486 亿美元。多数 agentic commerce 战报避而不谈到底多少人真通过 agent 买成了。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test",
+      "remark": "0.04% 的渗透率说明问题不在模型智商，在链路：风控、地域、平台策略、商品白名单，每一层都能把你挡在收银台外。做店铺的别急着为 agent 优化，先把商品页结构和库存接口理干净——agent 真起量那天，能被机器正确读懂的店先吃流量。眼下真正的价值是盯价格，不是替你下单。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "学术",
+      "title": "影视飓风做多模态 benchmark：13 款大模型最高正确率 25.9%",
+      "summary": "影视飓风联合国科大、南洋理工大学、上海交大、复旦、南大等推出多模态评测基准 MediaStormBench，用 330 段团队自己拍摄的实拍素材测试 13 款主流模型，第一名 Gemini 4 Carbon 正确率仅 25.9%。与其他 benchmark 不同，它考的是曝光、色彩、底层图像编码这类\"画面怎么呈现\"的专业问题，而非\"画面里有什么\"。首个子集 CameraLogBench 已在 GitHub 公开，论文 12 位作者中 7 位来自影视飓风。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/514496.html",
+      "remark": "25.9% 这个数字比任何\"超越人类\"的标题都有信息量：多模态在专业视觉领域还很早期。更有价值的是方法论——把一线生产里的具体判断做成评测集，比学术凭空设计任务更贴近真实失效点。任何人有一门手艺都能做自己的 bench，这是今年评测领域最健康的变化。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "产品",
+      "title": "Google 推出 AI 游戏共创工具 Pillowfort，基于 Gemini 4",
+      "summary": "Google 12 月 4 日发布实验性 AI 游戏制作工具 Pillowfort，基于 Gemini 4 模型家族：可从引导式提问起步，也可直接上传手绘草图和素材，制作、迭代并发布 2D/3D 游戏。交互上的关键设计是能暂停游戏、直接在画面上圈画标注提修改意见，而不只是聊天。作品可生成托管链接供他人在浏览器试玩或 remix，也能导出 ZIP；Google 明确用户上传素材不用于训练模型，Ustwo 等工作室已参与测试。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming",
+      "remark": "把\"改需求\"从打字改成在画面上圈一下，是 AI 创作工具一直缺的那一环——纯聊天界面表达空间意图效率太低。这个交互若跑通，UGC 游戏产能要重新定价。但它是实验性产品，先看留存，别看发布稿。"
+    },
     {
       "date": "2026-12-03",
       "category": "大模型",

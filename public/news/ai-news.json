@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-05T06:03:41.145986+08:00",
+  "updated_at": "2026-12-06T06:05:03.334420+08:00",
   "items": [
+    {
+      "date": "2026-12-06",
+      "category": "产业",
+      "title": "开源项目 KUDA 兼容 CUDA：非英伟达板子也能跑大模型，称快过 TensorRT",
+      "summary": "开发者社区曝出 EwokOS 项目及配套 CUDA 兼容框架 KUDA，可在英伟达 GA10B、高通 Adreno 690、博通 VideoCore VII 等板子上跑大模型，作者称同一块英伟达板子上推理速度比官方 TensorRT Edge-LLM 快近 50%。据报道作者疑似国内开发者。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/515097.html",
+      "remark": "数字先当宣传看，但方向值得盯：CUDA 的护城河一直是代码迁移成本，一旦兼容层可用，选芯片的依据就从生态转向性价比。做端侧和机器人方案的团队多了一条备选路线。"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "安全",
+      "title": "DoorDash 遭“自动化 AI 工具”入侵，用户地址电话泄露",
+      "summary": "DoorDash 披露 11 月遭网络攻击，黑客使用“自动化 AI 工具”进入系统，泄露用户姓名、邮箱、电话与配送地址；部分骑手的接单量和推荐奖金信息也被访问，银行卡与密码未涉及。公司称已即时封堵，未公布受影响人数和暴露时长。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+      "remark": "措辞是“自动化 AI 工具”而非“AI 自主攻击”，但方向已清楚：攻击的边际成本在掉。对平台方，批量枚举与异常调用频率的监控该提到和凭据管理同一档。"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "产品",
+      "title": "MiniCPM5-15B-A2.5B 开源：CMO 金牌水平，手机本地可跑",
+      "summary": "国产开源模型 MiniCPM5-15B-A2.5B（总参 15B、每 token 激活 2.5B）在 CMO 达到金牌水平：全程无人干预、每天 4.5 小时答题，人类选手中仅一人满分高于它。作者用 M4 Pro / 24GB 内存加 llama.cpp 4-bit 量化在本机跑通数学题、读文件改代码。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/515458.html",
+      "remark": "值得记的不是分数，是“15B 总参、2.5B 激活、手机能跑”这个组合——端侧复杂推理的门槛又降一档，本地化 agent 的产品空间在变大。"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "研究",
+      "title": "DeepSeek V4.1-Flash 改造成循环 Transformer：18 层循环 8 轮，KV 缓存降到 1/36.8",
+      "summary": "UCSD、清华、南大等团队把 DeepSeek V4.1-Flash 编码器的 18 层圈成一个循环块，用同一组权重连跑 8 轮。每 token 的全局 KV 缓存占用降到传统方案的 1/36.8；4 张 GB200 上传统方案放不下一个 128K 请求，新方法可同时容纳多个。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/515552.html",
+      "remark": "把“多轮思考”落在缓存复用而不是堆参数，是推理成本曲线上的真突破。对做长上下文产品的人，意义是同等显存能扛的并发翻几倍。"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "研究",
+      "title": "Claude 预训练 loss 曲线公开：绝大多数模型训练算力不足 10²⁶ FLOPs",
+      "summary": "Anthropic 联合创始人 Jared Kaplan 公开历代 Claude 的预训练 loss 曲线，含两款未公开的内部模型。要点：今年绝大多数 Claude 训练算力不足 10²⁶ FLOPs；预训练几乎原地踏步时能力仍大幅提升（GPT-4o 到 o3 即例）；过度限制预训练反而可能推高安全风险。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/515539.html",
+      "remark": "Scaling Law 奠基人亲自出来给 Scaling 踩刹车，是今年最重要的信号之一。对做模型评估的人，意味着算力已不是能力的唯一解释变量，benchmark 与 RL 投入的权重得重估。"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "安全",
+      "title": "Anthropic 与 OpenAI 联合声明：在不公开模型测试中发现互联网加密弱点",
+      "summary": "两家 12 月 5 日发布联合声明：在测试未发布模型时各自独立发现现行互联网公钥加密体系中的数学弱点。这些弱点一直存在，不影响 NIST 后量子标准，也不是对公众的即时威胁。两家已向美国政府报告，并把自身系统的后量子迁移从数年之后提前到 2027 上半年。",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "remark": "分量不在“AI 破解加密”的标题，而在时间表——迁移提前数年，等于承认攻击窗口可能比预期短。企业现在该盘的是哪些系统还依赖传统公钥算法。"
+    },
     {
       "date": "2026-12-05",
       "category": "研究",

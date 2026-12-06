@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-06T06:05:03.334420+08:00",
+  "updated_at": "2026-12-07T06:02:45.870585+08:00",
   "items": [
+    {
+      "date": "2026-12-07",
+      "category": "产品",
+      "title": "Apple 或在给 AI agent 建 App Store：Siri 接第三方 agent，Gurman 说是「软件的老思路」",
+      "summary": "Bloomberg 的 Mark Gurman 称，苹果考虑的不只是给 App Store 加一个 AI 分区，而是把第三方 AI agent 打包成带自身 agent 的 app，让 Siri 接入调用。他批评这仍是「对软件的老做法」，并拿 HomeView 举例：其操作系统是 iOS、tvOS、CarPlay 的拼盘，主屏还是 app 网格加小组件加触摸界面，而不是一个能主动感知环境、替用户办事的家庭管家 agent。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "remark": "苹果的短板不在模型，在入口要不要重定义。只要还是「上架—审核—分成」，agent 生态就跑不过系统级原生 agent。对开发者是窗口期信号：先把自家服务做成 agent 可调用的接口，等 Siri 开放时才有牌可打。"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "政策",
+      "title": "YouTube 把 AI 生成音乐踢出分成池，同时开始检测歌声仿冒",
+      "summary": "YouTube 宣布在所有平台把完全 AI 生成的音乐排除出订阅分成，此前 Tidal、Deezer 已先做后禁。同时上线歌声 likeness 检测：原本只覆盖视频里的人像与声音，现在扩展到 AI 模仿歌手的声音，艺人可选择加入并举报下架。环球音乐首席数字官 Michael Nash 称这是「有意义的一步」，认为新工具能帮艺人标记对其歌声的欺骗性模仿。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+      "remark": "平台治理的顺序一直是先取消分成、再下架、最后封号。对做内容的人是明确信号：AI 音乐能发，但别把变现押在分成上。真正值得跟的是 likeness 检测的技术口径——靠声纹模型判定的话，误伤率和申诉成本会变成新的运营负担。"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "技术",
+      "title": "MSRA 开源极简 Agent 框架 Freehand：只给一个 bash，跑赢三大官方 Harness",
+      "summary": "微软亚洲研究院联合西交、浙大、复旦发布 Freehand：静态前缀砍到约 0.35K token，只给约 200 词说明、一个可自设超时的 bash 接口、一份模型可自行编辑的 transcript.json，外加每轮一行的成本仪表盘；不写死工作流、不中途插提醒。在 Terminal-Bench 4、Terminal-Bench Science、ALE、OSWorld 2.1、AutomationBench 上对 GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon 平均提分 5.1%，单任务成本从 7.34 降到 3.73（-49.2%），速度比竞品快 17%-62%。反过来，换到中低档模型，官方 Harness 重新占优。目前无内置沙箱与审批弹窗，命令以本地权限运行。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/515599.html",
+      "remark": "「苦涩的教训」在 agent 层复现：脚手架里每一行人类先验，对强模型是束缚、对弱模型是拐杖。产品上的启示是分层——强模型配薄壳，弱模型配厚壳。成本腰斩比那 5.1% 更值钱，直接决定 agent 产品能不能跑出毛利。"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "研究",
+      "title": "OpenAI 宣称用 AI 证伪四维光滑庞加莱猜想，仓库已有 736 篇论文等数学界批改",
+      "summary": "OpenAI 在 GitHub 数学仓库更新预印本，称内部未公开模型构造出无穷多个两两不微分同胚的四维球面，并给出 Lean 形式化证明；另宣称顺手证伪二维纽结的光滑解结猜想。两条论证线是 Khovanov 同调的 Skein Lasagna Module 与规范场论的非阿贝尔单极子计数，还算出某个奇异四维球面的 Yamabe 不变量为 -8√2π。已知的边界：形式化证明的论证路径与论文不同、只覆盖核心结论，且 PR 备注准备时未运行 Lean 与 Comparator。仓库累计 736 篇论文、376 组结果，约 42% 有形式化证明，均出自同一内部模型，平均每题约 3 小时 ChatGPT Pro 级算力。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/515507.html",
+      "remark": "关键不是「AI 又解了个猜想」，而是评审被压垮了——出题、解题、验题的成本结构翻转，数学界现在缺的是审稿算力。看这类新闻的成色只盯一个指标：Lean 到底跑通没有。没跑通就只能算待验证的原始数据，OpenAI 自己在仓库首页也是这么写的。"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "安全",
+      "title": "布了四周 LLM 蜜罐：42.7 万次请求里，探 MCP 端口的比调模型的多 4 倍",
+      "summary": "Vectoral 用 LiteLLM、vLLM、Ollama 伪装成「没设密码可白嫖」的推理服务，四周收到 426,832 次请求、来自 11,312 个地址。第一个恶意请求 5 小时内到达；38% 的地址只出现一次，中位数只发 2 个请求。只有约 6% 的地址真的让模型生成内容，约四分之三的请求是清点资产（模型列表、版本、健康检查）；7.5% 在找 .env、.git/config 和云凭据，6.4% 打的是根本没在跑的 WordPress、Fortinet。最反直觉的一条：2,161 个地址探测 MCP server 端点，而向模型提问的只有 630 个。约 16% 的流量明确恶意。",
+      "source": "Vectoral",
+      "url": "https://vectoral.com/blog/llm-honeypot-network",
+      "remark": "结论很硬：暴露在公网的 LLM 端口，先被当普通开放端口扫，再被当模型服务用。对自建推理服务的人，动作就三条——别裸奔在公网、给 MCP 端点单独鉴权、按地址维度做频率与行为告警。MCP 被扫得比模型接口还多，说明攻击面已经跟着 agent 生态一起迁移了。"
+    },
     {
       "date": "2026-12-06",
       "category": "产业",

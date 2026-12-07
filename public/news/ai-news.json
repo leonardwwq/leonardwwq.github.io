@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-07T06:02:45.870585+08:00",
+  "updated_at": "2026-12-08T06:04:48.401639+08:00",
   "items": [
+    {
+      "date": "2026-12-08",
+      "category": "政策",
+      "title": "英伟达与北京的「非公开协议」被翻出：DeepSeek 称据此训练了前沿模型",
+      "summary": "黄仁勋在国会作证时承认与中方有一份“不是秘密、只是不公开”的协议。TechCrunch 追查到它源于 2019 年英伟达 69 亿美元收购以色列 Mellanox 时中方反垄断审批的附加条款，约定关键技术不得迁往美国；DeepSeek 称 2024 年训练前沿大模型用的正是受该协议约束的技术，可能牵出出口管制违规。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+      "remark": "这条把出口管制、并购审批、模型训练三条线拧在一起。看点不是“秘密”，而是合规链条一旦被逐条对齐，过去默认的灰色空间会被重新定价。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "产品",
+      "title": "Suno 要给 AI 音乐分档贴标：全 AI 生成 vs 有人工参与",
+      "summary": "在 YouTube 宣布把全 AI 生成曲目踢出分成池后，Suno 表态支持，并计划推出新标签，区分“一句提示词生成整首歌”和“多工具、有人工参与”的作品，主张单提示词低投入的曲子应强制披露。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+      "remark": "平台治理开始从“是不是 AI”转向“人参与了多少”。对创作者是披露成本前置，对平台是得先能度量“人工参与度”，这本身就是道难题。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "技术",
+      "title": "Cohere 开源转录模型升级 Transcribe 2，另推 4.5 亿参数 Nano 版可跑终端",
+      "summary": "Transcribe 2 仍是 20 亿参数，但词错率更低，新增词级时间戳与自动语种识别，并提供 verbatim / clean 两种模式（clean 适合听写类 App）；同时发布 4.5 亿参数的 Nano 版，可在消费级设备本地运行。Cohere 称其为排名最高的开源转录模型。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+      "remark": "转录正往“端侧 + 开源”挤压。Nano 版的价值不在精度，而在把语音入口塞进本地设备，绕开云端延迟和隐私顾虑。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "产品",
+      "title": "OpenAI 年化收入约 500 亿美元，但季度增长低于预期",
+      "summary": "据 WSJ，OpenAI 到 11 月底年化收入约 500 亿美元，与两个月前基本持平，意味着本季度增长未达预期。11 月 17 日刚发布新旗舰模型却未见收入立即抬升，叠加 GPT-6.2 上线时的计费错误打折，增长动能存疑。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "remark": "500 亿是量级里程碑，但“持平”才是信号。新模型没带来收入拐点，要么变现滞后，要么需求见顶——两种解释对估值都不友好。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "技术",
+      "title": "姚期智、杨植麟首次联手出题：Kimi 刷新 629 条边图论纪录，只多画出一条边",
+      "summary": "Kimi 在一个博士级图论问题上刷新参考纪录，构造从 628 条边推进到 629 条。方法上把 9 维可逆矩阵的枚举压缩为有限类别组合，再构造含 204 个非负变量的整数线性系统，用“系数全非负却等式为负”的矛盾否证了反例的存在。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/ai/3vRqaeAILJdgRlhL.html",
+      "remark": "值得注意的不是数字，而是它把“证明”转成了可搜索的约束求解。模型在结构化数学里给出可验证的一步推进，比刷榜更接近真研究。"
+    },
     {
       "date": "2026-12-07",
       "category": "产品",

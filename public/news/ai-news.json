@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-08T06:04:48.401639+08:00",
+  "updated_at": "2026-12-09T06:03:30.944434+08:00",
   "items": [
+    {
+      "date": "2026-12-09",
+      "category": "技术",
+      "title": "清华曹婷谈具身自进化：我们已在这条路上走很远",
+      "summary": "清华曹婷团队做具身智能的自进化闭环（如 Zetta、Zeva 系列），她回应具身今年才追自进化的说法，认为团队在数据回流与模型自迭代一体化上已经提前布局很久。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/ai/YcIBZiMtehhzYJsR.html",
+      "remark": "自进化正在成为具身智能的主流叙事，但真正的门槛是闭环能不能跑起来——数据回流、模型迭代、任务验证三件事要同时成立。谁先跑通工程闭环，谁的说法才站得住。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "技术",
+      "title": "商汤 20% 资源投向背后：林达华谈拼手速与长期竞争力",
+      "summary": "商汤把约 20% 资源投入一条长线方向，林达华在访谈中解释这套配置的逻辑：既要拼短期落地的手速，也要保住长期技术竞争力。文章拆了商汤在资源分配上的取舍。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/ai/0u1BjHIMazUFuNZc.html",
+      "remark": "对做产品的读者有参考价值：资源怎么在马上要结果和三年后才有用之间切。20% 这个比例本身就是一种态度——给长线留固定仓位，而不是等有余力再说。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "政策",
+      "title": "Anthropic 给 Claude 加护栏：禁止用于研究破解加密算法",
+      "summary": "Anthropic 上线新限制，阻止用户用 Claude 研究如何攻破广泛使用的加密算法。这是在模型能力外溢到安全敏感领域后，厂商主动划红线的动作。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+      "remark": "厂商自设护栏本质是风险前置：等出事再补，代价是监管直接介入。但也埋了个矛盾——同样能力在安全研究里是刚需，一刀切会逼走白帽用户。边界怎么画，会是接下来反复拉扯的点。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "产品",
+      "title": "Concept 融资 1800 万美元，教 AI Agent 学会当个好同事",
+      "summary": "Concept 完成 1800 万美元融资，做的是给 AI Agent 补上职场上下文：理解公司使命、自己的目标和职责边界。创始人认为这是当下 Agent 最大的缺失环节——能干活的 Agent 不少，知道自己在组织里该干什么的不多。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+      "remark": "这条踩中的是真痛点：Agent 落地卡住的往往不是能力，而是权限、边界和上下文。谁能让 Agent 稳定嵌进组织流程，谁就拿走了企业市场的入口。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "产品",
+      "title": "Google 发布 Nano Banana 3：原生支持图层与非破坏性编辑",
+      "summary": "Google 新一代图像模型 Nano Banana 3 主打专业修图能力：能更好地区分画面中的物体、把一张图拆成多个图层，并支持多轮连续编辑而不破坏原图。定位从生成好看图片转向可反复迭代的编辑工作流。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
+      "remark": "图层+非破坏性编辑是 Photoshop 的核心护城河，Google 直接把它搬进生成模型。信号很明确：图像模型的竞争从出图质量转向能不能进入专业生产流程。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "政策",
+      "title": "《纽约时报》起诉 xAI，指控其用版权作品训练 Grok",
+      "summary": "纽约时报对马斯克旗下 xAI 提起诉讼，指控其未经授权用 NYT 版权内容训练 Grok。此前 NYT 已对 OpenAI、微软、Perplexity 发起同类诉讼，这次把诉求扩展到 xAI，等于把训练数据是否合法的问题覆盖到主流大模型玩家。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
+      "remark": "版权诉讼已经从个案变成行业税。对创业公司意味着数据来源必须留痕，对巨头意味着和解金会进成本结构。真正的分水岭不是谁赢，而是法院最后怎么定义合理使用。"
+    },
     {
       "date": "2026-12-08",
       "category": "政策",

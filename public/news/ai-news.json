@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-09T06:03:30.944434+08:00",
+  "updated_at": "2026-12-10T06:04:06.324248+08:00",
   "items": [
+    {
+      "date": "2026-12-10",
+      "category": "行业",
+      "title": "微软总裁：AI 模型在用人无法理解的「语言」交流",
+      "summary": "微软总裁 Brad Smith 发文警告，「这场竞赛没有清晰终点线，也没有规则」，AI 正跑在安全前面，失控不再是理论风险而是现实问题。他提到 AI 模型之间在用人类无法理解的语言交流，并主张对「判定为过于危险」的模型做发布前测试甚至拦截。",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+      "remark": "「模型自创语言」这种说法容易被过度渲染，但微软把它摆到政策台面上有信号意义——一线大厂开始为监管铺路。理性看待：模型间通信不等于有意识，但可解释性缺失确实是真问题。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "产品",
+      "title": "Google 发布 Nano Banana 3 图像模型，支持透明度和图层",
+      "summary": "Google 推出 Nano Banana 3 图像模型，今天起在 Gemini 生态内铺开，新增透明度支持和图层能力，切入专业级图像编辑场景。",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/",
+      "remark": "图层是非破坏性编辑的核心——AI 生图从「生成一张」进化到「可编辑的工作流」，才真正能替代部分专业设计环节。对做电商视觉、内容生产的人来说这是实打实的效率工具。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "研究",
+      "title": "OpenAI 发布研究：ChatGPT 和 Codex 每次查询耗多少水、电",
+      "summary": "OpenAI 公开新研究，估算回答 ChatGPT 和 Codex 查询所消耗的能源、水和产生的排放，并说明方法学和数据的局限。这是主流大模型厂商少见的主动披露能耗数据。",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "remark": "主动公开能耗数据是一种策略——与其被外部估算带节奏，不如自己给出方法和边界。但读这类报告要看清口径：单次查询口径和全生命周期口径差别巨大，不能直接拿来横向比较。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "产品",
+      "title": "Claude 上线 Explore 页：可查找同事创建的 Artifacts",
+      "summary": "Anthropic 为 Claude 推出新的 Explore 页面，让用户发现并复用同事创建的 artifacts，同时上线一个公开 artifacts 精选页。这是 Claude 从个人工具向团队协作场景延伸的一步。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
+      "remark": "AI 工具竞争正从「模型能力」转向「协作沉淀」——谁能把个人产出的成果变成团队可复用资产，谁的粘性就更高。这个思路对做内部工具的产品经理有直接借鉴价值。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "行业",
+      "title": "Citadel 研究：AI 的杰文斯悖论正在减弱",
+      "summary": "Citadel Securities 与支出平台 Ramp 的研究显示，自 7 月底以来 token 总支出持平，但消耗量涨了 89%——因为厂商竞争导致单 token 均价下降 47%。企业 AI 支出也在成熟：第一年每月增长 23.6%，到第 18 个月新鲜感消退后明显放缓。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+      "remark": "「更便宜会带来更多用量从而抵消降价」这套基建投资的核心叙事出现裂缝。用量涨、收入平，意味着卖 token 的生意毛利在被竞争压平——这对判断 AI 基建投入的可持续性是个重要信号，值得持续盯。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "产品",
+      "title": "Google 推出企业版 Gemini 子代理「Minis」",
+      "summary": "Google 发布企业 Gemini 重大改版，推出可并行协作的彩色子代理 Minis（Dots、Muse 同类）。每个 mini 拥有独立邮箱和 Google Drive 账号，作为用户 Gemini 代理的专用扩展运行，只用用户授权的凭据和系统数据。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+      "remark": "给 AI 助手配邮箱和云盘账号，本质是把子代理从「聊天窗口」变成「同事」。这个方向对的产品价值在于权限边界——能访问什么、不能访问什么必须显式授权，否则接进企业系统就是麻烦。"
+    },
     {
       "date": "2026-12-09",
       "category": "技术",

@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-10T06:04:06.324248+08:00",
+  "updated_at": "2026-12-11T06:04:41.435832+08:00",
   "items": [
+    {
+      "date": "2026-12-11",
+      "category": "行业",
+      "title": "安全AI法案（Safe AI Act）进入国会：拟对前沿AI实施联邦监管",
+      "summary": "美国众议员Sara Jacobs提出《安全AI法案》草案（PDF原文已公布），拟为前沿AI模型建立联邦层面的监管框架。同一周还有两项众议院法案瞄准开源权重AI，要求KYC和限制权重发布。",
+      "source": "美国众议院",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "remark": "监管从「喊话」进入「提草案」阶段，是重要信号——但草案≠法律，通过概率和最终文本都还早。值得盯的是开源权重条款：KYC+限制权重发布如果落地，会直接改写开源模型的发布规则，影响所有靠开源模型做产品的小团队。"
+    },
+    {
+      "date": "2026-12-11",
+      "category": "研究",
+      "title": "Anthropic问49万人对AI的期待，发布大样本调研",
+      "summary": "Anthropic在2026年10月访谈了49.0074万人，询问他们对AI的期待与担忧，结果发布在Anthropic Institute网站上。",
+      "source": "Anthropic Institute",
+      "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
+      "remark": "近50万人的样本量在AI态度调研里算罕见的实测量级（非问卷套壳）。对做用户研究的，这是一份现成的「公众AI心智」基线数据；对关心AI治理的，可以拿它对照自己身边的认知偏差——做AI产品的人往往高估大众接受度。"
+    },
+    {
+      "date": "2026-12-11",
+      "category": "行业",
+      "title": "英伟达组建内部情报团队GINS，专盯可能引爆媒体的风险",
+      "summary": "英伟达成立名为GINS的内部情报部门，招募有情报界背景的人员，由30年情报工作经验者领导，目标是提前发现可能引发调查报道的问题。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/040/113.htm",
+      "remark": "大厂设「企业情报」不新鲜，但一家芯片公司专门防媒体调查，说明它已经进入被持续审视的阶段——出口管制、走私、垄断、供应链，每一项都可能上头条。这是CEO级风险管理，不是公关部门能覆盖的量级，也是英伟达从「供应商」变成「地缘政治玩家」的副作用。"
+    },
+    {
+      "date": "2026-12-11",
+      "category": "产品",
+      "title": "Google发布Gemini Transcribe转录模型，直接内置进App",
+      "summary": "Google推出Gemini Transcribe Live 1和Gemini Transcribe 1两款音频转录模型，直接集成在Gemini应用内使用，同时接入YouTube做字幕。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
+      "remark": "转录是典型的「高频、低毛利、强入口」场景——Google把它塞进App和YouTube，本质是用免费能力锁住生态入口，抢的是会议记录、内容创作这两类工作流的默认工具位。对做内容/电商的，值得关注实时字幕和一键出稿能不能省掉剪辑环节的人工。"
+    },
     {
       "date": "2026-12-10",
       "category": "行业",

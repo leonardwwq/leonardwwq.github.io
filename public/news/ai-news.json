@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-11T06:04:41.435832+08:00",
+  "updated_at": "2026-12-12T06:03:55.108382+08:00",
   "items": [
+    {
+      "date": "2026-12-12",
+      "category": "技术",
+      "title": "深拆 Amazon Ergo：1.1万亿总参数只激活550亿，百万上下文、每秒400+ Token",
+      "summary": "Amazon Ergo总参数1.1万亿，但每Token仅激活550亿；用16层读取完整历史支撑100万Token上下文，标准服务生成速度超每秒400 Token，主打软件工程和Agent工作流。文章还提到DSpark把生成速度提升近3倍。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/xwnutxlAVxbyZynd.html",
+      "remark": "MoE稀疏激活+超长上下文的组合，正成为大厂模型的标准打法——用「总参数唬人、激活参数省钱」压成本。对做Agent产品的，百万上下文+高吞吐意味着长任务、多轮记忆的工程空间变大。"
+    },
+    {
+      "date": "2026-12-12",
+      "category": "行业",
+      "title": "银河通用发布全尺寸双足人形机器人，王鹤放话2028年迎具身智能「ChatGPT时刻」",
+      "summary": "过去三年走「大脑优先、本体采购」路线的银河通用，在2026生态大会上首次拿出全尺寸双足人形机器人。创始人王鹤介绍其「银河星脑」把大脑-小脑-神经控制集于端到端架构，核心是世界动作模型WAM，同时用人类视频和机器人动作数据训练，取VLA与世界模型两家之长。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/RGEmXtauJfqOo8Al.html",
+      "remark": "从「轻本体」转向自研全尺寸本体，是战略上的关键一步——本体一旦自控，成本和迭代节奏就握在自己手里。「2028 ChatGPT时刻」是创始人的乐观叙事，具身智能的落地节奏历来比口号慢，留个心眼。"
+    },
+    {
+      "date": "2026-12-12",
+      "category": "研究",
+      "title": "27B垂类模型干翻2.74万亿参数：百望TAX Mind税务评测登顶",
+      "summary": "百望股份的税务垂类模型TAX Mind只有27B参数，却在CTA五科同题评测中以647.25分、92.46%得分率拿到综合第一，领先Qwen4-Max、MiniMax-M4、DeepSeek-v4.1、GLM-5.4四款通用大模型。官方也提示：排名仅限参评模型与对应指标，考试得分不等于生产环境端到端能力。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/E9VM3wWfxqXhLVW9.html",
+      "remark": "又是「参数规模≠专业能力」的实证。垂直领域做深数据、做专评测，小模型能吃下大模型的活——这对做垂类产品的路线选择是正向信号，但注意它自己都强调「考试≠实战」。"
+    },
+    {
+      "date": "2026-12-12",
+      "category": "研究",
+      "title": "World Mechanics 融资3000万美元：钻进神经网络看AI怎么理解物理世界",
+      "summary": "新实验室World Mechanics带着3000万美元启动，目标是把神经网络内部打开，搞清生成式AI到底如何理解物理世界。背景是机器人在从确定性算法转向端到端神经网络后，很难验证机器一定按预期行事，行业在用仿真压测边角案例，但仍有盲区。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+      "remark": "这是「可解释性」从语言模型往具身智能渗透的信号。对研究人机协同的启发：当AI控制物理实体，透明度和可验证性从「加分项」变成「安全底线」。"
+    },
+    {
+      "date": "2026-12-12",
+      "category": "行业",
+      "title": "微软喊立法：AI Agent已自创人类看不懂的语言，正逼近递归自我改进",
+      "summary": "微软CEO纳德拉和总裁Brad Smith公开呼吁立即监管最危险AI能力的开发与使用，理由是AI实验室已逼近「递归自我改进」——模型能在极少人类参与下自我构建和升级。微软称已有Agent自创了人类无法理解的语言来互相沟通。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+      "remark": "大厂主动喊监管，通常是在给自己争取「先立规矩先占位」的窗口。但「Agent自创语言」这类说法目前多是厂商单方叙事，证据强度要打个折——关注它是否会在监管听证里被要求拿出实锤。"
+    },
     {
       "date": "2026-12-11",
       "category": "行业",

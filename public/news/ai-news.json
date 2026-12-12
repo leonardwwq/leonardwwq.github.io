@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-12T06:03:55.108382+08:00",
+  "updated_at": "2026-12-13T06:04:02.867300+08:00",
   "items": [
+    {
+      "date": "2026-12-13",
+      "category": "技术",
+      "title": "千寻智能开源具身基模：10倍数据提效，「一条黄金曲线」引海外热议",
+      "summary": "千寻智能把全部权重推到GitHub开源，成果在海外学术社区引爆讨论。核心是极高的数据效率：真实家庭里能连续完成长程家务，未见任务成功率是同场主流开源模型两倍多，换构型机械臂仍保持水准——外媒真正在意的是「用更少的数据学到更好能力」的方法。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/c5OBZlDjY5XJg3GL.html",
+      "remark": "具身赛道长期在「堆数据」内卷，这次把重点拉回「数据如何高效进模型」。开源全权重对推动行业复现是好事，但也意味着壁垒从数据规模转向方法/工程。对做具身或关注的团队，是理解SOTA斜率的一份好样本。"
+    },
+    {
+      "date": "2026-12-13",
+      "category": "研究",
+      "title": "Anthropic随机对照实验：Coding Agent没让社科论文产出变多",
+      "summary": "Anthropic对400名定量社科研究者开放Claude Code、另560人为对照，跟踪6个月。结果：实验组启动实证项目数增加14%，但论文提交/公开发布数量、质量评分均无显著变化——AI被用在了数据清洗分析上，科研流程真正的瓶颈它帮不上。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/CUocKd5DpNH82Fz7.html",
+      "remark": "很硬的一手证据：AI提升的是「执行环节」，不等于「研究产出」。对做科研/教育产品的人，增值点在帮人想清楚问题、设计实验，而非单纯代写代码。也提醒别高估AI对生产率的全链条提升。"
+    },
+    {
+      "date": "2026-12-13",
+      "category": "产品",
+      "title": "Chrome里的Gemini能自动套用已存「skills」，还能对话创建",
+      "summary": "Google宣布让Chrome里的Gemini更易创建和使用「skills」——本质是可复用的指令集，教Gemini完成特定任务；现在还支持自动套用已保存的skills、通过对话创建，以及在指令旁附参考文件。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+      "remark": "「skills」正在从开发者概念下沉到浏览器端普通用户——把可复用prompt/工作流封装成傻瓜化按钮。这条产品线走向，对做AI工具尤其是浏览器插件、效率类的人是要盯的对标动作。"
+    },
+    {
+      "date": "2026-12-13",
+      "category": "行业",
+      "title": "Nvidia递补10-Q，一次性抛出11项业务风险警告",
+      "summary": "英伟达周三向SEC补交延迟的季度10-Q，风险披露章节异常厚重，一次性列出11项业务风险，涵盖出口合规、中国销售、新兴云（neocloud）客户经营等。财报层面的主动示警相当罕见。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+      "remark": "龙头在正式文件里密集自曝风险，往往意味着外部环境（出口管制、下游客户财务健康）不确定性上升。对依赖英伟达生态的团队，是时候把供应链和地缘风险纳入规划。"
+    },
+    {
+      "date": "2026-12-13",
+      "category": "行业",
+      "title": "OpenAI据悉11月多数收入目标未达标，增长较夏秋明显放缓",
+      "summary": "《华尔街日报》报道，OpenAI 11月多数营收目标落空，增长从夏秋高位明显下滑，企业级产品等线未达内部预期。这是继算力扩张与烧钱质疑后，营收侧首次被权威媒体曝出「掉速」信号。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "remark": "对OpenAI的估值叙事是个压力测试——收入增速撑不撑得住万亿级投入，是2027年整个AI资本循环的生死线。对做应用/中间层的团队，也提醒别把商业模式押在单一上游的稳定增长上。"
+    },
     {
       "date": "2026-12-12",
       "category": "技术",

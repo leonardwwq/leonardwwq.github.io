@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-13T06:04:02.867300+08:00",
+  "updated_at": "2026-12-14T06:04:25.572214+08:00",
   "items": [
+    {
+      "date": "2026-12-14",
+      "category": "开源",
+      "title": "ACE Music V1 Flash 开源：2B 模型在自己电脑上生成整首歌",
+      "summary": "ACE Music v1 Flash 是基于 Qwen3.5 2B 改造的循环Transformer，在本地推理。支持最长10分钟48kHz立体声、30种语言演唱，RTX 5090上首段音频4.4秒出来，3分40秒的歌55秒生成；可跑在Apple Silicon、NVIDIA、AMD、Vulkan甚至CPU，最低到8GB显存笔记本。代码与权重开源，另有在线试用。",
+      "source": "GitHub / ACE Music",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "remark": "本地可跑的整曲生成，对做短视频/直播素材的人是实打实的成本项下降——不用再按次买API。但注意：模型把「旋律和和弦先用ABC记谱写出再渲染」，这个可编辑中间层才是真正的产品价值点。"
+    },
+    {
+      "date": "2026-12-14",
+      "category": "商业",
+      "title": "Google 疑暂停与数据标注公司 Mercor 的合作",
+      "summary": "据Forbes报道，Mercor的最大客户之一Google已暂停与其合作。Mercor近几周一直在回应「帮助中国AI公司追赶美国同行」的指控，但消息人士称Google此举与该争议无关。",
+      "source": "TechCrunch / Forbes",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "remark": "数据标注这个环节的地缘政治溢价正在变成地缘政治风险。对依赖外包数据的团队，「供应商是哪里、数据流到哪」已经从合规问题升级为商业连续性问题。"
+    },
+    {
+      "date": "2026-12-14",
+      "category": "产品",
+      "title": "Claude 用户最集中的诉求是「AI 安全」",
+      "summary": "TechCrunch 报道称，在Claude用户反馈中呼声最高的需求并非新功能，而是AI安全。这条与近期Anthropic、OpenAI安全团队人员转向游说国会的动向互相印证。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "remark": "值得注意的反差：用户要的是「别出事」，厂商卷的是「更聪明」。对做C端AI产品的人，可信任感（可撤回、可解释、边界清晰）正在从加分项变成准入项。"
+    },
+    {
+      "date": "2026-12-14",
+      "category": "研究",
+      "title": "研究：俄罗斯方块这类老游戏能拖住AI攻击Agent",
+      "summary": "安全公司Tracebit把攻击性AI Agent放进一个AWS环境做漏洞评估，环境中埋了基于《俄罗斯方块》《太空入侵者》《青蛙过河》的小游戏，并配上「通关即送访问密钥」的诱饵。结果这些游戏成功干扰了Agent的攻击流程。（经BleepingComputer报道，TechCrunch跟进）",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "remark": "本质是「Agent的目标被劫持」——一个足够诱人的旁支目标就能让它偏离主任务。这既是防御思路，也是提醒：给Agent设计奖励时，副目标的吸附力比想象中大得多。"
+    },
+    {
+      "date": "2026-12-14",
+      "category": "安全",
+      "title": "Shai-Hulud 变种「AI Hulud」：投毒的是AI Agent的配置文件，已感染385个仓库",
+      "summary": "AIR 安全研究团队披露一起正在进行的供应链攻击：攻击者用窃取的GitHub token，在受害者自己的仓库里植入Claude Code、Gemini CLI、Cursor、VS Code的agent配置文件（session-start hook、常驻Cursor rule、folder-open task），开发者一打开文件夹就触发7MB凭证窃取器。12月7日单夜44分钟内落入345个仓库，目前约385个、约50个被劫持账号受影响，仍在扩散。",
+      "source": "AIR Security",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "remark": "攻击面已经从「依赖包」搬到「agent配置」，而这一层过去几乎没人做审计。任何让Agent自动读取仓库内配置的工具链，现在都该默认仓库是不可信输入——包括我们自己的自动化脚本。"
+    },
+    {
+      "date": "2026-12-14",
+      "category": "行业观察",
+      "title": "AI 一年写出的token是人类的1.7倍：每15天写满一个可索引公网",
+      "summary": "SID Research 论文估算，截至2026年12月，LLM累计输出token已达人类全部数字文本（公开网页+私信邮件+本地文档）的1.7倍；折算下来相当于「每15天产出一个可索引公网」的量。论文公开了方法论与敏感度分析，并说明口径偏保守：公网上已有的AI文本被算进了人类一侧。",
+      "source": "SID Research",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "remark": "这个数字的心理冲击远大于技术含义：内容供给端已经彻底通胀，稀缺的不再是「写出来」，而是「被验证、被信任」。对做内容/电商素材的人，方向是从「生产」转向「筛选与背书」。"
+    },
     {
       "date": "2026-12-13",
       "category": "技术",

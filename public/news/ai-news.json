@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-14T06:04:25.572214+08:00",
+  "updated_at": "2026-12-15T06:03:28.218929+08:00",
   "items": [
+    {
+      "date": "2026-12-15",
+      "category": "行业",
+      "title": "Hugging Face 被要求「下载实名制」：美国 TRACE 法案直指开源模型",
+      "summary": "12 月 9 日美国国会提出 TRACE 法案：在 Hugging Face、GitHub 等平台下载「某些」开源 AI 模型需实名，个人违规最高罚 1 万美元，平台把关不严单次最高罚 5 万美元。「受中国政府支持的黑客」被列为主要威胁，多款中国开源模型被划入管制名单。开源社区强烈反弹。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/yanxishe/pMV2W2IzXlLIhNsX.html",
+      "remark": "如果法案通过，开源界的「公开即自由」这套共识就要被撕开一道口子。对中国开发者最直接的影响是：海外平台下载可能要凭证件，模型分发链条会变形。值得跟踪后续是否进入立法程序，但别把提案当定局。"
+    },
+    {
+      "date": "2026-12-15",
+      "category": "产品",
+      "title": "Google 新 Gemini agent 上线，对标 Muse 与 Instinct",
+      "summary": "Google 将新的 Gemini agent 向美国、加拿大、澳大利亚、韩国用户开放，直接对阵 Muse、Instinct 等第三方 agent 产品。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+      "remark": "巨头下场做 agent，第三方 agent 的窗口不会太长。早期 agent 用户的真正机会不是跟 Google 拼入口，而是找大厂够不着、又必须懂行业护城河的场景。"
+    },
+    {
+      "date": "2026-12-15",
+      "category": "产品",
+      "title": "OpenAI 推出 Skydive：语音操控电脑",
+      "summary": "Skydive 让用户直接对着 OpenAI 模型说话来控制电脑，主打高速的 computer use 操作。这是语音交互与 agent 自动化的一次合并。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+      "remark": "语音+电脑操控，本质是把「动嘴」直接接到「动手」上。对照现在多数 agent 还在让用户打字描述意图，输入带宽的瓶颈一下就打开了。但要盯两个硬问题：出错时能不能撤回、能不能解释为什么点那一下。"
+    },
+    {
+      "date": "2026-12-15",
+      "category": "商业",
+      "title": "Perplexity 以 350 亿美元估值融资，英伟达重金参投",
+      "summary": "Perplexity CEO 在 LinkedIn 披露：完成 350 亿美元估值新一轮融资，英伟达「大力支持」。相比 2025 年 9 月 200 亿美元估值翻近一倍。Srinivas 同时透露企业业务已占收入 48%（含 52 家 Fortune 100 客户），年内处理超 1 千万亿 token，74% 是 Computer/Teammates 的 agent 任务。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+      "remark": "估值翻倍+企业收入占比近半，说明「AI 搜索」单独卖不动了，转 B 端 agent 是真在跑量的。英伟达参投是另一层信号：芯片商在下注应用层用来托住自己的算力需求。对做 AI 产品的人，值得看的是它的「FDE 驱动企业单」这条路线——先驻场讲清楚，再签单。"
+    },
     {
       "date": "2026-12-14",
       "category": "开源",

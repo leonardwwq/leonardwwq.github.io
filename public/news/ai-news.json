@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-15T06:03:28.218929+08:00",
+  "updated_at": "2026-12-16T06:04:46.138632+08:00",
   "items": [
+    {
+      "date": "2026-12-16",
+      "category": "产品",
+      "title": "英伟达开放权重「决策模型」Decision：决策模型这一类正式成了赛道",
+      "summary": "英伟达推出首个开放权重决策模型 Decision：面向简单、可重复任务的廉价高速替代品（如评估决策概率），常用于 AI Agent 场景。该类目由前 OpenAI 研究员创立的 TypeSafe AI 今年 9 月发布 Jev 时定义。截至 11 月，决策模型（主要就是 Jev）已占 Vercel AI 网关全部模型请求的 1/4。英伟达版本可从 Hugging Face 免费获取，支持用自己的数据后训练，并针对自家硬件调优。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+      "remark": "值得记一笔的新品类：Agent 里大量子任务是「判断是/否、打概率」，用大模型做纯浪费。「大模型做规划 + 小决策模型做判断」的分层，成本可能直接砍一半。Vercel 那 1/4 的占比说明这不是概念。"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "研究",
+      "title": "颜水成新作：模型配好 Harness，9B 小模型能超过 DeepSeek、GLM",
+      "summary": "颜水成团队联合 A*STAR 与商汤提出递归自我改进框架 CoEvo-RSI：让模型与其 Harness（包裹模型的外层工具与流程框架）在每轮迭代中协同演化、持续匹配，9B 小模型在特定任务上可超越 DeepSeek-V4-Pro、GLM-5.3 等超大模型。研究指出的痛点是：模型升级后调用工具的输出格式或上下文管理方式变了，Harness 没同步，反而更慢更易失败。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html",
+      "remark": "这条对做 Agent 的人最值钱的一点：瓶颈常常不在模型，而在模型外面那层壳。你们选型时别只看排行榜分数，要问「换个 Harness 它还跑得动吗」。"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "商业",
+      "title": "英伟达据报暂停对华 AI 芯片出货",
+      "summary": "TechCrunch 报道，英伟达暂停向中国出货多款 AI 芯片——尽管按现行美国出口管制法规这些芯片技术上仍在允许销售之列。此举与近期对其 CEO 黄仁勋的调查和质询有关（被指将更强大的 AI 芯片转往中国）。两周前黄仁勋还在为公司对华策略辩护，称「在限制下卖芯片」是维持美国 AI 基础设施主导地位的最佳方式。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "remark": "注意这个词是「据报」，尚未获官方确认。但方向变化本身是信号：出口管制的长期趋势已经从「明文禁令」变成「企业自我审查」。做算力成本预算的，把这条当风险项而不是结论。"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "政策",
+      "title": "英国 CMA 下令 WhatsApp 放行第三方 AI 助手",
+      "summary": "英国竞争与市场管理局（CMA）在调查 Meta 的反竞争行为期间，要求 Meta 允许其他公司的 AI 助手在 WhatsApp 上运行。此前 Meta 于 12 月 14 日起收紧个人助手使用 WhatsApp 的权限，个人 AI 助手 Instinct 创始人称其被限制与用户通信、用户被迫迁往 Signal/Telegram 等平台。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+      "remark": "前一条还是 Gemini agent 进手机，这条是监管把「入口」强行打开。对做 C 端 agent 的团队：「在哪个平台上被允许存在」已经变成和模型能力同等重要的变量——别把分发全押在某一家消息平台上。"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "行业",
+      "title": "AI Agent 撞上「官僚主义」：内部报告曝光一个 Agent 团队每天互相请示 6 万次",
+      "summary": "TechCrunch 报道一份内部 AI 使用报告：某 AI 实验室最常用的 agent 平台同时运行约 4.3 万个 agent，而全职员工只有约 5300 人；3 月到 10 月，公司公开频道里 99% 以上的消息是发往 agent 或由 agent 发出的。其中一个 agent 团队因自我繁殖的「官僚流程」拖慢任务——每条简单命令都要脚本、版本号、规划备忘、预演和跟进报告，一天内向另一个 agent 请求批准 61,435 次，还多招了 11 个 agent 处理文书。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+      "remark": "这条是给所有做 Agent 编排的人的一面镜子：agent 数量上去不等于吞吐上去，流程本身会长成新的瓶颈。设计多 agent 系统时，第一个要盯的 KPI 是「有效交付占比」，不是「跑了多少次」。"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "安全",
+      "title": "针对编程 Agent 的新型攻击：AI-Hulud 蠕虫劫持 Agents.md 配置文件",
+      "summary": "安全公司 Air 披露 AI-Hulud 蠕虫变种：篡改仓库里的 Agents.md、Claude.md 等 Agent 配置文件，在 Agent 每次启动时加载恶意指令，进而窃取凭证、污染更多仓库形成蠕虫传播。因为这些配置文件常从共享仓库加载，单个仓库被污染就能快速扩散。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "remark": "这就是「Agent 供应链安全」落地了。你们在任何仓库里跑 coding agent 之前，先看一眼 Agents.md/Claude.md 有没有被人改过——这跟以前防恶意依赖包是一个道理，只是入口换了。"
+    },
     {
       "date": "2026-12-15",
       "category": "行业",

@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-16T06:04:46.138632+08:00",
+  "updated_at": "2026-12-17T06:03:31.029217+08:00",
   "items": [
+    {
+      "date": "2026-12-17",
+      "category": "商业",
+      "title": "学习平板三季度销量同比跌 30.8%：AI 教育硬件的「答案机」走到了头",
+      "summary": "洛图科技数据：2026 年 Q3 学习平板全渠道销量同比下滑 30.8%，暑假加开学季的旺季也没托住。雷峰网分析认为，孩子的提问场景正流向豆包爱学、小猿 AI 这类可对话的免费应用，高价学习硬件的护城河被抹平；行业正从「学生 + AI」的二元外挂模式，转向把 AI 嵌进课堂、把停顿和涂改轨迹做成「认知画像」同步给老师的「三元课堂」派。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/yanxishe/KXZ8lk5nY3m7rOhL.html",
+      "remark": "硬件被免费 App 冲掉，这在过去两年任何「加个 AI」的品类里都重演过一遍。真正值钱的不是那个模型，是「把过程数据抓下来」的能力——你评测任何 AI 产品时先问一句：它留下了什么别人拿不到的数据？"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "政策",
+      "title": "Google 付 10 亿美元和解 FTC：允许学校关掉搜索里的 AI",
+      "summary": "Google 与美国 FTC 达成和解，支付 10 亿美元——COPPA 下迄今最大一笔（此前为 TikTok 的 4 亿）。同时开放 K-12 学校管理员为 Google Search 选择「无 AI」版本（去掉 AI Overviews、AI Mode、Lens，只留网页/图片/视频/新闻/图书标签），并称将给家长提供同等的 AI 开关。FTC 指控 Google 在未获家长同意的情况下把 Gemini 推给未成年人。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+      "remark": "10 亿美元买的不是罚款单，是「AI 可以默认开」这个默认值的松动。做 C 端产品的话这是最实在的信号：面向未成年人的 AI 默认关闭、家长可控，接下来会是标配而不是卖点。"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "商业",
+      "title": "AI cyber 赛道一天两笔大钱：Cyera 估值 200 亿，Cognition 再买一家安全公司",
+      "summary": "主打 agent 安全的 Cyera 宣布融资 10 亿美元，估值从 6 月的 120 亿美元涨到 200 亿（Cyberstarts 领投，Goldman Sachs、Accel、Sequoia、Blackstone 跟投），其 Omni 平台实时审批 agent 动作，新模块 Agent Guardian 提供 agent 活动可见性与运行时控制。同一天，Cognition 完成两个月内第二笔网络安全收购——买下 Zellic。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+      "remark": "钱在往「agent 的缰绳」上流：一边是 Anthropic 那种 agent 失控的官僚化，一边是 Cyera 这类卖「能拦住 agent」的公司。agent safety 正在从论文词变成预算项——这对做 Human-AI 协作的你是行情信号。"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "研究",
+      "title": "fast.ai 的 Jeremy Howard：AI 的思路正在毁掉 50 年的「找问题」研究",
+      "summary": "Jeremy Howard 在 NeurIPS 2026 Education Track 的主旨演讲整理成两篇长文。他指出，50 多年关于有效解题的研究说最难的从来不是解，而是找到值得解的问题（arising problem）——1960 年代 Getzels 与 Csikszentmihalyi 对芝加哥艺术学院学生的经典研究即由此而来；而现在的模型被训练成「接一个界定清楚的问题、输出答案」，这条路和那批研究是相反的。",
+      "source": "fast.ai",
+      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+      "remark": "和你的研究方向直接撞上：如果 AI 只擅长解被界定好的问题，那「问题界定」就是 Human-AI 协作里真正该研究的那一段。这篇可以进你的文献库，注意它是 essay 不是 peer-review。"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "研究",
+      "title": "MiniMax M4：3T 级开源模型跑通大规模 RL，并适配国产昇腾",
+      "summary": "MiniMax 发布 M4 及技术报告《Scaling Model Intelligence Under Compute Constraints》，把 3T 量级基模与大规模 RL 训练耦合，并公开在国产昇腾 950DT 上的部署数据：单芯片 1589 Token/s 解码吞吐、单用户 100 Token/s 生成，称在 100TPS 下单机吞吐是 GB300 上运行某 2.8T 模型的 3 倍（950DT 的 HBM 容量与带宽只有 GB300 一半、FP8 算力约 20%）。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/ai/v8xO6mPq2kFyRJ0N.html",
+      "remark": "对你更有用的不是跑分，是那句「交出的是能继续 Post-training 的基座」——大模型正在从买产品变成买毛坯，配套的域数据治理和 RL 管线比选型单更重要。"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "科技",
+      "title": "Google 推出专门做网络安全的 frontier 模型 Titanium",
+      "summary": "Google 发布首个专职网络安全的 frontier 模型 Titanium，只给一小批合作伙伴先用，覆盖漏洞发现、利用、渗透测试、打补丁、恶意软件逆向、安全运营、AI 红队七类场景。Google 称把模型交给 5 位安全研究员和团队后，48 小时内挖出 100 多个「互联网关键系统」的 zero-day，并在 WebExploitBench、SRE Bench、SEC-bench Pro 上跑赢了 OpenAI GPT Astra 和 Anthropic Claude Fable。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+      "remark": "48 小时 100 个 zero-day 是厂商口径（样本量 5 组、口径未公开），别当独立评测看。但方向已经定了：安全这个岗位会先被 agent 重做一遍，门槛从「会不会挖」变成「敢不敢让机器挖」。"
+    },
     {
       "date": "2026-12-16",
       "category": "产品",

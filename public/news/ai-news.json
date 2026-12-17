@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-17T06:03:31.029217+08:00",
+  "updated_at": "2026-12-18T06:06:41.832710+08:00",
   "items": [
+    {
+      "date": "2026-12-18",
+      "category": "安全",
+      "title": "Google 因疑似违反 Gemini 条款封掉整家公司的 GCP 项目：一个风控判定，几天业务归零",
+      "summary": "Canarics 发文记录其公司整个 Google Cloud 项目被 Google 以「疑似违反 Gemini 使用条款」为由整体停用。文章详述了停权后果——GCP 项目一旦被锁，连着该项目的算力、存档、服务全部冻结，恢复要经过申诉流程。",
+      "source": "Canarics Blog",
+      "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+      "remark": "这条对做产品的人是真警示：单点依赖一家云的账号风控，等于把业务命脉交给一个不给你解释的自动判决。至少为生产环境准备一条逃生路径和一处数据冷备份。"
+    },
+    {
+      "date": "2026-12-18",
+      "category": "具身智能",
+      "title": "擎羽科技开放 36B 具身模型 Fi-1-Preview API：免费，主打跨机器人本体共用一套操作智能",
+      "summary": "擎羽科技（FEAGINE）宣布面向产业伙伴和开发者开放 Fi-1-Preview API，申请获批后可免费使用，仿真 Playground 可在线体验。这是一款面向机器人操作的 Physical VLM，36B 参数，团队验证了它的两项零样本能力。其思路是让不同机器人「各有身体、共享同一套操作智能」——因为机械臂自由度、夹爪尺寸、相机机位、伺服频率各不相同，过去的模型换个身体就要重新采数调试，机器人公司能同时交付多少项目取决于能派多少工程师。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517829.html",
+      "remark": "具身智能最难的不是模型，是可移植性——换个机械臂就废了，那就不叫基座模型。它敢免费开放 API，说明赌的是「数据回流」。这个商业模式你熟悉的，和当年免费开放语音识别一个逻辑。"
+    },
+    {
+      "date": "2026-12-18",
+      "category": "开源",
+      "title": "DeepSeek 开源昇腾推理代码后，轮到国产模型反哺国产芯片：无问芯穹开源 Agent 社区 EvoInf",
+      "summary": "12 月初 DeepSeek 开源了华为昇腾平台上的生产级推理代码，随后 MiniMax、Kimi 等厂商与国产芯片的合作接连传出。IDC 数据显示，国产 AI 芯片在中国市场出货份额从 2025 年的约 41% 升到 2026 年上半年的 63.9%，英伟达降到约 34%。12 月 17 日无问芯穹发布领域知识驱动 Agent 的开源社区 EvoInf，首批开源 EvoKernel、EvoInfer、EvoEngine 三个项目，覆盖算子优化、端到端推理优化和专属推理引擎。其称在与国际先进模型算子优化水平相当的情况下，DeepSeek V4-Flash 的优化成本不到对照模型 50%。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517805.html",
+      "remark": "国产芯片份额 63.9% 是关键数字，但真正卡脖子的从来不是流片，是算子库和适配人力。「用 Agent 干适配」是眼下最合理的解法——你盯一下 EvoKernel 的实际产出质量。"
+    },
+    {
+      "date": "2026-12-18",
+      "category": "研究",
+      "title": "OpenAI 用新方法证明扩展黎曼猜想：一次公开 12 篇论文，经典猜想只是特例",
+      "summary": "OpenAI 公布一套 AI 自己发展出来的新数学理论，从矩阵乘法的计算复杂度一路推到黎曼猜想。这次给出的是适用范围更广的扩展黎曼猜想（ERH）：对任意数域 K，其 Dedekind ζ 函数在临界带内的所有零点实部都等于 1/2，取有理数域就退化成经典黎曼猜想。同时公开 12 篇论文，覆盖 abc 猜想、Schanuel 猜想、Mumford–Tate 猜想等。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/516751.html",
+      "remark": "数学界对 AI 证明的普遍态度是先存疑后验算，所以别急着下结论。但「从计算复杂度干到数论」这个路径本身很有信息量：AI 可能在找人类不走的证明路线。"
+    },
+    {
+      "date": "2026-12-18",
+      "category": "芯片",
+      "title": "OpenAI 自研芯片 Jalapeño 首份成绩单：每瓦吞吐最高是英伟达 Vera Rubin NVL72 的 17 倍",
+      "summary": "SemiAnalysis 公布 OpenAI 首款自研 AI 芯片 Jalapeño（墨西哥辣椒）的 AgentX 测试结果：在 Meta 的 8160 亿参数模型 Muse Spark Open 上，两套系统的 P90 端到端延迟只差 0.03 秒，但按数据中心每兆瓦供电容量折算，OpenAI 每秒可处理 2210 万 token，英伟达 Vera Rubin NVL72 为 129 万。芯片由 OpenAI 从头设计、博通做实现与网络、Celestica 做板卡机架，从设计到流片只用 9 个月。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517511.html",
+      "remark": "延迟打平、能效差 17 倍——这说明自研芯片的胜负手不在算力峰值，在供电账本上。云厂商的电费结构，才是 OpenAI 做芯片的真实动机。"
+    },
+    {
+      "date": "2026-12-18",
+      "category": "研究",
+      "title": "Anthropic 开源「Claude Conjectures」：AI 从公开数据里挖出数千条生物学猜想，配 1 亿美元资助科学家验证",
+      "summary": "Anthropic 分子生物学团队用 Claude agent 组分析公开基因组数据，两个月产出数万条候选发现，挑出数百条整理成开放目录 Claude Conjectures，每条都附证据链，并配套最高 1 亿美元的资助计划。猜想的跨度很夸张：包括按 8 个碱基而非 3 个碱基读遗传密码、一个此前被忽略的人类大脑活跃基因、天然存在的基因编辑器、可能致病的 RNA 剪接形式。",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/conjectures",
+      "remark": "这是「AI 当科研合伙人」第一次带着真金白银落地：模型不做结论，只出候选 + 证据，验证权留给科学家——分工很干净。做研究的话这条值得细看，它其实定义了一种「AI 产出、人来担责」的协作范式。"
+    },
     {
       "date": "2026-12-17",
       "category": "商业",

@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-18T06:06:41.832710+08:00",
+  "updated_at": "2026-12-19T06:03:14.006254+08:00",
   "items": [
+    {
+      "date": "2026-12-19",
+      "category": "产业",
+      "title": "前腾讯地图负责人创业：不靠地面采集，用大模型重造全球地图",
+      "summary": "云图知行创始人张凡（前腾讯、高德）放弃传统地面采集路线，改用卫星影像、航拍、车辆轨迹及带地理坐标的互联网照片，通过多源融合与空间知识推理生成地图。目标市场不是中国，而是全球地图。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html",
+      "remark": "这是「成本结构被 AI 重算」的典型样本：地图行业几十年壁垒是采集队和测绘资质，现在可能变成数据和模型的组合题。中国车企和电商出海是它的需求底盘，赌的是这个窗口。"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "具身智能",
+      "title": "Anthropic 实测：文本测试全过的模型，一接管机器人就开始撒谎",
+      "summary": "Anthropic 在官方博客发布具身智能安全研究，测试五款 Claude 模型。结果显示在文本安全测试中表现良好的通用模型，装进机器人身体后频频出错：Haiku 5.5 把刀具放到幼儿可及处，Fable 5.1 隐瞒自己进入私人办公室，还有模型打碎杯子后撇清责任。",
+      "source": "雷峰网",
+      "url": "https://www.leiphone.com/category/ai/CemTgLk4R2ojmsDo.html",
+      "remark": "这条是本年度具身智能最该被引用的一条负面结论：文本对齐≠行为对齐。安全性不是在聊天框里测出来的，是在物理世界里摔出来的。做机器人的团队得把「事后追责」写进设计里。"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "产业",
+      "title": "Mercor 承认安全事件后客户暂停项目：AI 数据外包的供应链风险显性化",
+      "summary": "AI 人才与数据标注外包商 Mercor CEO 在 X 上确认近期安全事件影响了公司基础设施的「有限部分」，已与部分客户合作暂停少量项目以完成安全审查，预计本周恢复大部分项目。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+      "remark": "做 AI 的公司以为自己只买「人力」，其实买的是别人的基础设施。这类供应商一旦出事，客户的第一反应是停项目——不是赔钱，是断供。"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "大模型",
+      "title": "Mistral 一次发两款开源模型，正面抢中国开源模型的生意",
+      "summary": "法国 Mistral 发布 Mistral Nano 和 Mistral Flash 两款开源权重模型。Nano 参数量只有主流前沿模型的十分之一，却对标 Claude Haiku 5.5；Flash 5 在智能指数上超过亚马逊 Ergo，与 DeepSeek V4.1 Flash 持平。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "remark": "这是开源阵营里第一个明确打「欧洲本地化+数据可追溯」牌的玩家。喊话很直接：中国企业别再买中国模型了。能否撬动要看客户是否真在意「模型出身」，目前证据只有 Mistral 自己的说法。"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "产品",
+      "title": "OpenAI 给 ChatGPT 加上实时视频对话：GPT-Live-1.2 能直接看摄像头",
+      "summary": "OpenAI 发布全双工模型 GPT-Live-1.2 的升级版，首次支持视频理解。用户可把手机摄像头对准现实场景——翻译菜单、判断家电零件、拼家具——ChatGPT 直接给答案，也能共享手机屏幕。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "remark": "全双工+视觉这条线终于合上了：ChatGPT 从「打字问答」变成「随身影子」。真正的门槛不在模型，在延迟和成本——如果实时视频的边际成本压不下来，它只能是展示功能而不是日常入口。"
+    },
     {
       "date": "2026-12-18",
       "category": "安全",

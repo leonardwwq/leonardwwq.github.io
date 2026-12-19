@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-19T06:03:14.006254+08:00",
+  "updated_at": "2026-12-20T06:04:11.218370+08:00",
   "items": [
+    {
+      "date": "2026-12-20",
+      "category": "研究",
+      "title": "浙大博士生称「彻底解决了 JEPA」，LeCun 回了一个问号",
+      "summary": "浙大博士生孙俊涵 12 月 13 日在 X 宣布「我已经彻底解决了 JEPA，一个新时代——多模态时代——即将到来，我会将其开源」，帖子 736 万浏览、2.4 万赞，LeCun 在评论区回复「?」。其此前发布 INTACT（机器人无搜索控制）与 SADL（解决 JEPA 表征坍塌）两篇预印本，导师为章国锋、赵昊。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/zQAjSeeo6gglippn.html",
+      "remark": "「彻底解决」这四个字在学术圈基本等于四面树敌，LeCun 那个问号已经是相当克制的回应了。等开源代码和第三方复现再给结论——现在只能算是值得留意的信号，别当成果。"
+    },
+    {
+      "date": "2026-12-20",
+      "category": "开源",
+      "title": "智源开源 OCDDE：把药物发现从「结构预测」推到「决策级分析」",
+      "summary": "智源 OpenComplex 团队发布开源模块化药物设计引擎 OCDDE v0.1，构建在 OC2.5 之上：OC2.5 作底层采样层，上层四个任务框架解耦。走「采样优先」的构象系综路线，仅凭蛋白序列 + 2D SMILES 就能在本地做药物发现与优化决策，针对 AlphaFold 3 类单姿态预测错过隐蔽口袋、模式坍塌等问题。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/otCfu2JvONdaOPHE.html",
+      "remark": "AI for Science 里最实在的一类进展：不是刷榜，是把上游模型接进下游真实决策流程。开源+模块化，值得盯一下有没有人真拿它跑通端到端。"
+    },
+    {
+      "date": "2026-12-20",
+      "category": "技术",
+      "title": "Anthropic 删掉 80% 系统提示词，1000 个 Agent 自建协作系统反而更省",
+      "summary": "Anthropic 公开实验：1000 个 Agent 共用一套环境，不给现成协作平台，Lead Agent 自己建五张 SQL 表做任务分配、进度和共享笔记。30 小时累计 3.6 万次写入、31 万次读取，输出 Token 降到此前方案约 1/3。同文披露 Claude Code 为新模型删掉 80%+ 系统提示词，代码评测无可测性能损失。",
+      "source": "雷锋网",
+      "url": "https://www.leiphone.com/category/ai/hQNzaxaePg1yrYaL.html",
+      "remark": "值得记住的方向：Harness 正在从「把流程写死」转向「给工具和约束，让模型自己组织」。但这是 Anthropic 自家环境里的单次实验，多租户、真实业务下的稳定性还得看后续。"
+    },
+    {
+      "date": "2026-12-20",
+      "category": "政策",
+      "title": "FAA 举报人称 AI 空管系统 rollout 让管制员「困惑又沮丧」",
+      "summary": "FAA 空管员 Michael Rejent 向国会提交吹哨人披露，指 AI 工具 SMART 的「仓促整合」让一线管制员困惑，秋季多次出现 SMART 建议与本地专家判断相悖的情况，增加飞行风险。FAA 局长 Bedford 同时在推动让 AI 接管部分高空管制职责。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "remark": "这条的分量在于场景：空气交通管制是容错最低的岗位之一，AI 建议如果和一线经验打架，成本不是效率而是安全。吹哨人没否认系统「可能有益」，反对的是上线节奏——这是 AI 落地里最难讲的真话。"
+    },
     {
       "date": "2026-12-19",
       "category": "产业",

@@ -1045,7 +1045,9 @@ function mountCall(root) {
       draw(ms, true);
       return;
     }
-    if (last) ms += Math.min(85, now - last) * (fast && ms < 1860 ? 3 : 1);
+    // The first animation frame can predate resume() within the same paint.
+    // Negative call time is reserved for an explicit hang-up.
+    if (last) ms += Math.max(0, Math.min(85, now - last)) * (fast && ms < 1860 ? 3 : 1);
     last = now;
     draw(ms);
     raf = requestAnimationFrame(loop);

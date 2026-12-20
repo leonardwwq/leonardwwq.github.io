@@ -1,14 +1,17 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import { profile } from '../data/profile';
-import '../styles/global.css';
+import base from '../styles/global.css?inline';
+import home from '../styles/home.css?inline';
+import project from '../styles/case-editorial.css?inline';
 
 type Props = { title: string; description?: string };
 const { title, description = '王伟权的作品集。记录做过的产品、设计过程，以及一些持续的探索。' } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const staticStyles = base + (pathname === '/' ? home : pathname.startsWith('/work/') ? project : '');
 const nav = [
   { href: '/work', label: '作品' },
   { href: '/library', label: '思考' },
+  { href: '/news', label: '资讯' },
   { href: '/about', label: '关于' },
   { href: '/contact', label: '联系' },
 ];
@@ -22,12 +25,28 @@ function isCurrent(href: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#faf9f6" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <meta name="theme-color" content="#06090c" />
+    <link rel="icon" type="image/svg+xml" href="/wq.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {['/', '/contact', '/about'].includes(pathname) && (
+      <link rel="preload" href="/visuals/signal.webp" as="image" fetchpriority="high" />
+    )}
     <title>{title}</title>
-    <ClientRouter />
+    <style id="static-theme" is:inline set:html={staticStyles} />
+    <style is:inline>
+      html.starting { background: #06090c }
+      html.starting body { visibility: hidden }
+      html.starting::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: center / 74px auto no-repeat url('/wq.svg');
+      }
+    </style>
+    <script is:inline>
+      document.documentElement.classList.add('starting');
+      setTimeout(() => document.documentElement.classList.remove('starting'), 1600);
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
@@ -42,11 +61,10 @@ function isCurrent(href: string) {
     <main id="main" class="shell" tabindex="-1"><slot /></main>
     <footer class="site-footer shell">
       <div class="footer-main"><span>有想进一步了解的作品，欢迎聊聊。</span><a class="text-link" href={`mailto:${profile.contact.email}`}>联系我 <span aria-hidden="true">↗</span></a></div>
-      <div class="footer-meta"><span>© {new Date().getFullYear()} 王伟权</span><div><a href="/news">AI 资讯</a><a href="/contact">联系方式</a><a href="#main">回到顶部 ↑</a></div></div>
+      <div class="footer-meta"><span>© {new Date().getFullYear()} 王伟权</span><div><a href="/contact">联系方式</a><a href="#main">回到顶部 ↑</a></div></div>
     </footer>
     <script>
-      import '../scripts/library-page';
-      import '../scripts/news-page';
+      import '../scripts/portfolio/site.js';
     </script>
   </body>
 </html>

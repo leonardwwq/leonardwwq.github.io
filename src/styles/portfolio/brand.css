@@ -1,0 +1,74 @@
+.logo svg:first-child,
+.base .logo svg:first-child {
+  height: var(--mark-h, 32px);
+  width: 30%;
+  flex: none;
+}
+.nav .logo {
+  --mark-h: 33px;
+}
+.base .logo {
+  --mark-h: 27px;
+}
+@media (max-width: 1070px) {
+  .nav .logo {
+    --mark-h: 29px;
+  }
+  .base .logo {
+    --mark-h: 23px;
+  }
+}
+@media (max-width: 840px) {
+  .nav .logo {
+    --mark-h: 26px;
+  }
+  .base .logo {
+    --mark-h: 21px;
+  }
+}
+.call11 .finished11 {
+  z-index: 3;
+  pointer-events: auto;
+}
+.call11 .finished11 button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  background: none;
+  clip-path: none;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+.call11 .finished11 button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--rail);
+  background: var(--hot);
+  pointer-events: none;
+  z-index: -1;
+}
+.call11 .finished11 button:hover:before,
+.call11 .finished11 button:focus-visible:before {
+  background: var(--ice);
+}
+.call11 .finished11 button:active {
+  transform: translateY(1px);
+}
+.call11 .finished11 button svg {
+  pointer-events: none;
+  width: 19px;
+  height: 19px;
+}
+.call11[data-call='ended'] .display11,
+.call11[data-call='ended'] .accept11 {
+  pointer-events: none;
+}
+.call11 .finished11 button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}

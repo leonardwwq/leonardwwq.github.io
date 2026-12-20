@@ -1,0 +1,568 @@
+.pager8 {
+  display: none;
+}
+.art7.memory {
+  display: block;
+  align-self: center;
+  flex: none;
+  border: 0;
+  padding: 0;
+  color: var(--key);
+  overflow: visible;
+  aspect-ratio: 1.41;
+  background: var(--paper);
+  cursor: pointer;
+}
+.memory svg {
+  width: 100%;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+.memory .axis {
+  inset: 9% 3%;
+}
+.memory .hot8 {
+  opacity: 0;
+}
+.memory .beam8 {
+  opacity: 0.75;
+}
+.memory .l2 {
+  opacity: 0.74;
+}
+.memory .l1 {
+  opacity: 0.93;
+}
+.memory .unit {
+  display: none;
+}
+.day .memory svg {
+  filter: saturate(1.45) brightness(0.72);
+}
+.soft .memory svg {
+  filter: saturate(0.47) brightness(0.87);
+}
+@keyframes file0 {
+  0%,
+  30%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  45%,
+  58% {
+    transform: translateY(var(--shift)) scale(0.095);
+    opacity: 0;
+  }
+  77%,
+  94% {
+    transform: translateY(-6px) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes file1 {
+  0%,
+  24%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.93;
+  }
+  39%,
+  62% {
+    transform: translateY(var(--shift)) scale(0.1);
+    opacity: 0;
+  }
+  81%,
+  94% {
+    transform: translateY(-4px) scale(1);
+    opacity: 0.93;
+  }
+}
+@keyframes file2 {
+  0%,
+  18%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.74;
+  }
+  33%,
+  66% {
+    transform: translateY(var(--shift)) scale(0.11);
+    opacity: 0;
+  }
+  85%,
+  94% {
+    transform: translateY(-2px) scale(1);
+    opacity: 0.74;
+  }
+}
+@keyframes flash8 {
+  0%,
+  27%,
+  71%,
+  100% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0.37;
+  }
+  60% {
+    opacity: 0.98;
+  }
+}
+@keyframes rays8 {
+  0%,
+  28%,
+  78%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  48%,
+  58% {
+    opacity: 0.04;
+    transform: scale(0.13);
+  }
+}
+.memory .beam8 {
+  transform-origin: 350px 337px;
+}
+.phone7 .layer {
+  inset: 1% 0;
+  mask-image: linear-gradient(to right, black 89%, transparent 100%);
+}
+.phone7 .layer img {
+  object-fit: contain;
+}
+.comms .phone7 {
+  aspect-ratio: 1/1;
+  width: 100%;
+}
+.phone7 .layer {
+  inset: 1.5%;
+}
+.phone7 .axis {
+  inset: 0;
+}
+.comms {
+  grid-template-columns: minmax(0, 49%) 49%;
+  gap: 2%;
+}
+.caller {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(3% 13%, 43% 22%, 43% 60%, 3% 65%);
+}
+.caller i {
+  position: absolute;
+  display: block;
+  background: #08ffff;
+  opacity: 0.38;
+}
+.caller i:nth-child(3n) {
+  background: #010811;
+}
+.caller i:nth-child(7n) {
+  background: #f8008a;
+  height: 1% !important;
+}
+.caller b {
+  display: block;
+  position: absolute;
+  top: 18%;
+  left: 3%;
+  width: 40%;
+  height: 1px;
+  opacity: 0;
+  background: #90ffff;
+  box-shadow: 0 1px 8px 1px #00d4ff;
+}
+.earwave {
+  position: absolute;
+  left: 74.9%;
+  top: 39.65%;
+  width: 5.3%;
+  aspect-ratio: 1;
+  border: 1px solid #29ffff;
+  border-radius: 100%;
+  translate: -50% -50%;
+  opacity: 0;
+}
+@keyframes static8 {
+  0%,
+  100% {
+    opacity: 0;
+    translate: -26%;
+  }
+  28% {
+    opacity: 0.7;
+    translate: 36%;
+  }
+  44% {
+    opacity: 0.2;
+    translate: -8%;
+  }
+  61% {
+    opacity: 0.91;
+    translate: 4%;
+  }
+  70% {
+    opacity: 0.15;
+    translate: 0;
+  }
+}
+@keyframes radar8 {
+  0% {
+    opacity: 0;
+    top: 15%;
+  }
+  15% {
+    opacity: 0.84;
+  }
+  85% {
+    opacity: 0.22;
+  }
+  100% {
+    top: 62%;
+    opacity: 0;
+  }
+}
+@keyframes ping8 {
+  0% {
+    scale: 1;
+    opacity: 0.85;
+  }
+  63%,
+  100% {
+    scale: 2.4;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.noFX) .moving .leaf,
+  body:not(.noFX) .moving .hot8,
+  body:not(.noFX) .moving .beam8 {
+    animation: 6.5s cubic-bezier(0.55, 0.01, 0.28, 1) infinite;
+  }
+  body:not(.noFX) .moving .l0 {
+    animation-name: file0;
+  }
+  body:not(.noFX) .moving .l1 {
+    animation-name: file1;
+  }
+  body:not(.noFX) .moving .l2 {
+    animation-name: file2;
+  }
+  body:not(.noFX) .moving .hot8 {
+    animation-name: flash8;
+  }
+  body:not(.noFX) .moving .beam8 {
+    animation-name: rays8;
+  }
+  body:not(.noFX) .moving .caller i {
+    animation-name: static8;
+    animation-duration: 1.72s;
+    animation-iteration-count: infinite;
+    animation-timing-function: steps(5);
+  }
+  body:not(.noFX) .moving .caller b {
+    animation: radar8 3.2s linear infinite;
+  }
+  body:not(.noFX) .moving .earwave {
+    animation: ping8 2.6s infinite;
+  }
+}
+.touchDust {
+  pointer-events: none;
+  position: absolute;
+  z-index: 6;
+}
+.touchDust i {
+  position: absolute;
+  width: 9px;
+  height: 2px;
+  background: var(--c);
+  animation: scatter8 var(--d) cubic-bezier(0.14, 0.69, 0.31, 1) both;
+}
+.touchDust i:nth-child(2n) {
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+}
+.touchDust i:nth-child(5n) {
+  background: var(--hot);
+  width: 5px;
+}
+@keyframes scatter8 {
+  0% {
+    transform: rotate(var(--r)) scale(0.5);
+    opacity: 0.5;
+  }
+  24% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(0.36);
+    opacity: 0;
+  }
+}
+.day .wireArt {
+  --key: var(--fluor);
+}
+@media (max-width: 720px) {
+  .hero,
+  .hero .portrait,
+  .hero h1 {
+    touch-action: pan-y pinch-zoom;
+  }
+  .touchOnly a,
+  .touchOnly button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .touchOnly .actions a:active,
+  .touchOnly nav a:active,
+  .touchOnly .links a:active,
+  .touchOnly .tools button:active,
+  .touchOnly .launch:active {
+    background: var(--block);
+    color: #06090c;
+  }
+  .slides8,
+  .shelf .plate7,
+  .slides8 .poster,
+  .plate7 .piece,
+  .slides8 .info h3 a {
+    touch-action: pan-y pinch-zoom;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .slides8 .poster:active .device {
+    background: var(--fluor);
+    color: black;
+  }
+  .slides8 .poster:active .parts {
+    mix-blend-mode: multiply;
+  }
+  .slides8 .poster:active img {
+    filter: invert(1);
+  }
+  .slides8.swiping .device,
+  .plate7.swiping .piece {
+    translate: var(--dx) 0;
+  }
+  .slides8.swiping .parts img,
+  .slides8.swiping .device,
+  .slides8.swiping .parts {
+    filter: none;
+    mix-blend-mode: screen;
+  }
+  .slides8.swiping .device {
+    background: #060a0f;
+    color: var(--fluor);
+  }
+  .deck8,
+  .shelf {
+    overflow: clip;
+  }
+  .deck8[data-pos='1'] {
+    --key: var(--accent);
+  }
+  .deck8[data-pos='0'] .feat.tone1,
+  .deck8[data-pos='1'] .feat.tone0 {
+    display: none;
+  }
+  .shelf .plate7 {
+    display: block;
+    position: static;
+  }
+  .shelf .pieceText {
+    padding: 14px 0 20px;
+  }
+  .pieceText h3 {
+    font-size: 22px;
+  }
+  .piece .wireArt {
+    aspect-ratio: 1.78;
+  }
+  .pieceText p {
+    margin-top: 10px;
+  }
+  .pager8 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 10px;
+    scroll-margin-top: 4px;
+  }
+  .pager8 button {
+    display: grid;
+    place-items: center;
+    color: var(--key);
+    width: 44px;
+    height: 44px;
+    position: relative;
+  }
+  .pager8 button:before {
+    content: '';
+    position: absolute;
+    inset: 5px 0;
+    clip-path: polygon(0 0, 100% 0, 100% 79%, 84% 100%, 0 100%);
+    background: color-mix(in srgb, var(--key) 12%, transparent);
+  }
+  .pager8 button:active {
+    background: var(--key);
+    color: var(--paper);
+  }
+  .prev8 svg {
+    rotate: 180deg;
+  }
+  .track8 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    font: 14px var(--mono);
+    color: var(--muted);
+  }
+  .track8 strong {
+    color: var(--key);
+    font: italic 900 22px Arial;
+  }
+  .track8 i {
+    flex: 1;
+    height: 3px;
+    background: var(--rule);
+    position: relative;
+  }
+  .track8 i:after {
+    content: '';
+    position: absolute;
+    width: calc(100% / var(--num));
+    height: 100%;
+    left: calc(100% * var(--pos) / var(--num));
+    background: var(--key);
+    transition: left 0.16s;
+  }
+  .track8 small {
+    font: 12px var(--sans);
+    letter-spacing: 0;
+  }
+  .slides8 .feat {
+    padding: 0 0 20px;
+  }
+  .catalog .entry:first-child {
+    padding-top: 17px;
+  }
+  .catalog .entry .links {
+    margin-left: 30px;
+  }
+  .slides8 .info {
+    padding-top: 18px;
+  }
+  .illustrated .memory {
+    width: min(100%, 432px);
+    margin: 6px auto 10px;
+    aspect-ratio: 1.478;
+  }
+  .comms .phone7 {
+    width: min(84%, 330px);
+    aspect-ratio: 1;
+    margin: 8px 0 12px;
+  }
+  .contact .comms .mast {
+    padding-top: 22px;
+  }
+  .contact .channel {
+    padding: 7px 0 9px;
+  }
+  .comms .phone7 .layer {
+    inset: 3%;
+  }
+  .en .track8 small {
+    font: 11px var(--mono);
+  }
+  #curtain .stamp {
+    gap: 16px;
+  }
+  .stamp small {
+    font-size: 10px;
+  }
+  .stamp i {
+    height: 5px;
+  }
+  .stamp strong {
+    font-size: min(16vw, calc(1.25 * var(--size)));
+  }
+}
+@media (max-width: 365px) {
+  .pager8 {
+    gap: 9px;
+  }
+  .track8 small {
+    font-size: 11px;
+  }
+  .track8 {
+    font-size: 12px;
+  }
+  .catalog .entry .links {
+    margin-left: 0;
+  }
+}
+
+.touchDust i {
+  width: 13px;
+  height: 2px;
+  box-shadow: 0 0 3px #00f3ff70;
+}
+.touchDust i:nth-child(2n) {
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 3px #f4ff2466;
+}
+@keyframes scatter8 {
+  0% {
+    transform: translate(0, 0) rotate(var(--r)) scale(0.75);
+    opacity: 0.96;
+  }
+  22% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(0.58);
+    opacity: 0;
+  }
+}
+body.noFX .touchDust {
+  display: none;
+}
+.touchOnly .hero .portrait img,
+.touchOnly .slides8 img,
+.touchOnly #others img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.touchOnly .hero .portrait {
+  cursor: grab;
+}
+.touchOnly .hero .portrait:active,
+.swiping .poster,
+.swiping .piece {
+  cursor: grabbing;
+}
+@media (max-width: 720px) {
+  .deck8 .slides8 .feat .info,
+  .plate7 .pieceText {
+    transition: opacity 0.12s;
+  }
+  .slides8.swiping .info,
+  .plate7.swiping .pieceText {
+    opacity: 0.78;
+  }
+}

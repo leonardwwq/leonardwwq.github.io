@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-20T06:04:11.218370+08:00",
+  "updated_at": "2026-12-21T06:02:55.495199+08:00",
   "items": [
+    {
+      "date": "2026-12-21",
+      "category": "安全",
+      "title": "前沿实验室拒绝把聊天机器人开放给外部做用户安全测试",
+      "summary": "报道称主要前沿实验室未向外部研究者开放自家的聊天机器人用于用户安全测试，尽管外部审计一直被看作独立验证安全声明的主要手段。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+      "remark": "安全声明没有外部入口验证，就只是一份自述。这条比大多数 benchmark 数字更值得记住。"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "产业",
+      "title": "Anthropic 说「要给 AI 发展减速」，华尔街却在按它 2031 年万亿营收定价",
+      "summary": "摩根大通和富国银行本周首次覆盖 Anthropic 给出「增持」，假设它 2031 年做到 1 万亿美元年营收。这个假设依赖它持续砸钱买算力、并越来越多用 AI 来造更强的 AI，和 Anthropic 自己对「前沿发展需要减速」的公开警告正面冲突——期间研究人员、议员和各州检察长正在推动可执行的限制。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+      "remark": "一家公司嘴上说减速、财务模型却建立在加速上，这个矛盾短期不会爆，但它会决定未来两年监管谈判的筹码。"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "产业",
+      "title": "EFF 推浏览器插件「Just the Links」：一键删掉 Google/Bing 的 AI 摘要",
+      "summary": "在 Google 以 10 亿美元与 FTC 和解、允许学校关闭 AI 功能之后，EFF 要求 Google 把这个开关给所有用户。同时放出 Just the Links 插件，在 Google 和 Bing 上屏蔽 AI 摘要，支持 Chrome、Safari、Firefox、Edge 及 Brave、Vivaldi，移动端支持 Firefox 和 Safari，不收集用户数据。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+      "remark": "「AI 摘要」开始被当成一种可以关掉的功能来监管了。对做内容/SEO 的人是信号：搜索引擎的点击分配逻辑正在被重写，绕不过去。"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "产品",
+      "title": "Thinking Machines 开放实时模型预览：边听边看边回答，能做打断式教学",
+      "summary": "Mira Murati 的 Thinking Machines 在美国放出 Inkling Interaction 免费 Web Demo，是语音+视频+屏幕共享的实时模型：持续在线、自行判断何时插入何时闭嘴，并把难任务交给后台 Agent，同时对话不中断。演示里能看到它打断学生纠正解题步骤，或把一句口述同时变成图表、3D 模型和网页。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "remark": "和 OpenAI 的 GPT-Live、Gemini Live 撞在同一条赛道上：实时多模态正在从「能对话」卷到「该不该开口」——什么时候沉默，才是产品体验的分水岭。"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "政策",
+      "title": "美国参议院全票通过新一轮芯片出口管制：AI 芯片出境要能追踪位置",
+      "summary": "参议院全票通过新出口管制法案，并入《AI Overwatch Act》《Chip Security Act》与《Match Act》：禁止最强的 AI 芯片卖给中国、伊朗等对手，禁止向这些国家出口芯片制造设备，并要求企业追踪先进芯片的物理位置。法案已送众议院，最快周一审议。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "remark": "管制从「卖不卖」升级到「卖了也要管在哪」。对国内做算力规划和云服务采购的团队，这是一条会传导到供货周期和型号可得性的硬变量，但众议院还没过，先看下周。"
+    },
     {
       "date": "2026-12-20",
       "category": "研究",

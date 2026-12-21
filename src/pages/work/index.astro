@@ -1,5 +1,6 @@
 ---
 import { pageCopy } from '../../data/pageCopy';
+import archive from '../../assets/archive.svg?url';
 const copy = pageCopy.work;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectEntry from '../../components/ProjectEntry.astro';
@@ -9,9 +10,12 @@ const remaining = orderedProjects.filter(project => !featuredSlugs.includes(proj
 ---
 
 <BaseLayout title={copy.title[0]} description={copy.description[0]}>
-  <section class="page-intro" id="top">
-    <h1 class="page-title">作品</h1>
-    <p class="page-sub">{copy.lead[0]}</p>
+  <section class="page-intro illustrated-intro" id="top">
+    <div>
+      <h1 class="page-title">作品</h1>
+      <p class="page-sub">{copy.lead[0]}</p>
+    </div>
+    <img src={archive} width="700" height="440" alt="" />
   </section>
 
   <section class="project-section" aria-labelledby="selected-title">

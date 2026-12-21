@@ -52,6 +52,12 @@ main:focus { outline: none; }
 h1, h2, h3, p { overflow-wrap: break-word; }
 h1, h2, h3 { line-height: 1.4; }
 .page-intro { padding: 48px 0 28px; }
+.illustrated-intro { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.illustrated-intro img { width: 44%; height: auto; }
+@media (max-width: 720px) {
+  .illustrated-intro { display: block; }
+  .illustrated-intro img { display: block; width: min(100%, 400px); margin: 15px auto 0; }
+}
 .page-title { font-size: clamp(28px, 4vw, 36px); font-weight: 600; margin: 0 0 14px; letter-spacing: -.025em; }
 .page-sub { max-width: 680px; font-size: 15px; line-height: 1.85; color: var(--muted); margin: 0; }
 .content-section { margin-top: 32px; }

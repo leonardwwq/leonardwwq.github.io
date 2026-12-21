@@ -11,12 +11,10 @@ import { profile } from '../data/profile';
     <p class="page-sub">{profile.name}　/　{profile.location}　/　{profile.role}</p>
   </section>
 
-  <section class="content-section prose about-background" aria-label="工作背景">
-    <p>{profile.background.positioning}</p>
+  <section class="content-section prose about-background" aria-label="个人介绍">
+    <p>{profile.background.introduction}</p>
     <h2 class="section-heading">研究兴趣</h2>
-    <p>{profile.background.trajectory}</p>
-    <a href="/library/?entry=lit-human-ai-collaborative-decision">两次「未采纳」</a>　·　
-    <a href="/work/ai-copilot-assistant/">ASA 全流程投放 Agent</a>
+    <p>{profile.background.research}</p>
   </section>
 
   <section class="content-section education" aria-labelledby="education-title">

@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import { pageMetadata } from '../data/seo';
 import base from '../styles/global.css?inline';
 import home from '../styles/home.css?inline';
 import project from '../styles/case-editorial.css?inline';
@@ -7,6 +8,7 @@ import project from '../styles/case-editorial.css?inline';
 type Props = { title: string; description?: string };
 const { title, description = '王伟权的作品集。记录做过的产品、设计过程，以及一些持续的探索。' } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const meta = pageMetadata(pathname, title, description);
 const staticStyles = base + (pathname === '/' ? home : pathname.startsWith('/work/') ? project : '');
 const nav = [
   { href: '/work', label: '作品' },
@@ -25,6 +27,11 @@ function isCurrent(href: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={meta.canonical} />
+    <meta name="robots" content="max-image-preview:large" />
+    {Object.entries(meta.social).map(([property, content]) => <meta property={property} content={content} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={meta.schema} />
     <meta name="theme-color" content="#06090c" />
     <link rel="icon" type="image/svg+xml" href="/wq.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

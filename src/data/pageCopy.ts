@@ -71,8 +71,8 @@ export const pageCopy = {
       "About Me · Weiquan Wang"
     ],
     description: [
-      "王伟权，AI 产品经理，曾负责广告投放与数据产品，现就读于中央财经大学应用心理学硕士项目。",
-      "Weiquan Wang is an AI product manager with experience in advertising and analytics and a graduate student in applied psychology."
+      "王伟权，北京，AI 产品经理。关注人机协同决策，人与机器未来的决策边界是怎么样的？",
+      "Weiquan Wang is an AI product manager in Beijing interested in how people and AI share decision-making."
     ]
   },
   contact: {

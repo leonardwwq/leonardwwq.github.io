@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" fill="none">
+  <defs>
+    <linearGradient id="wq-steel" x2=".87" y2="1">
+      <stop stop-color="#182934"/><stop offset=".26" stop-color="#455462"/><stop offset=".3" stop-color="#283741"/>
+      <stop offset=".66" stop-color="#101821"/><stop offset=".98" stop-color="#364855"/><stop offset="1" stop-color="#a2c2cf"/>
+    </linearGradient>
+    <linearGradient id="wq-edge">
+      <stop stop-color="#455764"/><stop offset=".06" stop-color="#101821"/><stop offset=".3" stop-color="#09131b"/>
+      <stop offset=".369" stop-color="#485e6a"/><stop offset=".375" stop-color="#bdcfdb"/><stop offset=".415" stop-color="#3a4b54"/>
+      <stop offset=".42" stop-color="#222b38"/><stop offset=".7" stop-color="#08101e"/><stop offset=".98" stop-color="#36464d"/><stop offset="1" stop-color="#a7c0ce"/>
+    </linearGradient>
+    <linearGradient id="wq-glass" x1="0" y1="1" x2="1" y2=".2">
+      <stop stop-color="#0f535e"/><stop offset=".45" stop-color="#08bdc9"/><stop offset="1" stop-color="#092f45"/>
+    </linearGradient>
+    <pattern id="wq-lines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1H4" stroke="#99bdce" stroke-opacity=".2"/>
+    </pattern>
+    <pattern id="wq-vent" width="8" height="20" patternUnits="userSpaceOnUse">
+      <path d="M2 0v20" stroke="#040a10" stroke-width="5"/><path d="M5 0v20" stroke="#54616d"/>
+    </pattern>
+    <pattern id="wq-stripes" width="16" height="20" patternTransform="skewX(-35)" patternUnits="userSpaceOnUse">
+      <path d="M5 0v20" stroke="#edff29" stroke-width="9"/>
+    </pattern>
+    <path id="wq-plate" d="M0 12 12 0H308L320 12V248L308 260H12L0 248Z"/>
+    <g id="wq-screw">
+      <circle r="7" fill="#0a141e" stroke="#6e818e"/>
+      <circle r="4.2" fill="url(#wq-edge)" stroke="#adc5cf"/>
+      <path d="M-2.5 2 2.5-2" stroke="#0a121b" stroke-width="2"/>
+    </g>
+    <g id="wq-box">
+      <path d="M96 169 275 284 296 286 583 179 586 169v24l-3 10-287 107-21-2L96 193Z" fill="url(#wq-edge)" stroke="#91a2ac"/>
+      <g transform="matrix(.76 .49 0 1 87 163)">
+        <path d="M23 4h210v15H23z" fill="url(#wq-vent)"/>
+        <path d="M61 3h106v16H61z" fill="#131d28" stroke="#53646b"/>
+        <path d="M70 11h62m6 0h9m6 0h6" stroke="#20f6fc" stroke-width="4"/>
+      </g>
+      <g transform="matrix(.97 -.36 0 1 284.6 290.4)">
+        <path d="M24 5h82v14H24z" fill="url(#wq-stripes)"/>
+        <path d="M121 3h111v17H121z" fill="#060c10" stroke="#41535b"/>
+        <path d="M128 8h95" stroke="#ab9760" stroke-width="4" stroke-dasharray="3 2"/>
+        <path d="M247 5h48v14h-48z" fill="url(#wq-vent)"/>
+      </g>
+      <g transform="matrix(.97 -.36 .76 .49 87 163)">
+        <use href="#wq-plate" fill="url(#wq-steel)" stroke="#c6d9de" stroke-width="2"/>
+        <use href="#wq-plate" fill="url(#wq-lines)"/>
+        <path d="M30 39 45 24H272L290 42V220L274 236H46L30 220Z" fill="#0b1822" stroke="#9dabb4" stroke-width="2"/>
+        <use href="#wq-screw" x="18" y="18"/><use href="#wq-screw" x="302" y="18"/>
+        <use href="#wq-screw" x="18" y="242"/><use href="#wq-screw" x="302" y="242"/>
+      </g>
+    </g>
+  </defs>
+  <g stroke="#50ccde" opacity=".58">
+    <path d="M38 294h45l42-16h93m-146 28h25l42-16h80m314-148 66-24h68m-151 40 79-30h46M206 128l-56-31H82" stroke-dasharray="65 4 14 5"/>
+    <path d="M95 153v162m491-164v153M286 252v182M398 20v110" stroke-dasharray="4 7"/>
+    <path d="M57 289v10m-5-5h10m552-152v14m-7-7h14M164 63v12m-6-6h12"/>
+  </g>
+  <use href="#wq-box" y="104"/>
+  <g transform="matrix(.97 -.36 .76 .49 87 267)">
+    <use href="#wq-plate" transform="translate(10 9) scale(.94)" stroke="#41ffff" stroke-width="3"/>
+    <path d="M50 188h140l29 29h60m-240-18h133l30 30h38" stroke="#33fafc" stroke-width="3"/>
+  </g>
+  <g class="archive-core">
+    <g transform="matrix(.97 -.36 .76 .49 87 223)">
+      <use href="#wq-plate" fill="#12768d" fill-opacity=".46" stroke="#3cfcff" stroke-width="2"/>
+      <use href="#wq-plate" transform="translate(8 7) scale(.95)" fill="url(#wq-glass)" stroke="#bfffff" stroke-width="2"/>
+      <use href="#wq-plate" fill="url(#wq-lines)"/>
+      <path d="M12 217h72l20-20h105l22 22h71M16 227h72l20-20h92l22 22h80m-173-9h48m-138 19h151m46 0h54" stroke="#9fffff" stroke-width="3"/>
+      <path d="M36 246h132m73 0h50" stroke="#efffff" stroke-dasharray="3 5" stroke-width="6"/>
+    </g>
+  </g>
+  <g class="archive-lid">
+    <use href="#wq-box"/>
+    <g transform="matrix(.97 -.36 .76 .49 87 163)">
+      <path d="M40 44 52 32H268L280 44V215L268 227H52L40 215Z" fill="url(#wq-steel)" stroke="#536571" stroke-width="2"/>
+      <path d="M46 47 55 38H265L274 47V211L265 220H55L46 211Z" fill="#0b1219"/>
+      <path d="M50 100V48h87m38 0h86v99m0 17v44h-61M50 163v45h53" stroke="#3f6069" stroke-width="2"/>
+      <path d="M49 88V48h47m122 161h45v-32" stroke="#ecff29" stroke-width="5"/>
+      <path d="M33 10h84l8 9h128m-221 223h120l10 10h78" stroke="#c2d7df" stroke-width="2"/>
+      <path d="M12 61v132m294-144v104" stroke="#09111c" stroke-width="12" stroke-dasharray="4 4"/>
+      <path d="M301 185v39" stroke="#f0fc22" stroke-width="8"/>
+      <path d="M63 56h44v9H63z" fill="url(#wq-stripes)"/>
+      <path d="M205 58h46m-46 7h25" stroke="#a5bec9" stroke-width="3"/>
+      <g transform="translate(77 72) scale(1.18)" fill="#efff20">
+        <path d="M44 19L63 0H91L135 44L91 88H60L36 64H57L67 74H85L115 44L85 14H69L64 19ZM0 26H33L38 44L50 27H60L65 44L79 25H95L70 58H58L53 43L42 58H27L21 37ZM82 49H100L138 89H117Z"/>
+      </g>
+      <path d="M64 185h35v15H64z" fill="url(#wq-vent)"/>
+      <path d="M117 195h72" stroke="#c2e1e5" stroke-dasharray="1 2 4 2 2 3" stroke-width="9"/>
+      <path d="M226 194h23" stroke="#22f2fe" stroke-width="5"/>
+      <use href="#wq-plate" fill="url(#wq-lines)" opacity=".55"/>
+    </g>
+  </g>
+</svg>

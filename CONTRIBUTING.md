@@ -59,8 +59,8 @@
 
 当你只更新简历，不希望牵动全站改版时，只检查以下 5 项：
 
-1. **文件名是否对齐**
-   - `src/data/profile.ts` 中的 `resumeFileName` 与 `public/profile/` 实际文件名一致。
+1. **简历仅在本地保留**
+   - 简历、面试资料与证件照放在本地 `.private/profile/`，不要放入 `public/` 或提交到仓库。
 
 2. **首页职位与方向是否过期**
    - `src/pages/index.astro` 的首屏定位仍与当前求职方向一致。

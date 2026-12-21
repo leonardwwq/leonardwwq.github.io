@@ -1,13 +1,17 @@
 ---
 import { pageCopy } from '../../data/pageCopy';
+import broadcast from '../../assets/broadcast.svg?url';
 const copy = pageCopy.news;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title={copy.title[0]} description={copy.description[0]}>
-  <section class="page-intro">
-    <h1 class="page-title">AI 资讯</h1>
-    <p class="page-sub">{copy.description[0]}</p>
+  <section class="page-intro illustrated-intro">
+    <div>
+      <h1 class="page-title">AI 资讯</h1>
+      <p class="page-sub">{copy.description[0]}</p>
+    </div>
+    <img src={broadcast} width="700" height="440" alt="" />
   </section>
 
   <section class="content-section news-content" data-news-root aria-label="资讯列表">

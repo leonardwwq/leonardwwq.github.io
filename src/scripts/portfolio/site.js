@@ -6,6 +6,9 @@ import theme from '../../styles/portfolio/index.css?inline';
 import { mountMotion } from './motion';
 
 import { pageCopy } from '../../data/pageCopy';
+import { pageMetadata } from '../../data/seo';
+import archiveArt from '../../assets/archive.svg?raw';
+import newsArt from '../../assets/broadcast.svg?raw';
 
 const projectsFor = locale => orderedProjects.map(x => ({
   slug: x.slug,
@@ -50,7 +53,11 @@ let prefs;
 try {
   prefs = JSON.parse(localStorage.getItem('leonard:preferences'));
 } catch {}
-let en = prefs?.en ?? !navigator.language.toLowerCase().startsWith('zh'),
+// Older versions saved the automatic default in "en" on every visit.
+// Only a deliberate language switch should override the browser on future visits.
+const browserLanguage = navigator.languages?.[0] || navigator.language || '';
+let languageOverride = ['zh', 'en'].includes(prefs?.language) ? prefs.language : undefined;
+let en = languageOverride ? languageOverride === 'en' : !/^zh(?:[-_]|$)/i.test(browserLanguage),
   soft = !!prefs?.soft,
   day = !!prefs?.day,
   off = !!prefs?.off,
@@ -61,7 +68,7 @@ function sync() {
     document.body,
   ).backgroundColor;
   try {
-    localStorage.setItem('leonard:preferences', JSON.stringify({ en, soft, day, off }));
+    localStorage.setItem('leonard:preferences', JSON.stringify({ language: languageOverride, soft, day, off }));
   } catch {}
 }
 const safe = (x) =>
@@ -269,9 +276,12 @@ function reader() {
 
 function about() {
   return `<div class="bio"><div>${mast('04', 'ABOUT　//　AI PRODUCT MANAGER', '关于我', 'About me', t('王伟权　/　北京　/　AI 产品经理', 'Weiquan Wang / Beijing / AI Product Manager'))}
-    <p>${t(profile.background.positioning, "At 伙伴云, I led the Apple Search Ads platform, its campaign agent and the ordering platform for app store optimization. Earlier, I worked on Weibo analytics and financial software.")}</p></div>${illustration('agent7', 'signal')}</div>
-    ${approach()}${section('教育经历', 'Education')}
-    ${profile.education.map((e, i) => `<div class="edu"><time>${e.period}</time><h3>${t(e.school, ['Central University of Finance and Economics', 'Dongguan University of Technology', 'Fo Guang University, Taiwan'][i])}</h3><p>${t(e.degree, ['Applied Psychology · Part-time master’s in progress', 'Industrial Design · Bachelor’s', 'Visual Communication · Exchange'][i])}</p></div>`).join('')}`;
+    <p class="bio-intro">${t(profile.background.introduction, 'A speck of dust among countless lives, a nail in a forest of steel, still able to love and be loved.')}</p></div>${illustration('agent7', 'signal')}</div>
+    <section id="approach">${section('研究兴趣', 'Research interests')}
+      <p>${t(`<span>${profile.background.research.replace('，', '，</span><span>')}</span>`,
+        'As people and AI make decisions together, which choices will we keep for ourselves and which will we leave to machines?')}</p>
+    </section>${section('教育经历', 'Education')}
+    ${profile.education.map((e, i) => `<div class="edu"><time>${e.period}</time><h3>${t(e.school, ['Central University of Finance and Economics', 'Dongguan University of Technology', 'Fo Guang University, Taiwan'][i])}</h3><p>${t(e.degree, ['Applied Psychology · Master’s', 'Industrial Design · Bachelor’s', 'Visual Communication · Exchange'][i])}</p></div>`).join('')}`;
 }
 function materials() {
   return `<div class="back">${a('case', '← PRD Builder', 5)}</div>` +
@@ -328,6 +338,7 @@ function feed() {
       'AI 资讯',
       'AI News',
       t(...pageCopy.news.description),
+      'broadcast',
     ) + `<div id="news-panel" role="region"><p role="status">${t('正在加载资讯…', 'Loading news…')}</p></div>`
   );
 }
@@ -372,6 +383,7 @@ function render() {
     let y = scrollY,
       open = [...document.querySelectorAll('details')].map((z) => [z.open, z.hidden]);
     en = !en;
+    languageOverride = en ? 'en' : 'zh';
     render();
     document.querySelectorAll('details').forEach((z, i) => ([z.open, z.hidden] = open[i]));
     window.scrollTo({ top: y, behavior: 'instant' });
@@ -750,7 +762,7 @@ function textInterference() {
       return;
     let choices = [
       ...document.querySelectorAll(
-        'main .echo,main .who h2,main .by,main .micro,main .unit .fileTag,main .channel small,main .story h2 a,.base span:not(.logo),.entry h3,main .piece h3,main .ways small,.onward b',
+        'main .echo,main .who h2,main .by,main .micro,main .unit .fileTag,main .channel small,main .story h2 a,.base span:not(.logo),.entry h3,main .piece h3,.onward b',
       ),
     ].filter((el) => {
       if (
@@ -1197,6 +1209,9 @@ function mountTouch() {
 function illustration(id, file, label = '') {
   if (file === 'book') return memory();
   if (file === 'call') return holo();
+  if (file === 'archive' || file === 'broadcast') {
+    return `<div aria-hidden="true" class="art7 sectionArt mast-art"><div class="axis"></div>${file === 'archive' ? archiveArt : newsArt}</div>`;
+  }
   return `<div aria-hidden="true" class="art7 ${id}"><div class="axis"></div><div class="layer">${rep(3, () => `<img src="/visuals/${file}.webp" draggable="false" alt="">`)}</div><i class="scan7"></i>${label ? `<span class="serial">${label}</span>` : ''}</div>`;
 }
 function mast(code, slug, zh, eng, summary = '', file = '') {
@@ -1231,6 +1246,7 @@ function archive() {
       '作品',
       'Work',
       t(...pageCopy.work.lead),
+      'archive',
     ) +
     `<div class="jump"><a href="#selected">${t('精选作品', 'Selected')} <b>01 – 02</b> ↓</a><a href="#others">${t('其他作品', 'More work')} <b>03 – ${work.length}</b> ↓</a></div><section id="selected">${section('精选作品', 'Selected work')}${topWork()}</section>${collection(work.length - 2)}`
   );
@@ -1375,9 +1391,16 @@ function mountReveals() {
   const entry = p === 'read' ? currentEntry() : null;
   const item = entry ? (en ? entry.en : entry) : p === 'case' ? work[n] : null;
   document.title = item ? item.title + t(' · 王伟权', ' · Weiquan Wang') : t(...pageCopy[p].title);
-  document.querySelector('meta[name="description"]').content = item
+  const description = item
     ? item.description || item.summary
     : t(...pageCopy[p].description);
+  document.querySelector('meta[name="description"]').content = description;
+  const meta = pageMetadata(url(p, n), document.title, description, en);
+  document.querySelector('link[rel="canonical"]').href = meta.canonical;
+  for (const [property, content] of Object.entries(meta.social)) {
+    document.querySelector(`meta[property="${property}"]`).content = content;
+  }
+  document.querySelector('script[type="application/ld+json"]').textContent = meta.schema;
   progressObserver?.disconnect();
   progressObserver = new IntersectionObserver(
     (es) => {
@@ -1567,17 +1590,6 @@ window.addEventListener('popstate', (e) => {
 });
 
 start();
-function approach() {
-  const note = lib.find(c => c.id === 'literature').list.find(e => e.id === 'lit-human-ai-collaborative-decision');
-  const paths = [
-    ['/library/?entry=' + note.id, t('文献笔记', 'Research note'), t(note.title, note.en.title)],
-    [url('case', 0), t('相关作品', 'Project'), title(0)],
-  ];
-  return `<section id="approach">${section('研究兴趣', 'Research interests')}<div class="ways">
-    <p>${t(profile.background.trajectory, "I’m studying applied psychology at the Central University of Finance and Economics. I’m interested in the role of experience in evaluating AI advice. When an agent suggests a bid change, what would a novice check? What would a veteran look up?")}</p>
-    <div>${paths.map(([path, label, name]) => `<a href="${path}"><div><small>${label}</small><h3>${name}</h3></div>${arr}</a>`).join('')}</div>
-  </div></section>`;
-}
 
 // Honor a new tap even when the browser suppresses the synthetic click after a horizontal flick.
 {

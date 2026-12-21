@@ -1,18 +1,5 @@
 /** 站点「关于我 / 联系」个人信息。 */
 
-/** 简历 PDF 所在目录（对应 public/profile/） */
-export const RESUME_DIR = '/profile';
-
-/**
- * 当前简历文件名。更新简历时：
- * 1. 将新 PDF 放入 public/profile/
- * 2. 只改下面这一行文件名
- * 3. 可删除旧 PDF（可选）
- */
-export const resumeFileName = '王伟权-13502508112.pdf';
-
-export const resumePath = `${RESUME_DIR}/${resumeFileName}`;
-
 export type ProfileEducation = {
   school: string;
   degree: string;
@@ -27,10 +14,8 @@ export type ProfileSocial = {
 };
 
 export type ProfileBackground = {
-  /** 我是谁 + 当前在做什么 */
-  positioning: string;
-  /** 职业主线 */
-  trajectory: string;
+  introduction: string;
+  research: string;
 };
 
 export type ProfileHighlightMetric = {
@@ -61,7 +46,6 @@ export const profile = {
   role: 'AI 产品经理',
   location: '北京',
   status: '已离职',
-  resumePath,
   contact: {
     email: 'leonardwangweiquan@gmail.com',
     phone: '13502508112',
@@ -73,8 +57,8 @@ export const profile = {
   } satisfies ProfileSocial,
   tagline: '我始终关注人类决策，从数据驱动决策到人机协同决策。',
   background: {
-    positioning: '我曾在伙伴云负责 ASA 智能投放平台、全流程投放 Agent 和 ASO 下单平台。更早做过微博数据分析产品和金融业务系统。',
-    trajectory: '我在中央财经大学读应用心理学硕士。我想研究专业经验如何影响人对 AI 建议的判断。比如，面对同一条调价建议，新手和资深优化师分别会去查什么？',
+    introduction: '芸芸众生中的一颗尘，钢铁丛林中的一枚钉，仍可拥有爱与被爱。',
+    research: '关注人机协同决策，人与机器未来的决策边界是怎么样的？',
   } satisfies ProfileBackground,
   highlights: [
     {
@@ -161,7 +145,7 @@ export const profile = {
   education: [
     {
       school: '中央财经大学',
-      degree: '应用心理学 · 非全日制硕士在读',
+      degree: '应用心理学 · 硕士',
       period: '2026.09 – 2028.06',
       note: '研究方向：人机协同决策、AI 辅助系统中的信任与决策行为；导师为人机协同决策方向，自 2026 年 5 月起提前进入课题组参与研究',
     },

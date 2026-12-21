@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" fill="none">
+  <defs>
+    <radialGradient id="news-ocean" cx=".35" cy=".32" r=".7">
+      <stop stop-color="#0d4754"/><stop offset=".55" stop-color="#06202e"/><stop offset=".86" stop-color="#04131f"/>
+      <stop offset=".98" stop-color="#126478"/><stop offset="1" stop-color="#48ecfb"/>
+    </radialGradient>
+    <radialGradient id="news-glow">
+      <stop stop-color="#24faff" stop-opacity=".5"/><stop offset="1" stop-color="#24faff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="news-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.85" fill="#4af7ff"/>
+    </pattern>
+    <clipPath id="news-disc"><circle cx="350" cy="220" r="154"/></clipPath>
+    <g id="news-fix">
+      <circle r="32" fill="url(#news-glow)"/>
+      <circle r="15" stroke="#f3ff20" class="beacon"/>
+      <circle r="8" stroke="#ffff8c" stroke-width="1.5"/>
+      <circle r="4.5" fill="#fbff4c"/>
+    </g>
+    <path id="news-route" d="M79 220a271 63 0 1 0 542 0 271 63 0 1 0-542 0Z"/>
+    <path id="news-track" d="M79 220a271 63 0 0 0 542 0"/>
+    <g id="news-ticks" stroke="#9deff5">
+      <path d="M350 41v-9m0 376v-9m-179-179h-9m376 0h-9" stroke-width="2"/>
+      <path d="M350 43v-5m0 364v-5M173 220h-5m364 0h-5" transform="rotate(15 350 220)"/>
+    </g>
+  </defs>
+  <g stroke="#4fb1c4" opacity=".65">
+    <path d="M46 220H658M350 20V420" stroke-dasharray="3 8"/>
+    <circle cx="350" cy="220" r="174" stroke-dasharray="1 5" stroke-width="5"/>
+    <circle cx="350" cy="220" r="182" stroke-dasharray="54 50 3 4 17 25"/>
+    <path d="M156 156H98l-26-26H36m514 163h47l22 22h43M488 101l52-52h62M204 333l-44 44H57"/>
+  </g>
+  <use href="#news-ticks"/><use href="#news-ticks" transform="rotate(30 350 220)"/><use href="#news-ticks" transform="rotate(60 350 220)"/>
+  <g stroke="#39e9fa">
+    <use href="#news-route" transform="rotate(-19 350 220)" opacity=".7"/>
+    <use href="#news-route" transform="rotate(23 350 220) translate(70 44) scale(.8)" stroke-dasharray="6 6" opacity=".65"/>
+  </g>
+  <circle cx="350" cy="220" r="211" fill="url(#news-glow)" opacity=".65"/>
+  <circle cx="350" cy="220" r="154" fill="url(#news-ocean)" stroke="#bdfbff" stroke-width="2"/>
+  <g clip-path="url(#news-disc)">
+    <g transform="rotate(12 350 220)" stroke="#4fcadf" opacity=".45" stroke-width=".9">
+      <ellipse cx="350" cy="220" rx="40" ry="154"/><ellipse cx="350" cy="220" rx="78" ry="154"/>
+      <ellipse cx="350" cy="220" rx="111" ry="154"/><ellipse cx="350" cy="220" rx="135" ry="154"/>
+      <ellipse cx="350" cy="220" rx="150" ry="154"/><path d="M350 65v310"/>
+      <path d="M186 192Q350 261 514 192M192 151Q350 219 508 151M217 115Q350 174 483 115M253 85Q350 127 447 85M193 237Q350 301 507 237M200 279Q350 336 500 279M233 317Q350 366 467 317M276 351Q350 378 424 351"/>
+    </g>
+    <g fill="url(#news-dots)" stroke="#54dce8" stroke-width=".8" stroke-linejoin="round">
+      <path d="M201 183 213 168 229 165 237 173 240 183 257 185 269 193 279 187 289 190 300 212 312 232 330 231 325 243 308 262 308 276 295 282 295 293 284 302 279 313 259 321 249 307 248 293 242 285 246 268 240 256 237 239 223 242 211 232 201 233 193 221Z"/>
+      <path d="M303 292 312 278 315 284 309 300 301 304Z"/>
+      <path d="M197 152 218 124 239 116 250 114 253 103 271 95 264 109 275 115 284 98 306 92 310 83 324 83 347 90 362 82 379 88 389 83 423 93 449 108 451 118 480 129 489 149 476 155 473 144 461 146 444 137 448 155 456 163 445 173 437 162 431 174 437 181 444 202 428 211 416 208 411 219 423 233 418 247 407 240 397 214 389 213 375 229 372 245 363 248 348 221 345 209 328 205 325 196 318 203 333 215 322 222 310 224 291 200 284 177 263 167 258 173 246 158 236 153 224 159 212 155 202 161Z"/>
+      <path d="M461 163 466 174 458 193 450 194 455 178ZM397 234 411 251 406 256 398 246ZM408 259 427 253 434 267 419 275ZM394 254 411 275 402 273 389 260ZM415 280 443 282 445 286 421 285ZM442 230 452 241 452 253 445 244ZM451 261 473 272 479 280 466 277 458 272ZM424 310 434 297 448 295 464 287 475 295 479 312 457 340 446 337 439 326 421 328ZM364 255l6-6 3 9-6 2Z"/>
+    </g>
+    <g stroke="#a9faff" stroke-width="1.5">
+      <path d="M254 158Q342 44 426 179Q474 237 456 302M254 158Q266 232 289 266M254 158Q309 130 360 219L426 179Q375 257 456 302" opacity=".7"/>
+      <path d="M254 158Q342 44 426 179Q474 237 456 302" class="news-packet" stroke="#fff" stroke-dasharray="26 254" stroke-width="3"/>
+    </g>
+    <use href="#news-fix" x="254" y="158"/><use href="#news-fix" x="426" y="179"/>
+    <use href="#news-fix" x="360" y="219"/><use href="#news-fix" x="456" y="302"/>
+    <circle cx="289" cy="266" r="5" fill="#fff"/>
+  </g>
+  <g transform="rotate(23 350 220) translate(70 44) scale(.8)">
+    <use href="#news-track" stroke="#69c8db" stroke-dasharray="6 6"/>
+    <circle cx="160" cy="265" r="6" fill="#eefd25"/>
+  </g>
+  <g transform="rotate(-19 350 220)">
+    <use href="#news-track" stroke="#23effd" stroke-width="10" opacity=".16"/>
+    <use href="#news-track" stroke="#82ffff" stroke-width="2.5"/>
+    <use href="#news-track" class="news-packet" stroke="#efff30" stroke-dasharray="48 232" stroke-width="4"/>
+    <path d="M474 276l-17-4 3 11Z" fill="#fff"/>
+    <g transform="translate(116 252)">
+      <rect x="-16" y="-9" width="32" height="18" fill="#102530" stroke="#8be7f2"/>
+      <path d="M-12-6h24V6h-24Z" fill="#efff24"/><path d="M-6-6V6M0-6V6M6-6V6" stroke="#0a1c29" stroke-width="2"/>
+    </g>
+  </g>
+  <path d="M426 179 528 77h98M289 266l-82 82H84" stroke="#eaff4e" stroke-width="1.2"/>
+  <path d="M534 69h46m5 0h7m6 0h7M110 357h42m7 0h7" stroke="#efff28" stroke-width="4"/>
+  <path d="M529 84h81M78 339h94" stroke="#56edff" stroke-dasharray="1 3 3 3" stroke-width="4"/>
+  <g stroke="#61faff" stroke-width="2">
+    <path d="M86 95v18m-9-9h18m494 216v18m-9-9h18m-482-100v12m-6-6h12M618 176v10m-5-5h10"/>
+  </g>
+</svg>

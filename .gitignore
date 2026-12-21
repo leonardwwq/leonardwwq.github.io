@@ -1,5 +1,9 @@
 # build output
 dist/
+/.private/
+/public/profile/*.pdf
+/public/profile/*.md
+/public/profile/*.jpg
 # generated types
 .astro/
 

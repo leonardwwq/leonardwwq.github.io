@@ -398,9 +398,7 @@ nav a:hover:where(body:not(.touchOnly) *) small {
 .end .micro,
 .mail .arr,
 .mail:hover:where(body:not(.touchOnly) *),
-.base .logo svg:first-child,
-.ways a:hover:where(body:not(.touchOnly) *) h3,
-.ways .arr {
+.base .logo svg:first-child {
   color: var(--accent);
 }
 footer {
@@ -472,8 +470,7 @@ footer {
 .story p,
 .reader p,
 .prose p,
-.bio p,
-.ways p {
+.bio p {
   color: color-mix(in srgb, var(--ink) 83%, var(--muted));
 }
 .cover {

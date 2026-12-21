@@ -150,6 +150,9 @@ nav .active:is(:hover:where(body:not(.touchOnly) *), :focus-visible) small {
 .illustrated {
   padding: 10px 0 18px;
 }
+.news .illustrated p {
+  text-wrap: balance;
+}
 .sectionArt {
   width: 45%;
   aspect-ratio: 1.47;
@@ -452,14 +455,6 @@ body:has(.onward) .base {
 .work main {
   position: relative;
 }
-.work .mast {
-  background: repeating-linear-gradient(
-      -65deg,
-      transparent 0 20px,
-      color-mix(in srgb, var(--key) 14%, transparent) 20px 23px
-    )
-    right center/32% 59% no-repeat;
-}
 .jump,
 .topics {
   display: flex;
@@ -622,11 +617,13 @@ body:has(.onward) .base {
 .agent7 .axis {
   inset: 5% 1% 10%;
 }
-.ways a:hover:where(body:not(.touchOnly) *) {
-  border-color: var(--key);
+.bio .bio-intro {
+  font-size: clamp(15px, 1.3vw, 18px);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
-.ways p {
-  font-weight: 600;
+.en .bio .bio-intro {
+  text-wrap: balance;
 }
 .edu {
   position: relative;
@@ -826,10 +823,6 @@ body:has(.onward) .base {
   }
   .mast p {
     font-size: 15px;
-  }
-  .work .mast {
-    background-size: 27% 35%;
-    background-position: right 36px;
   }
   .work .mast p {
     max-width: 20em;
@@ -1055,9 +1048,6 @@ body:has(.onward) .base {
   }
   .illustrated p {
     font-size: 14px;
-  }
-  .en .work .mast {
-    background-size: 21% 28%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

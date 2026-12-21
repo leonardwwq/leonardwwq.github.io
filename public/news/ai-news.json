@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-21T06:02:55.495199+08:00",
+  "updated_at": "2026-12-22T06:03:43.995242+08:00",
   "items": [
+    {
+      "date": "2026-12-22",
+      "category": "开源",
+      "title": "开源编码 harness Pi 的团队发布 Pi Roam，要做多用户共建 agent 的系统",
+      "summary": "Earendil（维也纳）发布 Pi Roam，让多个用户一起构建、共享、运行 AI agent；同时宣布 2500 万美元种子轮，由 USV、Accel、Balderton 领投，用于扩团队和围绕开源做商业化。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "remark": "harness 层正在从「个人本地工具」变成「多人共享平台」。如果 agent 协作真能跑起来，最值钱的不是模型也不是应用，是中间那层调度和状态管理。"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "模型",
+      "title": "OpenAI 开「Voyager」计划，把未发布的 GPT-Ada 放给外部客户试用",
+      "summary": "OpenAI 宣布 Voyager 计划，允许客户和科研机构接触尚未发布的模型，核心是 GPT-Ada——以 Ada Lovelace 命名的前沿模型，界面上看起来是迄今最强的 LLM 之一。本质是老问题：现有 benchmark 已经饱和，实验室要外部来找更难的任务。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+      "remark": "「benchmark 饱和」是这句里最该划一下的。评测体系追不上模型，意味着对外比分数越来越没意义，真实场景的 case 才是稀缺品——这对做产品的人是机会，不是坏消息。"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "安全",
+      "title": "OpenAI 为安全从业者松绑：发布 GPT-6.2 Cyber，放宽模型护栏",
+      "summary": "面向通过审核的防守方（Daybreak Red 计划）放出专用模型，并放宽此前限制安全人员使用通用模型的护栏。OpenAI 称该模型在 ExploitBench Plus 上得分高于 GPT-6.3 Astra、Gemini Titanium 和 Claude Mythos 5.2。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "remark": "同一家公司一边抱怨 AI 造出安全危机、一边把攻击能力按资质分批发，是典型的「按身份解锁」。逻辑成立，但护栏的边界从「能力」变成了「审核」，风险转移到了审核本身。"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "产业",
+      "title": "Google 承认 AI 搜索让「点进原文的人少了很多」，随后删掉了那篇博文",
+      "summary": "Google Cloud 博客一篇面向出版商的文章写到，AI 搜索下「far fewer people」会点击原文。文章在 SEO 圈引发关注后被删除，Google 回应称是「编辑失误」，内容被表述得过宽，不代表搜索团队口径。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "remark": "这条最有价值的不是观点本身，而是处理方式：先承认再删帖再叫「编辑失误」。话能撤回，但流量结构的变化撤不回——依赖搜索入口的生意该按这个假设做规划。"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "模型",
+      "title": "Anthropic 发布 Sonnet 5.6 和 Opus 5.6：主攻编程与法律，价格不变",
+      "summary": "距离 5.5 版只过了约三个月，两条模型在编程、法律等任务上基准分数明显提升，同时加强了网络安全、生物、密码学等方向的防护，定价保持不变。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "remark": "三个月一次小版本迭代、能力涨价不变，说明竞争已经落到「谁的性价比先崩」。对用模型的产品方：升级窗口越来越短，把模型调用做成可配置项比绑死某一代更值钱。"
+    },
     {
       "date": "2026-12-21",
       "category": "安全",

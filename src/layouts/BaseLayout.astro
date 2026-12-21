@@ -60,7 +60,7 @@ function isCurrent(href: string) {
     </header>
     <main id="main" class="shell" tabindex="-1"><slot /></main>
     <footer class="site-footer shell">
-      <div class="footer-main"><span>有想进一步了解的作品，欢迎聊聊。</span><a class="text-link" href={`mailto:${profile.contact.email}`}>联系我 <span aria-hidden="true">↗</span></a></div>
+      <div class="footer-main"><span>想聊聊某个项目？</span><a class="text-link" href={`mailto:${profile.contact.email}`}>{profile.contact.email} <span aria-hidden="true">↗</span></a></div>
       <div class="footer-meta"><span>© {new Date().getFullYear()} 王伟权</span><div><a href="/contact">联系方式</a><a href="#main">回到顶部 ↑</a></div></div>
     </footer>
     <script>

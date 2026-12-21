@@ -149,7 +149,7 @@ export const workProjects: WorkProject[] = [
     iconId: 'sparkles',
     categoryId: 'platform',
     demoPath: '/prototypes/ASA智能投放平台/index.html#p=导航栏',
-    iframeTitle: 'AI Copilot · ASA 平台内交互原型',
+    iframeTitle: 'ASA 全流程投放 Agent · 平台内交互原型',
     prototypesFolder: 'ASA智能投放平台',
     demoLinks: [
       { label: '查看架构图', path: '/prototypes/ai-copilot/architecture.html' },

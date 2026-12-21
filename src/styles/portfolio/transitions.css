@@ -116,8 +116,9 @@ body,
 .lead .casehead h1 .echo {
   transform: scaleX(0.9);
   transform-origin: 0 50%;
-  white-space: nowrap;
-  max-width: none;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .feat:hover:where(body:not(.touchOnly) *) h3,
 .feat h3 a:hover:where(body:not(.touchOnly) *),

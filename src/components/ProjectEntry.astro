@@ -27,13 +27,13 @@ const links = projectLinks(project).filter((link, index) =>
       <div><dt>职责</dt><dd>{info.role}</dd></div>
     </dl>
   )}
-  {showContext && info.note && <p class="project-entry-note">{info.note}</p>}
+  {showContext && info.cardNote && <p class="project-entry-note">{info.cardNote}</p>}
   <div class="project-entry-links" role="group" aria-label={`${info.title} 的相关入口`}>
     {links.map(link => (
       <a href={link.path} target="_blank" rel="noopener noreferrer">
         {link.label}<span aria-hidden="true"> ↗</span>
       </a>
     ))}
-    <a class="project-entry-detail" href={`/work/${project.slug}`}>项目说明 →</a>
+    <a class="project-entry-detail" href={`/work/${project.slug}`}>项目详情 →</a>
   </div>
 </article>

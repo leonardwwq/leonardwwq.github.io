@@ -31,8 +31,6 @@ export type ProfileBackground = {
   positioning: string;
   /** 职业主线 */
   trajectory: string;
-  /** 工作方式 */
-  approach: string;
 };
 
 export type ProfileHighlightMetric = {
@@ -73,19 +71,14 @@ export const profile = {
     twitter: '',
     linkedin: 'https://www.linkedin.com/in/伟权-王-780885360',
   } satisfies ProfileSocial,
-  tagline:
-    '过去主要做数据与业务平台，最近在做 AI 助手，以及持续互动的 AI 角色。',
+  tagline: '我始终关注人类决策，从数据驱动决策到人机协同决策。',
   background: {
-    positioning:
-      '我曾在伙伴云担任产品负责人，负责过 ASA 智能投放平台、ASO 下单平台，以及供内部投放团队使用的 AI Copilot。此前在闻博大数据和尚诚同力工作，做过金融业务系统和达人投放数据分析产品。',
-    trajectory:
-      '我也开发了一些 AI 相关的开源项目，探索角色如何保留共同经历，以及互动如何持续下去。目前在中央财经大学攻读应用心理学硕士，关注人机协同决策，以及人们如何理解和使用 AI 的建议。',
-    approach:
-      '我会从具体使用场景出发，通过原型、可运行的作品和实际反馈，逐步检查设计是否解决了问题。',
+    positioning: '我曾在伙伴云负责 ASA 智能投放平台、全流程投放 Agent 和 ASO 下单平台。更早做过微博数据分析产品和金融业务系统。',
+    trajectory: '我在中央财经大学读应用心理学硕士。我想研究专业经验如何影响人对 AI 建议的判断。比如，面对同一条调价建议，新手和资深优化师分别会去查什么？',
   } satisfies ProfileBackground,
   highlights: [
     {
-      title: 'AI Copilot 智能助手',
+      title: 'ASA 全流程投放 Agent',
       slug: 'ai-copilot-assistant',
       summary:
         '基于 MCP 协议的上下文感知 AI Agent 产品，主导从架构设计到方案落地的全链路产品设计，实现「AI建议→人工确认→自动执行」的人机协作闭环；产品已上线供内部投放团队使用。',
@@ -168,7 +161,7 @@ export const profile = {
   education: [
     {
       school: '中央财经大学',
-      degree: '应用心理学 · 硕士（非全日制）',
+      degree: '应用心理学 · 非全日制硕士在读',
       period: '2026.09 – 2028.06',
       note: '研究方向：人机协同决策、AI 辅助系统中的信任与决策行为；导师为人机协同决策方向，自 2026 年 5 月起提前进入课题组参与研究',
     },

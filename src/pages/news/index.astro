@@ -1,11 +1,13 @@
 ---
+import { pageCopy } from '../../data/pageCopy';
+const copy = pageCopy.news;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="AI 资讯 · 王伟权" description="整理模型、产品与研究的相关进展。">
+<BaseLayout title={copy.title[0]} description={copy.description[0]}>
   <section class="page-intro">
     <h1 class="page-title">AI 资讯</h1>
-    <p class="page-sub">模型、产品与研究的相关进展，留作日常参考。</p>
+    <p class="page-sub">{copy.description[0]}</p>
   </section>
 
   <section class="content-section news-content" data-news-root aria-label="资讯列表">

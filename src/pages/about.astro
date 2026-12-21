@@ -1,17 +1,22 @@
 ---
+import { pageCopy } from '../data/pageCopy';
+const copy = pageCopy.about;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
 ---
 
-<BaseLayout title="关于我 · 王伟权" description="王伟权的工作背景与教育经历。">
+<BaseLayout title={copy.title[0]} description={copy.description[0]}>
   <section class="page-intro">
     <h1 class="page-title">关于我</h1>
-    <p class="page-sub">我是{profile.name}，现居{profile.location}，目前{profile.status}。</p>
+    <p class="page-sub">{profile.name}　/　{profile.location}　/　{profile.role}</p>
   </section>
 
   <section class="content-section prose about-background" aria-label="工作背景">
     <p>{profile.background.positioning}</p>
+    <h2 class="section-heading">研究兴趣</h2>
     <p>{profile.background.trajectory}</p>
+    <a href="/library/?entry=lit-human-ai-collaborative-decision">两次「未采纳」</a>　·　
+    <a href="/work/ai-copilot-assistant/">ASA 全流程投放 Agent</a>
   </section>
 
   <section class="content-section education" aria-labelledby="education-title">

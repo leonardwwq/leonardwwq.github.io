@@ -26,7 +26,7 @@ const nextInfo = describeProject(next);
     <header class="case-head">
       <a class="breadcrumb" href="/work"><span aria-hidden="true">←</span> 全部作品</a>
       <h1 class="page-title">{info.title}</h1>
-      <p class="case-summary">{info.summary}</p>
+      <p class="case-summary" set:html={info.intro} />
       <dl class="case-facts">
         <div><dt>项目状态</dt><dd>{info.status}</dd></div>
         {info.role && <div><dt>当时职责</dt><dd>{info.role}</dd></div>}
@@ -64,6 +64,12 @@ const nextInfo = describeProject(next);
     <div class="case-body">
       {info.sections.map((section, index) => <CaseSection section={section} index={index} editorial={editorial} />)}
     </div>
+
+    {info.related && (
+      <nav class="project-entry-links" aria-label="延伸阅读">
+        {info.related.map(link => <a href={link.path}>{link.label} →</a>)}
+      </nav>
+    )}
 
     <nav class="case-next" aria-label="继续看作品">
       <div><span>更多作品</span><a href="/work">返回作品列表 ←</a></div>

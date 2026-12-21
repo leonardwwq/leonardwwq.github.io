@@ -1,13 +1,15 @@
 ---
+import { pageCopy } from '../../data/pageCopy';
+const copy = pageCopy.library;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LibraryCategory from '../../components/LibraryCategory.astro';
 import { getEntriesForCategory, libraryCategories } from '../../data/library';
 ---
 
-<BaseLayout title="思考 · 王伟权" description="一些阅读笔记，以及关于产品、技术与人的思考。">
+<BaseLayout title={copy.title[0]} description={copy.description[0]}>
   <section class="page-intro">
     <h1 class="page-title">阅读与思考</h1>
-    <p class="page-sub">一些阅读笔记，以及关于产品、技术与人的思考。</p>
+    <p class="page-sub">{copy.lead[0]}</p>
   </section>
 
   <div class="library-content">

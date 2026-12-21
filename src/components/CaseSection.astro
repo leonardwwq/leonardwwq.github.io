@@ -22,7 +22,7 @@ const id = index === 0 ? 'problem' : index === 1 ? 'results' : `section-${index 
                 <span class="case-principle-index" aria-hidden="true">{String(pointIndex + 1).padStart(2, '0')}</span>
                 <div><h3>{point.title}</h3><p set:html={point.text} /></div>
               </>
-            ) : <><strong>{point.title}：</strong><span set:html={point.text} /></>}
+            ) : <><strong>{point.title}　</strong><span set:html={point.text} /></>}
           </li>
         ))}
       </ul>

@@ -31,12 +31,7 @@ function thoughtParagraphs(text: string) {
     .filter(Boolean);
 }
 
-function hasDisplayYear(year: LibraryEntry['year']): boolean {
-  if (year === undefined) return false;
-  if (typeof year === 'number' && !Number.isNaN(year)) return true;
-  const s = String(year).trim();
-  return Boolean(s && s !== '—' && s !== '-' && s !== '–' && s !== '未知');
-}
+
 ---
 
 <section
@@ -76,20 +71,12 @@ function hasDisplayYear(year: LibraryEntry['year']): boolean {
                 <span class="library-entry__sep" aria-hidden="true">
                   ·
                 </span>
-                <span class="library-entry__author">{entry.author}</span>
-                {hasDisplayYear(entry.year) ? (
-                  <>
-                    <span class="library-entry__sep" aria-hidden="true">
-                      ·
-                    </span>
-                    <span class="library-entry__year">{entry.year}</span>
-                  </>
-                ) : null}
+                <span class="library-entry__author">{entry.source}</span>
                 {entry.featured ? <span class="library-entry__badge">精选</span> : null}
               </div>
-              <time class="library-entry__updated" datetime={entry.updatedAt}>
+              {entry.updatedAt && (<time class="library-entry__updated" datetime={entry.updatedAt}>
                 更新 {formatUpdated(entry.updatedAt)}
-              </time>
+              </time>)}
             </div>
             <div class="library-entry__body" id={`${categoryId}-${entry.id}-body`}>
               <div class="library-entry__thoughts prose">
@@ -126,20 +113,12 @@ function hasDisplayYear(year: LibraryEntry['year']): boolean {
                 <span class="library-entry__sep" aria-hidden="true">
                   ·
                 </span>
-                <span class="library-entry__author">{entry.author}</span>
-                {hasDisplayYear(entry.year) ? (
-                  <>
-                    <span class="library-entry__sep" aria-hidden="true">
-                      ·
-                    </span>
-                    <span class="library-entry__year">{entry.year}</span>
-                  </>
-                ) : null}
+                <span class="library-entry__author">{entry.source}</span>
                 {entry.featured ? <span class="library-entry__badge">精选</span> : null}
               </div>
-              <time class="library-entry__updated" datetime={entry.updatedAt}>
+              {entry.updatedAt && (<time class="library-entry__updated" datetime={entry.updatedAt}>
                 更新 {formatUpdated(entry.updatedAt)}
-              </time>
+              </time>)}
             </div>
             {entry.link ? (
               <p class="library-entry__link-row">
@@ -178,20 +157,12 @@ function hasDisplayYear(year: LibraryEntry['year']): boolean {
                     <span class="library-entry__sep" aria-hidden="true">
                       ·
                     </span>
-                    <span class="library-entry__author">{entry.author}</span>
-                    {hasDisplayYear(entry.year) ? (
-                      <>
-                        <span class="library-entry__sep" aria-hidden="true">
-                          ·
-                        </span>
-                        <span class="library-entry__year">{entry.year}</span>
-                      </>
-                    ) : null}
+                    <span class="library-entry__author">{entry.source}</span>
                     {entry.featured ? <span class="library-entry__badge">精选</span> : null}
                   </div>
-                  <time class="library-entry__updated" datetime={entry.updatedAt}>
+                  {entry.updatedAt && (<time class="library-entry__updated" datetime={entry.updatedAt}>
                     更新 {formatUpdated(entry.updatedAt)}
-                  </time>
+                  </time>)}
                 </div>
                 <div class="library-entry__body" id={`${categoryId}-${entry.id}-body`}>
                   <div class="library-entry__thoughts prose">
@@ -228,20 +199,12 @@ function hasDisplayYear(year: LibraryEntry['year']): boolean {
                     <span class="library-entry__sep" aria-hidden="true">
                       ·
                     </span>
-                    <span class="library-entry__author">{entry.author}</span>
-                    {hasDisplayYear(entry.year) ? (
-                      <>
-                        <span class="library-entry__sep" aria-hidden="true">
-                          ·
-                        </span>
-                        <span class="library-entry__year">{entry.year}</span>
-                      </>
-                    ) : null}
+                    <span class="library-entry__author">{entry.source}</span>
                     {entry.featured ? <span class="library-entry__badge">精选</span> : null}
                   </div>
-                  <time class="library-entry__updated" datetime={entry.updatedAt}>
+                  {entry.updatedAt && (<time class="library-entry__updated" datetime={entry.updatedAt}>
                     更新 {formatUpdated(entry.updatedAt)}
-                  </time>
+                  </time>)}
                 </div>
                 {entry.link ? (
                   <p class="library-entry__link-row">

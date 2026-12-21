@@ -1,4 +1,6 @@
 ---
+import { pageCopy } from '../../data/pageCopy';
+const copy = pageCopy.work;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectEntry from '../../components/ProjectEntry.astro';
 import { featuredProjects, featuredSlugs, orderedProjects } from '../../data/portfolio';
@@ -6,10 +8,10 @@ import { featuredProjects, featuredSlugs, orderedProjects } from '../../data/por
 const remaining = orderedProjects.filter(project => !featuredSlugs.includes(project.slug));
 ---
 
-<BaseLayout title="作品 · 王伟权" description="王伟权做过的业务平台、AI 应用、开源工具与交互原型。">
+<BaseLayout title={copy.title[0]} description={copy.description[0]}>
   <section class="page-intro" id="top">
     <h1 class="page-title">作品</h1>
-    <p class="page-sub">一些做过的产品。可以直接打开演示、原型或源码，也可以阅读项目说明。</p>
+    <p class="page-sub">{copy.lead[0]}</p>
   </section>
 
   <section class="project-section" aria-labelledby="selected-title">

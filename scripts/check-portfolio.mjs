@@ -22,7 +22,7 @@ for (const route of routes) {
   try {
     const html = await readFile(join(dist, route.slice(1), 'index.html'), 'utf8');
     pages.set(route, html);
-    check(html.includes('有想进一步了解的作品，欢迎聊聊。'), `${route}: 缺少新版共享外壳。`);
+    check(html.includes('想聊聊某个项目？'), `${route}: 缺少新版共享外壳。`);
     check(!/<a\b[^>]*href=["'][^"']*\/profile\//i.test(html), `${route}: 残留简历目录入口。`);
     check(!/查看简历|下载简历|打开简历|简历（PDF）/.test(html), `${route}: 残留简历文案。`);
     check(!/class=["'][^"']*\b(?:robot-assistant|engagement-float)\b/.test(html), `${route}: 残留悬浮机器人。`);
@@ -53,8 +53,10 @@ const home = pages.get('/') ?? '';
 check([...home.matchAll(/class=["'][^"']*\bfeatured-work\b[^"']*["']/g)].length === 2, '首页不是恰好两件重点作品。');
 check(!/用数据理解业务|数据与评估证据|商业代表作/.test(home), '首页残留旧方案的口号或分组。');
 check(home.includes('class="home-page"'), '首页缺少独立样式范围。');
-check(home.includes('产品负责人 · 产品方案、交互设计与落地推进'), '首页未展示 Copilot 已确认的职责。');
-check(home.includes('当前为浏览器本地模拟，用于验证配置与使用流程，不代表已接入真实模型或工具。'), '首页应明确 Agent Lab 的模拟范围。');
+const slogan = '我始终关注人类决策，从数据驱动决策到人机协同决策。';
+check(home.split('<body')[1]?.split(slogan).length === 2, '首页正文应只展示一次主线。');
+check(home.includes('ASA 全流程投放 Agent') && home.includes('产品负责人') && !home.includes('AI Copilot'), '首页缺少 Agent 名称、职责或残留历史名称。');
+check(home.includes('浏览器本地模拟，未接入真实模型或工具。'), '首页应明确 Agent Lab 的模拟范围。');
 check((home.match(/class="project-entry-context"/g) ?? []).length === 1, '首页职责仅应展示已有确认信息，不能为无职责数据的项目补造。');
 for (const path of [
   '/prototypes/ai-copilot/architecture.html',
@@ -75,36 +77,41 @@ check(!/href=["']\/work\/asa-delivery-agent\/?["']/.test(index), '作品列表�
 const positions = ['bobo-weibo', 'codex-subscription-lite', 'topsocial-shubo'].map(slug => index.indexOf(`href="/work/${slug}`));
 check(positions.every(position => position >= 0) && positions[0] < positions[1] && positions[1] < positions[2], 'Codex Subscription必须排在波波之后、数播之前。');
 const copilot = pages.get('/work/ai-copilot-assistant') ?? '';
-for (const phrase of ['分析复用', '灵活使用', '完整工具', '操作与效果关联', 'Human-in-the-loop']) {
-  check(copilot.includes(phrase), `Copilot缺少已确认重点：${phrase}`);
+for (const phrase of ['分析关键词数据', '搭建广告系列和广告组', '定时检查各账户', '查询和分析工具', '调优权限', '记录每次改动和后续表现', '原型中的模拟案例']) {
+  check(copilot.includes(phrase), `投放 Agent缺少已确认重点：${phrase}`);
 }
 const copilotPrototype = '/prototypes/ASA智能投放平台/index.html#p=导航栏';
-check(copilot.includes(copilotPrototype), 'Copilot没有指向ASA同一套原型中的助手入口。');
-check(!copilot.includes('/prototypes/ASA投放Agent/index.html'), 'Copilot仍将早期独立探索稿作为当前原型。');
-check(copilot.includes('召唤小伙') && copilot.includes('前端交互'), 'Copilot缺少入口说明或原型范围说明。');
+check(copilot.includes(copilotPrototype), '投放 Agent没有指向ASA同一套原型中的助手入口。');
+check(!copilot.includes('/prototypes/ASA投放Agent/index.html'), '投放 Agent仍将早期独立探索稿作为当前原型。');
+check(copilot.includes('召唤小伙') && copilot.includes('项目旧名 AI Copilot'), '投放 Agent缺少入口说明或原型范围说明。');
 try {
   const navigation = await readFile(join(dist, 'prototypes/ASA智能投放平台/导航栏.html'), 'utf8');
   check(navigation.includes('召唤小伙') && navigation.includes('data-label="对话框"'), 'ASA导航栏没有对应的助手入口及对话面板。');
 } catch {
-  errors.push('Copilot链接指向的ASA导航栏页面不存在。');
+  errors.push('投放 Agent链接指向的ASA导航栏页面不存在。');
 }
 const asa = pages.get('/work/asa-smart-delivery') ?? '';
 const builder = pages.get('/work/prd-builder') ?? '';
 const finance = pages.get(financeRoute) ?? '';
-check(asa.includes(copilotPrototype), 'ASA项目缺少同平台内的Copilot入口。');
+check(asa.includes(copilotPrototype), 'ASA项目缺少同平台内的投放 Agent入口。');
 for (const [name, html] of [['ASA', asa], ['PRD Builder', builder]]) {
   check(html.includes(`${financeRoute}/`), `${name}缺少财务PRD实际产出入口。`);
 }
 check(builder.includes('实际业务产出') && !builder.includes('站内示例使用虚构需求，仅用于展示交付形式。'), 'PRD Builder未区分真实业务产出与虚构示例。');
-check(finance.includes('真实业务需求') && finance.includes('PRD Builder Skill'), '财务材料未明确真实业务与Skill产出的关系。');
+check(finance.includes('实际业务需求') && finance.includes('PRD Builder') && finance.includes('尚未交付') && finance.includes('G-05-016'), '财务材料未明确真实业务与Skill产出的关系。');
 const reviewLinks = [...finance.matchAll(/href="([^"]+\/review\.html)"/g)].map(match => match[1]);
 check(new Set(reviewLinks).size === 13, '财务产出导览应覆盖13个模块的评审版。');
-// Editorial treatment is opt-in: preserve confirmed copy and keep the other cases unchanged.
-check(/class=["'][^"']*\bcase-editorial\b/.test(copilot), 'Copilot未启用案例阅读样板。');
-check((copilot.match(/class=["']case-principle-index["']/g) ?? []).length === 4, 'Copilot应保留四项方案卡片。');
-check(copilot.includes('执行环节通过 Human-in-the-loop 保留优化师的确认授权。'), 'Copilot授权说明被改写或遗漏。');
+const library = pages.get('/library') ?? '';
+for (const title of ['两次「未采纳」', '默认值改了，昨天保存的选择呢？', '数据导出按条收费，热搜查询为什么做会员？']) {
+  check(library.includes(title), '阅读页缺少 ' + title);
+}
+check(copilot.includes('/library/?entry=lit-human-ai-collaborative-decision'), 'Agent 案例未链接对应的阅读笔记。');
+check(asa.includes('3,000 万美元') && !copilot.includes('3,000 万美元'), '年均管理预算应归属于 ASA 平台。');
+check(/class=["'][^"']*\bcase-editorial\b/.test(copilot), '投放 Agent未启用案例阅读样板。');
+check((copilot.match(/class=["']case-principle-index["']/g) ?? []).length === 3, '投放 Agent 需展示搭建与监测、分析、调优三项方案。');
+check(copilot.includes('在授权范围内调优') && copilot.includes('只勾选两项调价'), '投放 Agent授权说明被改写或遗漏。');
 for (const id of ['problem', 'results']) {
-  check(copilot.includes(`href="#${id}"`) && copilot.includes(`id="${id}"`), `Copilot章节锚点缺失：${id}`);
+  check(copilot.includes(`href="#${id}"`) && copilot.includes(`id="${id}"`), `投放 Agent章节锚点缺失：${id}`);
 }
 for (const slug of slugs.filter(slug => slug !== 'ai-copilot-assistant')) {
   check(!/class=["'][^"']*\bcase-editorial\b/.test(pages.get(`/work/${slug}`) ?? ''), `${slug}: 不应提前启用样板排版。`);
@@ -113,12 +120,12 @@ const lab = pages.get('/work/agent-lab') ?? '';
 for (const path of ['https://weipm.com/agent-workbench-demo/#/app', 'https://weipm.com/agent-workbench-demo/#/admin']) {
   check(lab.includes(path), `Agent Lab 演示地址缺失或 hash 被改写：${path}`);
 }
-check(lab.includes('Everything is a plugin'), 'Agent Lab缺少已确认的DSH设计哲学说明。');
-check(lab.includes('GitHub 源码') && lab.includes('本地模拟'), 'Agent Lab 没有区分源码与本地模拟。');
+check(lab.includes('DSH 插件的配置方式'), 'Agent Lab缺少已确认的DSH设计哲学说明。');
+check(lab.includes('GitHub') && lab.includes('未接入真实模型或工具'), 'Agent Lab 没有区分源码与本地模拟。');
 const contact = pages.get('/contact') ?? '';
 check(contact.includes('href="mailto:') && contact.includes('href="tel:'), '联系页缺少邮箱或电话入口。');
 const about = pages.get('/about') ?? '';
-check(about.includes('已离职') && !/目前在伙伴云担任产品负责人|在职 · 到岗时间/.test(about), '关于页没有正确反映已离职状态。');
+check(about.includes('曾在伙伴云') && about.includes('研究兴趣') && !/目前在伙伴云担任产品负责人|在职 · 到岗时间/.test(about), '关于页没有正确反映已离职状态。');
 check(!/职业高光|能力呈现/.test(about), '关于页残留旧能力展示模块。');
 for (const hook of ['data-library-entry-toggle', 'data-library-more']) {
   check((pages.get('/library') ?? '').includes(hook), `思考页缺少交互 hook：${hook}`);

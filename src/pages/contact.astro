@@ -1,14 +1,16 @@
 ---
+import { pageCopy } from '../data/pageCopy';
+const copy = pageCopy.contact;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getActiveSocialLinks, profile } from '../data/profile';
 
 const socialLinks = getActiveSocialLinks();
 ---
 
-<BaseLayout title="联系我 · 王伟权" description="通过邮箱、手机或 LinkedIn 联系王伟权。">
+<BaseLayout title={copy.title[0]} description={copy.description[0]}>
   <section class="page-intro">
     <h1 class="page-title">联系我</h1>
-    <p class="page-sub">如果你想进一步了解作品，或聊聊工作机会，欢迎联系。</p>
+    <p class="page-sub">{copy.lead[0]}</p>
   </section>
 
   <section class="content-section contact-details" aria-label="联系方式">

@@ -5,8 +5,17 @@ import { finance } from '../../data/finance';
 import theme from '../../styles/portfolio/index.css?inline';
 import { mountMotion } from './motion';
 
-const work = orderedProjects.map((x) => ({ slug: x.slug, ...describeProject(x), links: projectLinks(x) }));
-const lib = libraryCategories.map((x) => ({ ...x, list: getEntriesForCategory(x.id) }));
+import { pageCopy } from '../../data/pageCopy';
+
+const projectsFor = locale => orderedProjects.map(x => ({
+  slug: x.slug,
+  ...describeProject(x, locale),
+  links: projectLinks(x, locale),
+}));
+const chineseProjects = projectsFor('zh');
+const englishProjects = projectsFor('en');
+let work = chineseProjects;
+const lib = libraryCategories.map(x => ({ ...x, list: getEntriesForCategory(x.id) }));
 const profile = { ...source, linkedin: source.social.linkedin };
 const routes = {
   home: '/',
@@ -41,7 +50,7 @@ let prefs;
 try {
   prefs = JSON.parse(localStorage.getItem('leonard:preferences'));
 } catch {}
-let en = prefs?.en !== false,
+let en = prefs?.en ?? !navigator.language.toLowerCase().startsWith('zh'),
   soft = !!prefs?.soft,
   day = !!prefs?.day,
   off = !!prefs?.off,
@@ -89,7 +98,7 @@ async function loadNews() {
     newsRequest = null;
     if (!host.isConnected) return;
     host.innerHTML =
-      '<button class="earlier">' + t('资讯暂时无法加载，点击重试', 'News unavailable · Retry') + '</button>';
+      '<button class="earlier">' + t('资讯暂时无法加载，点击重试', 'News unavailable. Try again.') + '</button>';
     host.querySelector('button').onclick = loadNews;
   }
 }
@@ -121,7 +130,7 @@ const t = (zh, eng) => (en ? eng : zh),
   N = (i) => String(i + 1).padStart(2, '0'),
   rep = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join('');
 function projectSelector(i) {
-  return `<div class="pager8 hub15" role="group" aria-label="${t('精选作品切换', 'Switch featured project')}"><button type="button" class="prev8" aria-label="${t('上一件作品', 'Previous project')}">${arr}</button><div class="switch15">${[0, 1].map((k) => `<button type="button" class="project15" aria-pressed="${i === k}"><small>${N(k)}</small>${title(k)}</button>`).join('')}</div><button type="button" class="next8" aria-label="${t('下一件作品', 'Next project')}">${arr}</button></div>`;
+  return `<div class="pager8 hub15" role="group" aria-label="${t('精选作品切换', 'Switch featured project')}"><button type="button" class="prev8" aria-label="${t('上一件作品', 'Previous project')}">${arr}</button><div class="switch15">${[0, 1].map((k) => `<button type="button" class="project15" aria-label="${title(k)}" aria-pressed="${i === k}"><small>${N(k)}</small>${k === 0 ? 'ASA Agent' : title(k)}</button>`).join('')}</div><button type="button" class="next8" aria-label="${t('下一件作品', 'Next project')}">${arr}</button></div>`;
 }
 
 const glyphs = [
@@ -154,8 +163,8 @@ function hero() {
 <div class="by"><i></i>PORTFOLIO <b>//</b> ${new Date().getFullYear()}</div>
 <h1 aria-label="Leonard">${word}<i>${word}</i><b>${word}</b></h1>
 <h2>${t('王伟权', 'Weiquan Wang')} <em>/</em> ${t('AI 产品经理', 'AI Product Manager')}</h2>
-<p>${t('曾负责数据与业务平台的产品设计。<br>现在专注于 AI 助手、智能体工作台和 AI 角色。', 'I built data and business platforms. Now I design AI assistants, agent workspaces and interactive AI characters.')}</p>
-<div class="actions"><a class="action" href="#selected">${t('精选作品', 'View work')} ${arr}</a>${a('contact', t('联系我', 'Contact') + ' <span>↗</span>')}</div></div>
+<p>${t(pageCopy.home.description[0].replace('，', '，<br>'), pageCopy.home.description[1])}</p>
+<div class="actions"><a class="action" href="#selected">${t('看精选作品', 'View selected work')} ${arr}</a>${a('contact', t('联系我', 'Contact') + ' <span>↗</span>')}</div></div>
 <div class="reticle" aria-hidden="true"><b>+</b><b>+</b><b>+</b><b>+</b></div>
 <div class="strip"><a href="#selected"><b>↓</b> SCROLL</a><div></div><span>BEIJING <b>//</b> <time></time></span></div></div></section>`;
 }
@@ -167,10 +176,10 @@ function fileTag(i) {
   return `<b class="fileTag">${N(i)}</b><i></i>${i === 0 ? 'ASA / AI' : i === 1 ? 'AGENT / IDE' : 'PROJECT'}`;
 }
 function cover(i) {
-  return `<div class="device" aria-hidden="true"><div class="target"></div><div class="parts">${rep(3, () => `<img fetchpriority="low" draggable="false" src="/visuals/module${i}.webp" alt="">`)}</div><div class="sight"></div><div class="sweep"></div><div class="scale"></div><span class="bottom">${i === 0 ? 'AI COPILOT' : 'AGENT LAB'} <i></i></span><span class="cross">+</span><span class="cross">+</span></div>`;
+  return `<div class="device" aria-hidden="true"><div class="target"></div><div class="parts">${rep(3, () => `<img fetchpriority="low" draggable="false" src="/visuals/module${i}.webp" alt="">`)}</div><div class="sight"></div><div class="sweep"></div><div class="scale"></div><span class="bottom">${i === 0 ? 'ASA AGENT' : 'AGENT LAB'} <i></i></span><span class="cross">+</span><span class="cross">+</span></div>`;
 }
 function feature(i) {
-  return `<article class="feat reveal tone${i}"><a class="poster" aria-label="${title(i)}" href="${url('case', i)}">${cover(i)}<span class="goCase" aria-hidden="true">↗</span></a><div class="info"><div class="unit">${fileTag(i)}<span>${status(i)}</span></div><h3>${a('case', echo(title(i)), i)}</h3><p>${desc(i)}</p>${!i ? `<div class="respons">${t(work[i].role, 'Product lead · Product strategy, interaction design and delivery')}</div>` : `<small>${t(work[i].note, 'A browser simulation for testing the workflow, without live models or tools.')}</small>`}<div class="links">${a('case', t('项目详情', 'Case study') + ' ' + arr, i, 'readmore')}${links(i)}</div></div></article>`;
+  return `<article class="feat reveal tone${i}"><a class="poster" aria-label="${title(i)}" href="${url('case', i)}">${cover(i)}<span class="goCase" aria-hidden="true">↗</span></a><div class="info"><div class="unit">${fileTag(i)}<span>${status(i)}</span></div><h3>${a('case', echo(title(i)), i)}</h3><p>${desc(i)}</p>${!i ? `<div class="respons">${work[i].role}</div>` : `<small>${work[i].cardNote}</small>`}<div class="links">${a('case', t('项目详情', 'Case study') + ' ' + arr, i, 'readmore')}${links(i)}</div></div></article>`;
 }
 function returnLink() {
   let r = history.state?.origin;
@@ -186,303 +195,144 @@ const themesvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
 function footer() {
   return (
     onward() +
-    `<footer><div class="wrap"><div class="end"><div><div class="micro">${t('联系我', 'GET IN TOUCH')}</div><h2>${t('有想进一步了解的作品，<br>欢迎聊聊。', 'Curious about a project?<br>Let’s talk.')}</h2></div><a class="mail" href="mailto:${profile.contact.email}">${profile.contact.email} ${arr}</a></div><div class="base">${logo} <span>© ${new Date().getFullYear()} ${t('王伟权', 'Weiquan Wang')}</span> ${a('contact', t('联系方式', 'Contact'))}<a href="#top">${t('回到顶部', 'Back to top')} ↑</a></div></div></footer>`
+    `<footer><div class="wrap"><div class="end"><div><div class="micro">${t('联系我', 'GET IN TOUCH')}</div><h2>${t('想聊聊某个项目？', 'Curious about a project?')}</h2></div><a class="mail" href="mailto:${profile.contact.email}">${profile.contact.email} ${arr}</a></div><div class="base">${logo} <span>© ${new Date().getFullYear()} ${t('王伟权', 'Weiquan Wang')}</span> ${a('contact', t('联系方式', 'Contact'))}<a href="#top">${t('回到顶部', 'Back to top')} ↑</a></div></div></footer>`
   );
 }
-const english = [
-  'AI Copilot',
-  'Agent Lab',
-  'DSH Cultivation',
-  'DSH Tavern',
-  'ASA Ad Platform',
-  'PRD Builder',
-  'Bobo Weibo Analytics',
-  'Codex Subscription Lite',
-  'TopSocial Analytics',
-  'ASO Self-Service Platform',
-  'AI Ad Copy Assistant',
-  'Ad Assistant',
-  'Trending Search',
-  'Installment Credit Platform',
-  'Mini Program Store',
-  'Community Operations SaaS',
-];
-const summaries = [
-  'An AI assistant built into the ad platform. It handles the full campaign workflow with human-in-the-loop authorization.',
-  'A prototype workspace for building and using AI tools through configuration.',
-  'A plugin that lets AI characters develop relationships through shared experiences.',
-  'A D&D-style text adventure where AI characters bring their own perspectives to a scripted story.',
-  'A platform for Apple Search Ads agencies that brings together campaigns, analytics and credit risk.',
-  'A skill that guides AI through writing product requirements based on the complexity of each request.',
-  'Weibo creator discovery and campaign analysis for brands.',
-  'An unofficial fork for connecting Codex subscriptions to DSH.',
-  'Cross-platform creator analytics, ordering and campaign delivery.',
-  'A self-service storefront for purchasing and tracking ASO services.',
-  'A Weibo copywriting tool informed by creator profiles and brand requirements.',
-  'Bulk collection and export of cross-platform ad data, priced per record.',
-  'Cross-platform search and tracking of historical trending topics.',
-  'A credit application and review platform for installment loans.',
-  'A WeChat mini program for corporate procurement and fulfillment.',
-  'A SaaS prototype for member management, outreach and events.',
-];
-const states = [
-  'Live internally',
-  'Local browser simulation',
-  'Open-source plugin',
-  'Working prototype',
-  'Business platform',
-  'Open-source tool',
-  'Previously commercial',
-  'Unofficial fork',
-  'Business platform',
-  'Business platform',
-  'Previously commercial',
-  'Previously commercial',
-  'Previously commercial',
-  'Business system',
-  'Prototype delivered',
-  'Internship prototype',
-];
-const title = (i) => t(work[i].title, english[i] || work[i].title),
-  desc = (i) => t(work[i].summary, summaries[i] || work[i].summary),
-  status = (i) => t(work[i].status, states[i] || work[i].status);
-function link(u, txt) {
-  if (u.startsWith('/work/'))
-    return u.includes('/asa-finance')
-      ? a('finance', txt + ' →')
-      : a(
-          'case',
-          txt + ' →',
-          work.findIndex((x) => u.endsWith(x.slug)),
-        );
-  return out(u, txt);
+const title = i => work[i].title;
+const desc = i => work[i].summary;
+const status = i => work[i].status;
+
+function link(path, label) {
+  return path.startsWith('/work/') || path.startsWith('/library/')
+    ? `<a href="${path}">${label} →</a>`
+    : out(path, label);
 }
 function links(i, all = false) {
   return work[i].links
-    .map(({ path, label }, j) => {
-      if (i > 1 && j && !all && !path.includes('github.com')) return '';
-      let short = [
-        ['ASA 原型', '架构图', 'ASA 平台'],
-        ['工作台', '配置端', 'GitHub'],
-        ['GitHub'],
-        ['GitHub'],
-        ['平台原型'],
-        ['财务 PRD', 'GitHub'],
-      ];
-      let trans = [
-        ['ASA prototype', 'Architecture', 'ASA platform'],
-        ['Workspace', 'Admin', 'GitHub'],
-        ['GitHub'],
-        ['GitHub'],
-        ['Prototype'],
-        ['Finance PRD', 'GitHub'],
-      ];
-      return link(
-        path,
-        t(
-          short[i]?.[j] || label,
-          trans[i]?.[j] || (path.includes('github.com') ? 'GitHub' : j ? label : 'Prototype'),
-        ),
-      );
-    })
+    .filter(({ path }, j) => all || i < 2 || !j || path.includes('github.com'))
+    .map(({ path, label }) => link(path, label))
     .join('');
 }
 function pagehead(zh, us, subtitle = '', label = '') {
   return `<div class="head"><div class="micro">${label || t(us.toUpperCase(), 'LEONARD / ' + us.toUpperCase())}</div><h1>${echo(t(zh, us))}</h1>${subtitle ? '<p>' + subtitle + '</p>' : ''}</div>`;
 }
 function facts(i) {
-  let x = work[i];
-  return `<div class="facts"><div><small>${t('项目状态', 'Status')}</small>${status(i)}</div>${x.role ? `<div><small>${t('当时职责', 'Role at the time')}</small>${i === 0 ? t(x.role, 'Product lead · Product strategy, interaction design and delivery') : x.role}</div>` : ''}</div>`;
+  const x = work[i];
+  return `<div class="facts"><div><small>${t('项目状态', 'Status')}</small>${status(i)}</div>${x.role ? `<div><small>${t('当时职责', 'Role')}</small>${x.role}</div>` : ''}</div>`;
 }
-const engSections = [
-  [
-    {
-      paragraphs: [
-        'Campaign managers relied on repeated trial and error. They could review only so much data and adjust bids only so often. Lessons from one manager’s experiments rarely carried over to the next campaign.',
-      ],
-    },
-    {
-      paragraphs: [],
-      points: [
-        ['Reusable analysis', 'Save analytical methods and lessons from past trials for future tasks.'],
-        ['Flexible scheduling', 'Run monitoring on a schedule or trigger an optimization on demand.'],
-        [
-          'End-to-end tools',
-          'Give the assistant the tools to carry out actions across the entire campaign workflow.',
-        ],
-        [
-          'Actions and outcomes',
-          'Connect every change to its subsequent results so the team can review and refine its approach.',
-        ],
-      ].map(([title, text]) => ({ title, text })),
-      closing:
-        'Campaign managers retain the authority to approve execution through a human-in-the-loop workflow.',
-    },
-  ],
-  [
-    {
-      paragraphs: [
-        'Every AI tool needed its own entry point, input form and results page. Users had to move results manually between disconnected tools.',
-      ],
-    },
-    {
-      paragraphs: [
-        'Inspired by DSH’s “Everything is a plugin” philosophy, Agent Lab separates capabilities from the workspace.',
-      ],
-      points: [
-        ['Common definitions', 'Define agents, functions, inputs and result templates consistently.'],
-        ['Configuration', 'Generate forms and results from settings in the admin view.'],
-        ['Reusable results', 'Use the output of an earlier task as the input to another.'],
-        ['Execution traces', 'Record requests, outputs, traces and quota changes.'],
-      ].map(([title, text]) => ({ title, text })),
-    },
-  ],
-];
-const bodylinks = (s) =>
-  s.replace(
-    /href="\/work\/([^"]+)"/g,
-    (_, v) =>
-      'href="' +
-      (v.includes('asa-finance')
-        ? url('finance')
-        : url(
-            'case',
-            work.findIndex((x) => x.slug === v),
-          )) +
-      '"',
-  );
 function project() {
   let x = work[n],
     next = (n + 1) % work.length,
-    sections = en && n < 2 ? engSections[n] : x.sections;
-  return `<div class="back">${returnLink()}<i class="rail"></i><span>${N(n)} / ${work.length}</span></div><div class="casehead"><div class="brief"><div class="unit">${fileTag(n)}<span>${t('项目详情', 'CASE STUDY')}</span></div><h1>${echo(title(n))}</h1><p>${desc(n)}</p>${facts(n)}<div class="links">${links(n, true)}</div></div>${n < 2 ? cover(n) : glyphPanel(n)}</div>
-${x.note ? `<div class="hint">${en && n < 2 ? ['Open the shared ASA prototype and select “召唤小伙” at the top of the navigation page. The prototype shows the interface. See the architecture diagram for tool calls and approvals.', 'This local simulation demonstrates configuration and usage. It is not connected to live models or tools.'][n] : x.note}</div>` : ''}
-${n === 0 ? `<details class="evidence"><summary>${t('站内预览 · ASA 交互原型与架构图', 'Preview · ASA prototype and architecture')}</summary><div><a href="/visuals/asa.png" target="_blank"><img loading="lazy" src="/visuals/asa.png" alt="ASA"><small>${t('原型局部 · 召唤小伙', 'Prototype detail · 召唤小伙')} ↗</small></a><a href="/visuals/arch.png" target="_blank"><img loading="lazy" src="/visuals/arch.png" alt="AI Copilot"><small>${t('完整架构图', 'Full architecture')} ↗</small></a></div></details>` : ''}
-<div class="essay"><aside><div class="tocLabel">INDEX <b>//</b></div>${en && n >= 2 ? '<small>Original text · 简体中文</small>' : ''}<a href="#problem">01　${t('核心问题', 'Problem')}</a><a href="#solution">02　${t('产品方案', 'Solution')}</a></aside><div class="prose">${sections.map((s, j) => `<section id="${j ? 'solution' : 'problem'}"><h2><em>${N(j)}</em>${echo(j ? t('产品方案', 'Solution') : t('核心问题', 'Problem'))}</h2>${s.paragraphs.map((v) => '<p>' + bodylinks(v) + '</p>').join('')}${(s.points || []).map((pt, k) => `<div class="point"><span>${N(k)}</span><div><h3>${pt.title}</h3><p>${bodylinks(pt.text)}</p></div></div>`).join('')}${s.closing ? `<blockquote>${s.closing}</blockquote>` : ''}</section>`).join('')}</div></div><div class="next">${returnLink()}${a('case', t('下一件', 'Next') + '　' + title(next) + ' ' + arr, next)}</div>`;
+    sections = x.sections;
+  return `<div class="back">${returnLink()}<i class="rail"></i><span>${N(n)} / ${work.length}</span></div><div class="casehead"><div class="brief"><div class="unit">${fileTag(n)}<span>${t('项目详情', 'CASE STUDY')}</span></div><h1>${echo(title(n))}</h1><p>${x.intro}</p>${facts(n)}<div class="links">${links(n, true)}</div></div>${n < 2 ? cover(n) : glyphPanel(n)}</div>
+${x.note ? `<div class="hint">${x.note}</div>` : ''}
+${n === 0 ? `<details class="evidence"><summary>${t('预览原型与架构图', 'Preview · ASA prototype and architecture')}</summary><div><a href="/visuals/asa.png" target="_blank"><img loading="lazy" src="/visuals/asa.png" alt="${t('ASA 平台右侧展开 Agent 对话面板，可选择消耗趋势与关键词分析等问题。','ASA platform with the agent panel open on the right and prompts for spend and keyword analysis.')}"><small>${t('原型局部 · 召唤小伙', 'Prototype detail · 召唤小伙')} ↗</small></a><a href="/visuals/arch.png" target="_blank"><img loading="lazy" src="/visuals/arch.png" alt="${t('Agent 结合当前页面与用户问题调用数据和投放工具，优化师可在确认执行前修改参数。','The agent uses the current page and request to select tools and retrieve data. A manager can edit parameters before authorizing execution.')}"><small>${t('完整架构图', 'Full architecture')} ↗</small></a></div></details>` : ''}
+<div class="essay"><aside><div class="tocLabel">INDEX <b>//</b></div><a href="#problem">01　${t('核心问题', 'Problem')}</a><a href="#solution">02　${t('产品方案', 'Solution')}</a></aside><div class="prose">${sections.map((s, j) => `<section id="${j ? 'solution' : 'problem'}"><h2><em>${N(j)}</em>${echo(j ? t('产品方案', 'Solution') : t('核心问题', 'Problem'))}</h2>${s.paragraphs.map((v) => '<p>' + v + '</p>').join('')}${(s.points || []).map((pt, k) => `<div class="point"><span>${N(k)}</span><div><h3>${pt.title}</h3><p>${pt.text}</p></div></div>`).join('')}${s.closing ? `<blockquote>${s.closing}</blockquote>` : ''}</section>`).join('')}${x.related ? `<div class="links"><small>${t('延伸阅读','Related')}</small>${x.related.map(({path,label}) => link(path,label)).join('')}</div>` : ''}</div></div><div class="next">${returnLink()}${a('case', t('下一件', 'Next') + '　' + title(next) + ' ' + arr, next)}</div>`;
 }
-const topics = ['Artificial Intelligence', 'User Research', 'Decision Research', 'Research Notes'];
+function noteLinks(e) {
+  const resource = e.link ? out(e.link.href, t(e.link.label, e.en.linkLabel)) : '';
+  const related = e.related ? link(e.related.path, t(e.related.label, e.en.relatedLabel)) : '';
+  return resource + related;
+}
+function noteParagraphs(note) {
+  return note.thoughts.split('\n\n').map(text => '<p>' + safe(text) + '</p>').join('');
+}
+function book(e, i, j) {
+  const note = en ? e.en : e;
+  const compact = lib[i].id === 'literature';
+  return `<details class="book" ${compact ? '' : 'name="set' + i + '"'} ${compact || (i === 1 && !j) ? 'open' : ''} ${j >= 3 ? 'hidden' : ''}>
+    <summary><div><h3>${safe(note.title)}${e.featured ? '<b> ' + t('精选', 'Pick') + '</b>' : ''}</h3>
+    ${note.source ? '<small>' + safe(note.source) + '</small>' : ''}</div>
+    ${e.updatedAt ? '<time>' + e.updatedAt + '</time>' : ''}</summary>
+    <div>${noteParagraphs(note)}<div class="links">${a('read', t('专注阅读', 'Read note') + ' →', i * 100 + j)}${noteLinks(e)}</div></div>
+  </details>`;
+}
 function library() {
-  return (
-    mast(
-      '02',
-      'READING　//　NOTES',
-      '阅读与思考',
-      'Reading notes',
-      t('一些阅读笔记，以及关于产品、技术与人的思考。', 'Notes on products, technology and people.'),
-      'book',
-    ) +
-    `<div class="topics">${lib.map((c, i) => `<a href="#cat${i}">${t(c.title, topics[i])} <sup>${c.list.length}</sup></a>`).join('')}</div>${lib
-      .map(
-        (c, i) =>
-          `<section class="group" id="cat${i}"><h2><em>${N(i)}</em>${echo(t(c.title, topics[i]))}</h2><div>${c.list
-            .map(
-              (e, j) =>
-                `<details class="book" ${i < 3 ? 'name="set' + i + '"' : ''} ${(i === 0 && !j) || i === 3 ? 'open' : ''} ${j >= 3 ? 'hidden' : ''}><summary><div><h3>${e.title}${e.featured ? '<b> ' + t('精选', 'Pick') + '</b>' : ''}</h3><small>${e.author} ${e.year ? ' · ' + e.year : ''}</small></div><time>${e.updatedAt}</time></summary><div>${e.thoughts
-                  .split('\n\n')
-                  .map((v) => '<p>' + v + '</p>')
-                  .join(
-                    '',
-                  )}<div class="links">${a('read', t('专注阅读', 'Read note') + ' →', i * 100 + j)}${e.link ? out(e.link.href, e.link.label) : ''}</div></div></details>`,
-            )
-            .join(
-              '',
-            )}${c.list.length > 3 ? `<button class="earlier" data-count="${c.list.length - 3}">${t('展开更早', 'Earlier')} (${c.list.length - 3}) ＋</button>` : ''}</div></section>`,
-      )
-      .join('')}`
-  );
+  return mast('02', 'READING　//　NOTES', '阅读与思考', 'Reading notes', t(...pageCopy.library.lead), 'book') +
+    `<div class="topics">${lib.map((c, i) => `<a href="#cat${i}">${t(c.title, c.en)} <sup>${c.list.length}</sup></a>`).join('')}</div>` +
+    lib.map((c, i) => `<section class="group" id="cat${i}"><h2><em>${N(i)}</em>${echo(t(c.title, c.en))}</h2><div>
+    ${c.list.map((e,j) => book(e,i,j)).join('')}
+    ${c.list.length > 3 ? `<button class="earlier" data-count="${c.list.length - 3}">${t('展开更早', 'Show more')} (${c.list.length - 3}) ＋</button>` : ''}</div></section>`).join('');
+}
+function currentEntry() {
+  return lib[Math.floor(n / 100)].list[n % 100];
 }
 function reader() {
-  let i = Math.floor(n / 100),
-    e = lib[i].list[n % 100],
-    trans = en && e.id === 'lit-human-ai-collaborative-decision',
-    txt = trans
-      ? [
-          'How do people distribute attention and trust? How does algorithmic advice shape bias? These questions help define who is responsible and what people can control when working with AI.',
-          'This connects directly to my work on advertising agents and campaign platforms. I want the system to support judgment while leaving people free to accept or reject its advice. The full argument is in my Zhixi mind map.',
-        ]
-      : e.thoughts.split('\n\n');
-  return `<div class="back">${a('library', t('← 阅读与思考', '← Reading notes'), 0, 'return')}<i class="rail"></i><span>${t(lib[i].title, topics[i])}</span></div><article class="reader"><div class="micro">${t('王伟权　/　阅读笔记', 'WEIQUAN WANG　/　READING NOTES')}</div><h1>${echo(trans ? 'Human–AI decision-making through a psychological lens' : e.title)}</h1><small>${e.author === '阅读笔记' ? '' : e.author + '　·　'}${t('更新于', 'Updated')} ${e.updatedAt}</small><div class="text">${txt.map((v, k) => `<p>${v.replace('保留采纳与否决空间', '<mark>保留采纳与否决空间</mark>').replace('accept or reject its advice', '<mark>accept or reject its advice</mark>')}</p>`).join('')}</div>${e.link ? out(e.link.href, i === 3 ? t('打开知犀思维导图', 'View the Zhixi mind map') : e.link.label) : ''}</article>`;
+  const category = lib[Math.floor(n / 100)];
+  const e = currentEntry();
+  const note = en ? e.en : e;
+  const source = [safe(note.source), e.updatedAt && t('更新于 ', 'Updated ') + e.updatedAt].filter(Boolean).join('　·　');
+  return `<div class="back">${a('library', t('← 阅读与思考', '← Reading notes'), 0, 'return')}<i class="rail"></i><span>${t(category.title, category.en)}</span></div>
+    <article class="reader"><div class="micro">${t('王伟权', 'WEIQUAN WANG')}　/　${category.id === 'essays' ? t('产品随笔','PRODUCT ESSAYS') : t('阅读笔记','READING NOTES')}</div>
+    <h1>${echo(note.title)}</h1>${source ? '<small>' + source + '</small>' : ''}<div class="text">${noteParagraphs(note)}</div><div class="links">${noteLinks(e)}</div></article>`;
 }
 
 function about() {
-  return `<div class="bio"><div>${mast('04', 'ABOUT　//　AI PRODUCT MANAGER', '关于我', 'About me', t('我是王伟权，现居北京，目前已离职。', 'I’m Weiquan Wang. I live in Beijing and have left my previous role.'))}<p>${t(profile.background.positioning, 'I was a product lead at 伙伴云, responsible for the ASA ad platform, the ASO ordering platform and an internal AI Copilot. Earlier, I worked on financial systems and influencer analytics at 闻博大数据 and 尚诚同力.')}</p><p>${t(profile.background.trajectory, 'My open-source AI projects explore how characters remember shared experiences and sustain interactions. I’m studying for a master’s in applied psychology at Central University of Finance and Economics, focusing on human–AI decisions and how people use AI advice.')}</p></div>${illustration('agent7', 'signal')}</div>${approach()}${section('教育经历', 'Education')}${profile.education.map((e, i) => `<div class="edu"><time>${e.period}</time><h3>${t(e.school, ['Central University of Finance and Economics', 'Dongguan University of Technology', 'Fo Guang University, Taiwan'][i])}</h3><p>${t(e.degree, ['Applied Psychology · Part-time master’s', 'Industrial Design · Bachelor’s', 'Visual Communication · Exchange'][i])}</p></div>`).join('')}`;
+  return `<div class="bio"><div>${mast('04', 'ABOUT　//　AI PRODUCT MANAGER', '关于我', 'About me', t('王伟权　/　北京　/　AI 产品经理', 'Weiquan Wang / Beijing / AI Product Manager'))}
+    <p>${t(profile.background.positioning, "At 伙伴云, I led the Apple Search Ads platform, its campaign agent and the ordering platform for app store optimization. Earlier, I worked on Weibo analytics and financial software.")}</p></div>${illustration('agent7', 'signal')}</div>
+    ${approach()}${section('教育经历', 'Education')}
+    ${profile.education.map((e, i) => `<div class="edu"><time>${e.period}</time><h3>${t(e.school, ['Central University of Finance and Economics', 'Dongguan University of Technology', 'Fo Guang University, Taiwan'][i])}</h3><p>${t(e.degree, ['Applied Psychology · Part-time master’s in progress', 'Industrial Design · Bachelor’s', 'Visual Communication · Exchange'][i])}</p></div>`).join('')}`;
 }
 function materials() {
-  return (
-    `<div class="back">${a('case', '← PRD Builder', 5)}</div>` +
-    pagehead(
-      'ASA 财务系统 PRD',
-      'ASA Finance PRD',
-      t(
-        '使用 PRD Builder Skill 完成的实际业务需求产出，覆盖 ASA 财务系统 13 个模块的 PRD、机器可读规格与评审材料。',
-        'Real deliverables for 13 modules, produced with PRD Builder. Original documents in Chinese.',
-      ),
-      'PRD BUILDER　/　ASA',
-    ) +
-    `<div class="links">${a('case', 'ASA 平台项目说明 →', 4)}${out('/prototypes/ASA智能投放平台/index.html#p=费用管理', '财务业务原型')}${out('/prototypes/ASA智能投放平台/财务系统PRD/index.md', '版本总纲')}</div><div class="hint">建议先看「费用管理」「账单与结算单」和「利润中心」的评审版，从充值、规则快照到收款和毛利核算，查看同一套规则如何跨模块衔接。</div>` +
-    finance
-      .map(
-        ([path, label, body], i) =>
-          `<div class="module"><em>${N(i)}</em><h3>${label}</h3><p>${body}</p><div class="links">${['review.html', 'PRD.md', 'spec.yaml'].map((v, k) => out('/prototypes/ASA智能投放平台/财务系统PRD/' + path + '/' + v, ['评审版', 'PRD', '规格'][k])).join('')}</div></div>`,
-      )
-      .join('')
-  );
+  return `<div class="back">${a('case', '← PRD Builder', 5)}</div>` +
+    pagehead('ASA 财务系统需求文档', 'ASA Finance Requirements', t(...pageCopy.finance.lead), 'PRD BUILDER　/　ASA') +
+    `<div class="links">${a('case', t('ASA 平台 →', 'ASA platform →'), 4)}${out('/prototypes/ASA智能投放平台/index.html#p=费用管理', t('财务业务原型', 'Finance prototype'))}${out('/prototypes/ASA智能投放平台/财务系统PRD/index.md', t('版本总纲', 'Release overview'))}</div><div class="hint">${t(...pageCopy.finance.guide)}</div>` +
+    finance.map(([path, label, body, enLabel, enBody], i) =>
+      `<div class="module"><em>${N(i)}</em><h3>${t(label, enLabel)}</h3><p>${t(body, enBody)}</p><div class="links">${['review.html', 'PRD.md', 'spec.yaml'].map((v, k) => out('/prototypes/ASA智能投放平台/财务系统PRD/' + path + '/' + v, t(['评审版', '需求原文', '规格文件'][k], ['Review', 'Requirements', 'Specification'][k]))).join('')}</div></div>`
+    ).join('');
 }
-const categoryLabel = (s) =>
-  en
-    ? s
-        .split('/')
-        .map(
-          (k) =>
-            ({
-              安全: 'Safety',
-              技术: 'Technology',
-              产业: 'Industry',
-              产品: 'Products',
-              政策: 'Policy',
-              大模型: 'Large models',
-              研究: 'Research',
-              硬件: 'Hardware',
-              模型: 'Models',
-              国内: 'China',
-              版权: 'Copyright',
-              学术: 'Academia',
-              融资: 'Funding',
-              科研: 'Science',
-              治理: 'Governance',
-              职场: 'Work',
-              行业: 'Business',
-              基建: 'Infrastructure',
-              人机协同: 'Human–AI collaboration',
-              具身智能: 'Embodied AI',
-              重磅: 'Top stories',
-              芯片: 'Chips',
-              其他: 'Other',
-              AI应用: 'AI applications',
-              自动驾驶: 'Autonomous driving',
-              开发者: 'Developers',
-              隐私: 'Privacy',
-              工具: 'Tools',
-            })[k] || k,
-        )
-        .join(' / ')
-    : s;
+const newsCategories = {
+  "研究": "Research",
+  "开源": "Open source",
+  "技术": "Technology",
+  "政策": "Policy",
+  "产业": "Industry",
+  "具身智能": "Embodied AI",
+  "大模型": "Large models",
+  "产品": "Products",
+  "安全": "Safety",
+  "芯片": "Chips",
+  "商业": "Business",
+  "科技": "Science and technology",
+  "行业": "Sectors",
+  "行业观察": "Industry analysis",
+  "电商": "E-commerce",
+  "学术": "Academia",
+  "观点": "Opinion",
+  "自动驾驶": "Autonomous driving",
+  "版权": "Copyright",
+  "人机协同": "Human–AI collaboration",
+  "重磅": "Top stories",
+  "融资": "Funding",
+  "硬件": "Hardware",
+  "Agent": "Agents",
+  "模型": "Models",
+  "国内": "China",
+  "科研": "Scientific research",
+  "治理": "Governance",
+  "职场": "Work",
+  "AI Agent": "AI agents",
+  "基建": "Infrastructure",
+  "其他": "Other",
+  "AI应用": "AI applications",
+  "开发者": "Developers",
+  "隐私": "Privacy",
+  "工具": "Tools"
+};
+const categoryLabel = s => en ? s.split('/').map(k => newsCategories[k] || k).join(' / ') : s;
 function feed() {
   return (
     mast(
       '03',
       'AI　//　NEWS',
-      '资讯',
-      'News',
-      t(
-        '模型、产品与研究的相关进展，留作日常参考。',
-        'Updates on models, products and research. Articles in Chinese.',
-      ),
+      'AI 资讯',
+      'AI News',
+      t(...pageCopy.news.description),
     ) + `<div id="news-panel" role="region"><p role="status">${t('正在加载资讯…', 'Loading news…')}</p></div>`
   );
 }
 function filters() {
-  return `<div class="topics"><small>${t('更新于 ', 'UPDATED ') + safe(news.updated_at.slice(0, 10))}</small><label>${t('分类', 'Category')}　<select id="filter">${['', ...new Set(news.items.map((x) => x.category))].map((s) => `<option value="${safe(s)}">${safe(categoryLabel(s)) || t('全部', 'All')}</option>`).join('')}</select></label></div><div id="feed"></div><button class="earlier" id="more">${t('查看更多', 'Earlier')} ＋</button>`;
+  return `<div class="topics"><small>${t('更新于 ', 'UPDATED ') + safe(news.updated_at.slice(0, 10))}</small><label>${t('分类', 'Category')}　<select id="filter">${['', ...new Set(news.items.map((x) => x.category))].map((s) => `<option value="${safe(s)}">${safe(categoryLabel(s)) || t('全部', 'All')}</option>`).join('')}</select></label></div><div id="feed"></div><button class="earlier" id="more">${t('查看更多', 'Show more')} ＋</button>`;
 }
 function showFeed(filter = '', count = 4) {
   let dt = '',
@@ -492,15 +342,17 @@ function showFeed(filter = '', count = 4) {
     .map((x) => {
       let head = x.date !== dt;
       dt = x.date;
-      return `<article class="story"><time>${head ? safe(dt) : ''}</time><div><small>${safe(categoryLabel(x.category))}　/　${safe(x.source)}</small><h2>${out(safe(x.url), safe(x.title))}</h2><p>${safe(x.summary)}</p>${x.remark ? '<blockquote>' + safe(x.remark) + '</blockquote>' : ''}</div></article>`;
+      return `<article class="story"><time>${head ? safe(dt) : ''}</time><div><small>${safe(categoryLabel(x.category))}　/　${safe(x.source)}</small><h2>${out(safe(x.url), safe(x.title))}</h2><p>${safe(x.summary)}</p>${x.remark ? '<blockquote><small>' + t('短评', 'Commentary') + '</small>　' + safe(x.remark) + '</blockquote>' : ''}</div></article>`;
     })
     .join('');
+  if (!list.length) document.querySelector('#feed').textContent = t('暂无相关资讯', 'No stories in this category.');
   let more = document.querySelector('#more');
   more.hidden = count >= list.length;
   more.onclick = () => showFeed(filter, count + 8);
 }
 function render() {
   window.onscroll = null;
+  work = en ? englishProjects : chineseProjects;
   document.documentElement.lang = en ? 'en' : 'zh-CN';
   document.body.className = p + (soft ? ' soft' : day ? ' day' : '') + (en ? ' en' : '');
   document.body.innerHTML =
@@ -1378,24 +1230,21 @@ function archive() {
       'WORK　//　' + work.length,
       '作品',
       'Work',
-      t(
-        '从数据与业务平台，到 AI 助手和智能体工具。',
-        'From data platforms to AI assistants and agent tools.',
-      ),
+      t(...pageCopy.work.lead),
     ) +
     `<div class="jump"><a href="#selected">${t('精选作品', 'Selected')} <b>01 – 02</b> ↓</a><a href="#others">${t('其他作品', 'More work')} <b>03 – ${work.length}</b> ↓</a></div><section id="selected">${section('精选作品', 'Selected work')}${topWork()}</section>${collection(work.length - 2)}`
   );
 }
 function contact() {
   let { email, phone } = profile.contact;
-  return `<div class="comms"><div>${mast('05', 'CONTACT　//　BEIJING', '联系我', 'Contact', t('想了解项目细节，或聊聊工作机会，欢迎联系。', 'Get in touch to discuss a project or a job opportunity.'))}<div class="connect">${[
+  return `<div class="comms"><div>${mast('05', 'CONTACT　//　BEIJING', '联系我', 'Contact', t(...pageCopy.contact.lead))}<div class="connect">${[
     [t('邮箱', 'Email'), 'mailto:' + email, email],
     [t('手机', 'Phone'), 'tel:' + phone, phone],
     ['LinkedIn', profile.linkedin, t('查看主页', 'View profile')],
   ]
     .map(
       ([l, u, x], i) =>
-        `<div class="channel"><small>${l}</small><div>${out(u, x)}${i < 2 ? `<button type="button" data-copy="${i}" title="${t('复制', 'Copy')}" aria-label="${t('复制', 'Copy ') + l}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 8H21V21H8Z M4 16H2V2H16V4"/></svg></button>` : ''}</div></div>`,
+        `<div class="channel"><small>${l}</small><div>${out(u, x)}${i < 2 ? `<button type="button" data-copy="${i}" title="${t('复制', 'Copy')}" aria-label="${i ? t('复制手机号码', 'Copy phone number') : t('复制邮箱', 'Copy email address')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 8H21V21H8Z M4 16H2V2H16V4"/></svg></button>` : ''}</div></div>`,
     )
     .join('')}</div><div class="notice" role="status"></div></div>${illustration('phone7', 'call')}</div>`;
 }
@@ -1523,12 +1372,12 @@ function mountReveals() {
   let b = document.body;
   b.classList.add('tone' + (['contact', 'about', 'work'].includes(p) ? 1 : n % 2));
   if (p === 'case' && n < 2) b.classList.add('lead');
-  const heading = document.querySelector('main h1')?.textContent?.trim();
-  document.title =
-    (p === 'home' ? t('AI 产品经理', 'AI Product Manager') : heading || routeName(p, n)) +
-    ' / ' +
-    'LEONARD · ' +
-    t('王伟权', 'Weiquan Wang');
+  const entry = p === 'read' ? currentEntry() : null;
+  const item = entry ? (en ? entry.en : entry) : p === 'case' ? work[n] : null;
+  document.title = item ? item.title + t(' · 王伟权', ' · Weiquan Wang') : t(...pageCopy[p].title);
+  document.querySelector('meta[name="description"]').content = item
+    ? item.description || item.summary
+    : t(...pageCopy[p].description);
   progressObserver?.disconnect();
   progressObserver = new IntersectionObserver(
     (es) => {
@@ -1592,7 +1441,7 @@ function restore(s) {
 const routeName = (pg, id) =>
   ({
     home: 'LEONARD',
-    case: english[id] || work[id]?.title,
+    case: englishProjects[id]?.title,
     library: 'READING',
     read: 'NOTES',
     about: 'ABOUT',
@@ -1603,7 +1452,7 @@ const routeName = (pg, id) =>
   })[pg];
 function shutter(pg, id, reverse) {
   let e = document.createElement('div'),
-    tag = reverse && p === 'case' ? english[n] : routeName(pg, id),
+    tag = reverse && p === 'case' ? englishProjects[n].title : routeName(pg, id),
     index = reverse && p === 'case' ? n : id;
   e.id = 'curtain';
   e.setAttribute('aria-hidden', 'true');
@@ -1719,7 +1568,15 @@ window.addEventListener('popstate', (e) => {
 
 start();
 function approach() {
-  return `<section id="approach">${section('工作方式', 'Approach')}<div class="ways"><p>${t(profile.background.approach, 'I start with specific situations and test whether a design solves the problem through prototypes, working products and real feedback.')}</p><div>${[0, 1, 4].map((i, j) => `<a href="${url('case', i)}"><div><small>${title(i)}</small><h3>${t(['执行环节通过 Human-in-the-loop 保留优化师的确认授权。', '支持引用已有任务结果，让不同能力之间的任务能够衔接。', '将客户信用额度与实际消耗关联，配合预警、超限停投及对账结算，在持续投放过程中控制垫资风险。'][j], ['Keep campaign managers in control of execution through explicit approval.', 'Let people reuse results from one tool as input for the next.', 'Connect credit limits to ad spend, warnings, automatic stops and settlement.'][j])}</h3></div>${arr}</a>`).join('')}</div></div></section>`;
+  const note = lib.find(c => c.id === 'literature').list.find(e => e.id === 'lit-human-ai-collaborative-decision');
+  const paths = [
+    ['/library/?entry=' + note.id, t('文献笔记', 'Research note'), t(note.title, note.en.title)],
+    [url('case', 0), t('相关作品', 'Project'), title(0)],
+  ];
+  return `<section id="approach">${section('研究兴趣', 'Research interests')}<div class="ways">
+    <p>${t(profile.background.trajectory, "I’m studying applied psychology at the Central University of Finance and Economics. I’m interested in the role of experience in evaluating AI advice. When an agent suggests a bid change, what would a novice check? What would a veteran look up?")}</p>
+    <div>${paths.map(([path, label, name]) => `<a href="${path}"><div><small>${label}</small><h3>${name}</h3></div>${arr}</a>`).join('')}</div>
+  </div></section>`;
 }
 
 // Honor a new tap even when the browser suppresses the synthetic click after a horizontal flick.

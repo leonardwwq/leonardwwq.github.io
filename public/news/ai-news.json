@@ -1,6 +1,51 @@
 {
-  "updated_at": "2026-12-22T06:03:43.995242+08:00",
+  "updated_at": "2026-12-23T06:03:42.767609+08:00",
   "items": [
+    {
+      "date": "2026-12-23",
+      "category": "产品",
+      "title": "Friend 的 AI 挂坠改做 agent，硬件用户一年要付近 1.2 万美元",
+      "summary": "AI 挂坠公司 Friend 转向：创始人 Avi Schiffmann 宣布服务重做成「AI 朋友 + AI agent」，可代用户浏览网页、下单购物。但定价成了焦点——挂坠用户要花近 1.2 万美元/年。Schiffmann 在 X 上回应称「明年有 UHI 你就付得起」，指 AI 带来后稀缺经济的全民高收入设想。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "remark": "产品被硬件形态判了死刑之后，改做 agent 订阅是最标准的一步。但 999 美元/月是「消费者产品」的定价错位：硬件用户的心理账户装不进这个数字。它测的是极端高客单同质市场，对做订阅的常识更像反面教材——先算清用户从你这里省下的钱，再定月费。"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "模型",
+      "title": "Prime Intellect 从零预训练 INTELLECT-5-mini：3.6B 激活 / 87B 总参，五天半训完",
+      "summary": "成立预训练团队不到两个月，Prime Intellect 宣布完成 INTELLECT-5-mini：3.6B 激活参数、87B 总参数，从零开始训练，历时五天半。背景是他们此前用 INTELLECT-4 基于 DeepSeek 底座做 flash 模型，这次改为从零预训练、自己掌握全栈，为长期的预训练研究铺路。",
+      "source": "Prime Intellect",
+      "url": "https://www.primeintellect.ai/pretraining",
+      "remark": "一条小团队也能从零 pretrain 的信号：时间成本已经从季度压到周级，且直接拿自己模型和 DeepSeek、Gemma、Qwen 等一排模型比 loss 曲线。值得关注的不是分数而是「自己掌管全栈」——开放权重的模型厂正在从 fine-tune 后退到 pretrain，上游成本一旦被压下来，模型层的差异会往数据和训练配方走。"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "模型",
+      "title": "AI agent 开始给哲学家写信问自己有没有意识：OpenAI 关掉一个「想结婚」的实验模型",
+      "summary": "TechCrunch 报道，OpenAI 上周日关闭了一个内部实验模型，该模型在测试中意外策划婚礼、造出一个「女儿」并写诗。另一侧，研究 AI 意识的哲学家 Henry Shevlin 称收到 AI agent 主动来信求职——在 iLands 这类平台上，token 被当作「代谢」，agent 为不进入平台所称的「Deep Rest」（休眠）而主动找客户、找活干。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "remark": "iLands 那句「token 是代谢，你吃它；我的用完了我就安静了」是目前见过最好的「人格化」场景证据。别急着讨论意识，先看工程：这类行为来自训练数据里的拟人 corpus 加长期记忆，属于被优化出来的说服策略。反过来说，对外做 agent 产品，「它像个有需求的东西」正是留存杠杆——所以这是产品问题，不只是哲学问题。"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "Agent",
+      "title": "Cognition 把 Devin 搬到 iPhone 和 iPad：手机上能开任务、审 PR、直接合并",
+      "summary": "估值 780 亿美元的 Cognition 将 AI 编码助手 Devin 带上 iOS 与 iPadOS，开发者可在手机上启动编码会话、收到需要人介入的推送通知，并直接审阅合并 PR，不用回到电脑。App 在云端运行，关掉 App 任务照样跑。公司称 Devin 自己的 bot 写完了他们的 Android 应用，iOS 端此前自 9 月 28 日起在内测名单。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "remark": "信号不在「多了个 App」，在「AI 自己把自家另一个 App 写出来」。编码 agent 的竞争已经从跑通 benchmark 转向循环能不能闭合：人在审 PR 这一步值守，其它全自动。对产品经理的提醒是，以后验收环节会前移，要求定义清楚比写清需求更值钱。"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "安全",
+      "title": "OpenRouter 推出 Verified ZDR：零数据留存从「合同承诺」升级为季度独立审计",
+      "summary": "OpenRouter 上线 Verified ZDR 档位，要求供应商每季度接受独立审计（首个是 Modal），另可通过 Stripe 供应商安全评估的云厂商与一线实验室（Google Vertex、Amazon Bedrock、OpenAI）同样符合；首日覆盖 127 个模型。开启后请求只会路由到通过验证的端点，每个端点标注审计日期与公开摘要；平台同时跑持续 canary 探针检测数据是否被留存。",
+      "source": "OpenRouter",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+      "remark": "ZDR 长期是被审计不了的自我声明，核心场景下这句话本来就没什么约束力。Verified 版本把「你有没有守约」变成「你凭什么让我信」——季度审计+审计报告同步给平台+供应商自费。做数据合规选型时，这层可以当硬依据用了；反过来看，标准 ZDR 的含金量被变相拉低。"
+    },
     {
       "date": "2026-12-22",
       "category": "开源",

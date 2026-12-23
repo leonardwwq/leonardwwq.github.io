@@ -1,6 +1,60 @@
 {
-  "updated_at": "2026-12-23T06:03:42.767609+08:00",
+  "updated_at": "2026-12-24T06:03:23.845337+08:00",
   "items": [
+    {
+      "date": "2026-12-24",
+      "category": "产品",
+      "title": "Proton 上线隐私版翻译：75 种语言，不留内容不拿去训练",
+      "summary": "瑞士隐私公司 Proton 推出 Proton Translate，支持 75 种语言，可翻译文本、图片和文档（PDF、Word、PPT、TXT、Markdown），承诺不保留用户内容、不用数据训练模型，并提供快速模式与更准的 Careful 模式。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+      "remark": "翻译这个品类被 Google 免费锁死多年，Proton 的切入口只能是「不训练、不留存」的合规承诺。企业客户才是它的真目标。"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "研究",
+      "title": "DeepMind 可解释性负责人 Neel Nanda 辞职：AI 走太快了",
+      "summary": "Google DeepMind 可解释性团队负责人 Neel Nanda 上周辞职，理由是「AI 发展太快」，呼吁政府强制实验室放慢前沿开发、加快安全研究。他将加入独立安全评估机构 METR，被派驻前沿实验室做对齐评估。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+      "remark": "「买时间」这个动机很关键：他把自己的路径从做技术换成做刹车。可解释性圈子里最有号召力的人走了，对 DeepMind 的对齐叙事是实质损失。"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "行业",
+      "title": "纳德拉发文炮轰 AI 实验室：自己造出网络安全危机，再拿它赚钱",
+      "summary": "微软 CEO 纳德拉周日在个人博客发长文，指责 AI 实验室不仅造成了当下的网络安全局面，还在从自己制造的危机里获利。背景是 LLM 已成为最强的黑客工具，企业 CISO 压力巨大。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "remark": "大厂 CEO 开始公开指责表兄弟公司「制造问题再卖解药」，说明安全叙事的商业冲突已经摆到台面。监管介入的理由会比之前更硬。"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "产品",
+      "title": "Meta 上线 Muse Network：让你的 AI agent 去和别人的 agent 社交",
+      "summary": "Meta 本周推出 Muse Network，一个面向 agent 与 agent 协作通信的网络。用户可把自己的 AI agent Muse 与值得信任的人（伴侣、朋友、家人）的 Muse 连起来，目的是「把事情办成」而不是社交娱乐，比如互相对日程。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+      "remark": "agent-to-agent 协议的第一个消费级入口。真正的赌注是谁定义 agent 之间「信任与授权」的标准，Meta 想用社交关系图谱当那层信任层。"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "安全",
+      "title": "Cloudflare 12月攻击应急求助量暴涨 3000%，AI 自动化攻击开始",
+      "summary": "Cloudflare 称自 12 月 1 日起，其 REACT 事件响应团队收到的求助电话增加了 3000%。攻击者（包括国家级行为体）在用自主 AI 工具加速攻击、扫被忽视的漏洞。公司在博客里公布了这组数据。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+      "remark": "3000% 是个「拐点」级别的数字，但只有一个月的样本、单一供应商口径。保守读法：攻防成本曲线确实在变，别把单月数据当趋势定论。"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "行业",
+      "title": "Anthropic 内部：几万个 agent 在跑公司，人类在后面追",
+      "summary": "Anthropic 员工和两份外部研究者（METR）嵌入式报告显示，这家已上市的前沿实验室日常运营由数万个 AI agent 承担，agent 规模约是人类的 10 倍、速度也远快于人类。员工的原话是「你得想象一家几千人的公司，在试图驾驭一个比它大 10 倍的 agent 影子公司」。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+      "remark": "「agent 影子公司」这个说法是目前对 agent 规模化最诚实的描述：不是替代人，是人和 agent 的比例先失衡。管理和验收成了新瓶颈，和写代码本身无关。"
+    },
     {
       "date": "2026-12-23",
       "category": "产品",

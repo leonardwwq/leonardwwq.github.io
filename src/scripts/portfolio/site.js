@@ -1394,8 +1394,8 @@ function mountReveals() {
   const description = item
     ? item.description || item.summary
     : t(...pageCopy[p].description);
-  document.querySelector('meta[name="description"]').content = description;
   const meta = pageMetadata(url(p, n), document.title, description, en);
+  document.querySelector('meta[name="description"]').content = meta.description;
   document.querySelector('link[rel="canonical"]').href = meta.canonical;
   for (const [property, content] of Object.entries(meta.social)) {
     document.querySelector(`meta[property="${property}"]`).content = content;

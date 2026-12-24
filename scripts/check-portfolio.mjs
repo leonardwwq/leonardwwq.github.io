@@ -22,6 +22,15 @@ const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 check(urls.length === routes.length, '站点地图应只包含正式页面。');
 const guide = await readFile(join(dist, 'llms.txt'), 'utf8');
+const searchTopics = new Map([
+  ['/', ['AI 产品经理', 'AI Agent', '人机协同决策']],
+  ['/about', ['AI 产品经理', '人机协同决策']],
+  ['/work', ['AI 产品经理', 'AI Agent']],
+  ['/work/ai-copilot-assistant', ['AI Agent', '授权范围']],
+  ['/work/agent-lab', ['AI Agent', '模拟']],
+  ['/library', ['人机协同决策']],
+]);
+check(guide.includes('## AI Agent') && guide.includes('## 人机协同决策') && guide.includes('AI 产品经理'), '检索指南缺少核心主题。');
 check((await readFile(join(dist, 'robots.txt'), 'utf8')).includes('Sitemap: https://weipm.com/sitemap.xml'), '缺少站点地图入口。');
 const publicFiles = await readdir(join(dist, 'profile'));
 check(publicFiles.every(file => ['agent_demo_keyword.py', 'ai-copilot-architecture.html'].includes(file)), '发现未确认的公开个人资料。');
@@ -39,6 +48,18 @@ for (const route of routes) {
     const page = graph.find(node => node.url === canonical && node['@id'] === canonical + '#page');
     const person = graph.find(node => node['@type'] === 'Person');
     check(page && person?.name === '王伟权', `${route}: 结构化数据缺失。`);
+    if (searchTopics.has(route)) {
+      const summary = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+      check(searchTopics.get(route).every(term => summary?.includes(term)), `${route}: 搜索摘要与页面主题不符。`);
+      check(summary === page?.description && html.includes(`property="og:description" content="${summary}"`), `${route}: 分享与检索摘要不一致。`);
+      check(page?.about?.every(topic => topic.name === 'AI Agent' || topic.name === '人机协同决策'), `${route}: 页面主题有误。`);
+    }
+    if (route === '/' || route === '/work') {
+      for (const slug of ['ai-copilot-assistant', 'agent-lab']) {
+        const id = `https://weipm.com/work/${slug}/#case`;
+        check(page?.mentions?.some(item => item['@id'] === id && item.author?.['@id'] === person?.['@id']), `${route}: 缺少精选作品与作者的关联。`);
+      }
+    }
     if (route === '/about') check(page?.['@type'] === 'ProfilePage' && page.mainEntity?.['@id'] === person?.['@id'], '关于页缺少本人信息。');
     check(html.includes('想聊聊某个项目？'), `${route}: 缺少新版共享外壳。`);
     check(!/<a\b[^>]*href=["'][^"']*\/profile\//i.test(html), `${route}: 残留简历目录入口。`);
@@ -47,7 +68,7 @@ for (const route of routes) {
     check(html.includes('跳到正文'), `${route}: 缺少跳到正文入口。`);
     check(!/class=["'][^"']*\b(?:project-visual|visual-window|mock-assistant|mock-nav|lab-output)\b/.test(html), `${route}: 残留根据描述绘制的替代产品界面。`);
     if (route.startsWith('/work/') && route !== financeRoute) {
-      check(page?.mainEntity?.['@type'] === 'CreativeWork' && guide.includes(canonical), `${route}: 作品索引不完整。`);
+      check(page?.mainEntity?.['@type'] === 'CreativeWork' && guide.split(canonical).length === 2, `${route}: 作品索引缺失或重复。`);
       const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)]
         .map(match => match[1].replace(/<[^>]*>/g, '').trim());
       check(JSON.stringify(headings) === JSON.stringify(['核心问题', '产品方案']), `${route}: 项目正文必须仅包含“核心问题”和“产品方案”两部分。`);

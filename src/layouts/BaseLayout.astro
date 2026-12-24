@@ -26,7 +26,7 @@ function isCurrent(href: string) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={meta.description} />
     <link rel="canonical" href={meta.canonical} />
     <meta name="robots" content="max-image-preview:large" />
     {Object.entries(meta.social).map(([property, content]) => <meta property={property} content={content} />)}

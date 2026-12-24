@@ -26,6 +26,12 @@ function isCurrent(href: string) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {pathname === '/' && (
+      <>
+        <meta name="google-site-verification" content="Bmuy27rzY6Bev5NsHU3fb9b_Y0UW0JC7ihw05zsKcos" />
+        <meta name="msvalidate.01" content="BB1B4F1EFE3E0D297B22FE2A2A3B225D" />
+      </>
+    )}
     <meta name="description" content={meta.description} />
     <link rel="canonical" href={meta.canonical} />
     <meta name="robots" content="max-image-preview:large" />

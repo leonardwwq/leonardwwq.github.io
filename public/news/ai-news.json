@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-24T06:03:23.845337+08:00",
+  "updated_at": "2026-12-25T06:05:38.452615+08:00",
   "items": [
+    {
+      "date": "2026-12-25",
+      "category": "模型",
+      "title": "Neutrino-2：26B 推理模型压到 4.8GB，MacBook Air 上跑到 102 tok/s",
+      "summary": "Fermion Research 把 26.4B 参数的 looped 推理模型压缩 11 倍到 4.8GB，保留官方版本 98.8% 的准确率（九项基准）。MATH-500 打平、HumanEval+/BFCL/MGSM 超过官方版，11689 条评测无一次复读循环。16GB 无风扇的 M5 MacBook Air 上持续 102 tok/s，纯 CPU 17.3 tok/s。",
+      "source": "Fermion Research",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "remark": "loop 结构最难压，因为核心部分每个 token 都复用、误差会连乘放大，所以这个压缩率放在 looped 模型上比普通模型更有含金量。端侧推理的经济性正在被改写：4.8GB 意味着笔记本能常驻一个够用的推理模型。厂商自报数据，先当参考值看。"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "产品",
+      "title": "Things 应用接入 MCP：ChatGPT 和 Claude 可以直接建待办",
+      "summary": "老牌待办应用 Things 上线两个 MCP server。本地版跑在 Mac 上，AI 可读取全部 Things 数据；云端版给手机端 ChatGPT/Claude/Grok 用，只能写不能读。这是继 9 月接入 Siri AI 之后第二个 AI 入口。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "remark": "注意它的权限设计：本地 MCP 给完全读写，云端 MCP 只写不读——这是为了「防止 AI 偷看你的全部待办」做的一次显式让步。MCP 从技术协议变成消费级产品的标准入口，这是今年最快的共识迁移，做效率工具的要看这个新分发位。"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "研究",
+      "title": "Google 复盘 Gemini 怎么追回前沿：后训练从头重建，用 10 万工程师做评测",
+      "summary": "DeepMind 后训练负责人 Melvin Johnson 内部访谈：一年前 Gemini 3 在 agentic coding 上有真实差距，团队没有对外表态，而是把 coding/agentic 数据、后训练配方和评测管线整套重建。Gemini 应用用量创历史新高，付费 Ultra 订阅自 Gemini Argon 起翻倍以上。",
+      "source": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "remark": "值得记下来的是方法而不是结果：差距出现在 agentic coding，修复方式是把数据+配方+评测三件套整套重做，而不是调参。把 10 万名工程师当评测样本池，这是大厂唯一无法被复制的评测优势——反过来也说明小团队的评测只能靠构造场景。"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "行业",
+      "title": "Sam Altman 提议新设联邦 AI 监管机构：给模型智能设上限",
+      "summary": "OpenAI CEO 公开呼吁美国政府成立一个专门机构，管最前沿的 AI 实验室、只管「有能力造成灾难性危害」的系统。被监管系统要遵守「共同能力上限」和安全论证要求才能继续往上走，长期还要对 AI 相对人类的智能水平设限，「随人类能力提升再逐步放开」。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "remark": "提议本身不新鲜，新鲜的是提的人。Altman 和 Amodei、Musk 已经公开对齐「放慢速度」这点，说明前沿实验室之间在竞争之外出现了共同的利益诉求：把门槛立法化，把后来者挡在外面。「给智能设上限」这句话写在提案里是历史性的，"
+    },
     {
       "date": "2026-12-24",
       "category": "产品",

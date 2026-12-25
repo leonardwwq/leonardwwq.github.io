@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-25T06:05:38.452615+08:00",
+  "updated_at": "2026-12-26T06:04:02.878540+08:00",
   "items": [
+    {
+      "date": "2026-12-26",
+      "category": "开源",
+      "title": "开源 LoomNano：从零训练的三个小 transformer，带离线浏览器 demo",
+      "summary": "GitHub 项目 LoomNano 放出三个从零训练的小型 transformer，任务分别是数字识别和英文字符预测，附一个可离线运行的浏览器 demo。作者意在教人把训练全流程跑透，不依赖大厂框架。（仓库 127 stars）",
+      "source": "GitHub",
+      "url": "https://github.com/kaicianflone/LoomNano",
+      "remark": "这类 repo 的价值不在效果，在「能读懂、能改、能重现」。想搞懂 transformer 内部到底发生了什么，比读论文快得多的路是把这种小模型跑一遍、自己改几个超参。"
+    },
+    {
+      "date": "2026-12-26",
+      "category": "行业",
+      "title": "Apple 与美光扩大合作：85 亿美元买美国产内存，装进自研 5G 基带",
+      "summary": "双方宣布扩展长期合作：美光将为 Apple 自研 5G 蜂窝基带提供内存，涉及约 85 亿美元的直接采购承诺，来自美光弗吉尼亚 Manassas 工厂，采用 1α 制程——这将是美国本土首次量产 LPDDR5X。美光将投超 10 亿美元扩产，生产预计 2028 年开始、持续到 2030 年之后。",
+      "source": "Apple Newsroom",
+      "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory",
+      "remark": "别只看「美国制造」的政治叙事：真正的影响是内存与 DRAM 的供给会被政策锁定一部分。对买硬件、做终端的团队，内存价格和交期的波动性会长期存在。"
+    },
+    {
+      "date": "2026-12-26",
+      "category": "科技",
+      "title": "Anna's Archive 关停：服务器被锁定，团队称这大概是终点",
+      "summary": "影子图书馆 Anna's Archive 官网挂出公告，称因一次执法行动被锁在服务器外：「志愿团队没事，但拿不到服务器和数据，无法继续运营，这大概就是 Anna's Archive 的终点」。数据大部分已被志愿者和少数公司备份，团队将用剩余储蓄做长期保存，并声明无法退还捐款，最后附上 Anna 的 PGP 公钥供未来官方消息验证。",
+      "source": "Anna's Archive 官网",
+      "url": "https://annas-archive.gl/",
+      "remark": "这是目前最大的开放图书/论文影子库，规模远超 Z-Library。一件事值得记：它的死因是「托管被切断」而不是诉讼或判决——云时代的信息自由，脆弱在谁握着机房钥匙。"
+    },
+    {
+      "date": "2026-12-26",
+      "category": "模型",
+      "title": "Google 发布 Gemini Live 1 与 Live Duplex 1：能同时看、听、说",
+      "summary": "Gemini Live Duplex 1 是 Google 第一个全双工模型，边说边听边看画面、不用等对方说完，官方称可主动插话和回应；Gemini Live 1 是面向全球规模的生产引擎升级。两个模型今天起在 AI Studio 可用、通过 Live Interactions API 提供，Live 1 已进 Gemini App 的移动版。Artificial Analysis 语音对话榜上 Duplex 1 排第一、Live 1 排第三；主打英语，支持 2000+ 音色。",
+      "source": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "remark": "全双工（full-duplex）是语音交互从「问答」变成「对话」的分水岭：真正的瓶颈从来不是识别率，而是能不能处理和打断的时序。但语音对话的商业闭环还没被验证——这次给的是榜单位置，不是用户留存。"
+    },
     {
       "date": "2026-12-25",
       "category": "模型",
